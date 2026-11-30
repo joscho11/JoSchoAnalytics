@@ -1,0 +1,125 @@
+{
+  "season": 2026,
+  "week": 11,
+  "mode": "tournament_ceiling",
+  "engine_version": "0.2.4",
+  "projection_sha256": "b125a70ee888062377d2adfa72fe907cbfbf79f22089107388374f99cddfab7d",
+  "salary_sha256": "784d543d45f31cb7e5bb754322db661d4fe8680a18c74ab223eafb3bd69e1d55",
+  "field": {
+    "median": 139,
+    "top": 216
+  },
+  "lineups": [
+    {
+      "label": "Optimizer lineup",
+      "kind": "untouched",
+      "exclusions": [],
+      "total_actual": 149.9,
+      "total_ceiling": 191.02,
+      "total_mean": 147.17,
+      "salary": 50000,
+      "top_pct": 34,
+      "players": [
+        {
+          "slot": "QB",
+          "player": "Dak Prescott",
+          "pos": "QB",
+          "team": "DAL",
+          "salary": 6700,
+          "ceiling": 31.98,
+          "mean": 23.57,
+          "actual": 38.9,
+          "own": "22%"
+        },
+        {
+          "slot": "RB",
+          "player": "Tony Pollard",
+          "pos": "RB",
+          "team": "TEN",
+          "salary": 6500,
+          "ceiling": 25.97,
+          "mean": 20.75,
+          "actual": 14.0,
+          "own": "35%"
+        },
+        {
+          "slot": "RB",
+          "player": "Emmett Johnson",
+          "pos": "RB",
+          "team": "KC",
+          "salary": 6000,
+          "ceiling": 24.9,
+          "mean": 19.68,
+          "actual": 27.3,
+          "own": "73%"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Omarion Hampton",
+          "pos": "RB",
+          "team": "LAC",
+          "salary": 5200,
+          "ceiling": 20.32,
+          "mean": 15.1,
+          "actual": 10.3,
+          "own": "14%"
+        },
+        {
+          "slot": "WR",
+          "player": "Amon-Ra St. Brown",
+          "pos": "WR",
+          "team": "DET",
+          "salary": 8200,
+          "ceiling": 25.06,
+          "mean": 19.75,
+          "actual": 14.7,
+          "own": "16%"
+        },
+        {
+          "slot": "WR",
+          "player": "George Pickens",
+          "pos": "WR",
+          "team": "DAL",
+          "salary": 6800,
+          "ceiling": 23.59,
+          "mean": 18.28,
+          "actual": 26.8,
+          "own": "24%"
+        },
+        {
+          "slot": "WR",
+          "player": "Rome Odunze",
+          "pos": "WR",
+          "team": "CHI",
+          "salary": 4600,
+          "ceiling": 19.32,
+          "mean": 14.01,
+          "actual": 8.5,
+          "own": "12%"
+        },
+        {
+          "slot": "TE",
+          "player": "Gunnar Helm",
+          "pos": "TE",
+          "team": "TEN",
+          "salary": 3300,
+          "ceiling": 13.22,
+          "mean": 9.37,
+          "actual": 3.4,
+          "own": "6%"
+        },
+        {
+          "slot": "DST",
+          "player": "Eagles",
+          "pos": "DST",
+          "team": "PHI",
+          "salary": 2700,
+          "ceiling": 6.66,
+          "mean": 6.66,
+          "actual": 6.0,
+          "own": "4%"
+        }
+      ]
+    }
+  ]
+}

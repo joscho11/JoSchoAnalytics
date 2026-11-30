@@ -1,0 +1,125 @@
+{
+  "season": 2026,
+  "week": 12,
+  "mode": "tournament_ceiling",
+  "engine_version": "0.2.4",
+  "projection_sha256": "0da1b9bbb049f9f30b8a695fd699dd17aaeb0b07685b2bf368eb06afb03027c1",
+  "salary_sha256": "0b2a90d8223bd4f9f3f74c16af03793527487ab8c72d4e1d24582de5a1a382de",
+  "field": {
+    "median": 119,
+    "top": 204
+  },
+  "lineups": [
+    {
+      "label": "Optimizer lineup",
+      "kind": "untouched",
+      "exclusions": [],
+      "total_actual": 108.32,
+      "total_ceiling": 176.64,
+      "total_mean": 132.7,
+      "salary": 50000,
+      "top_pct": 68,
+      "players": [
+        {
+          "slot": "QB",
+          "player": "Trevor Lawrence",
+          "pos": "QB",
+          "team": "JAX",
+          "salary": 6700,
+          "ceiling": 29.64,
+          "mean": 21.23,
+          "actual": 16.42,
+          "own": "21%"
+        },
+        {
+          "slot": "RB",
+          "player": "Chase Brown",
+          "pos": "RB",
+          "team": "CIN",
+          "salary": 6400,
+          "ceiling": 21.82,
+          "mean": 16.6,
+          "actual": 4.0,
+          "own": "25%"
+        },
+        {
+          "slot": "RB",
+          "player": "Cam Skattebo",
+          "pos": "RB",
+          "team": "NYG",
+          "salary": 6100,
+          "ceiling": 21.36,
+          "mean": 16.14,
+          "actual": 7.3,
+          "own": "41%"
+        },
+        {
+          "slot": "WR",
+          "player": "Justin Jefferson",
+          "pos": "WR",
+          "team": "MIN",
+          "salary": 7800,
+          "ceiling": 23.47,
+          "mean": 18.16,
+          "actual": 15.4,
+          "own": "36%"
+        },
+        {
+          "slot": "WR",
+          "player": "Nico Collins",
+          "pos": "WR",
+          "team": "HOU",
+          "salary": 7100,
+          "ceiling": 22.29,
+          "mean": 16.98,
+          "actual": 19.2,
+          "own": "22%"
+        },
+        {
+          "slot": "WR",
+          "player": "Jakobi Meyers",
+          "pos": "WR",
+          "team": "JAX",
+          "salary": 4500,
+          "ceiling": 18.25,
+          "mean": 12.94,
+          "actual": 12.0,
+          "own": "48%"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Antonio Williams",
+          "pos": "WR",
+          "team": "WAS",
+          "salary": 4300,
+          "ceiling": 17.72,
+          "mean": 12.41,
+          "actual": 7.2,
+          "own": "26%"
+        },
+        {
+          "slot": "TE",
+          "player": "Chig Okonkwo",
+          "pos": "TE",
+          "team": "WAS",
+          "salary": 3900,
+          "ceiling": 14.2,
+          "mean": 10.35,
+          "actual": 6.8,
+          "own": "17%"
+        },
+        {
+          "slot": "DST",
+          "player": "Commanders",
+          "pos": "DST",
+          "team": "WAS",
+          "salary": 3200,
+          "ceiling": 7.89,
+          "mean": 7.89,
+          "actual": 20.0,
+          "own": "7%"
+        }
+      ]
+    }
+  ]
+}
