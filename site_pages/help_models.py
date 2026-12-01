@@ -115,9 +115,8 @@ best quote for the selected side as its execution line. Other inputs describe
 team form, quarterbacks, coaching, rest, and venue.
 
 **Every game still gets a pick.** **HIGH** (green) is the only highlighted slice: the
-model disagrees with the Tuesday US median by {HIGH_GAP:g} or more points, and the live line still
-does. If the line moves and that gap falls under {HIGH_GAP:g}, HIGH is dropped. A later market
-move alone cannot add HIGH, but an explicitly published model-version correction can change
+model disagrees with the Tuesday US median by {HIGH_GAP:g} or more points. A later market
+move alone cannot change HIGH, but an explicitly published model-version correction can change
 predictions and HIGH labels at the same frozen line. There is no medium tier. The last regular-season week is skipped
 for HIGH. Totals are not on the 2026 week page.
 

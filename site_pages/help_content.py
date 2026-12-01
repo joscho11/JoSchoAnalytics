@@ -394,9 +394,8 @@ def _render_edge_and_high() -> None:
 **Edge** is the gap between the model's predicted margin and the posted spread.
 For 2026, the Tuesday US median drives the model, pick, displayed edge, and HIGH
 qualification. **HIGH** is the highlighted slice when that disagreement is at
-least **{HIGH_GAP:g} points** and the live line still meets the same threshold.
-A later line can remove HIGH, but cannot create it mid-week. There is no live
-medium tier. A market move alone cannot add HIGH; a separately validated and
+least **{HIGH_GAP:g} points**. A later line move cannot change HIGH. There is no live
+medium tier. A separately validated and
 published model-version correction can change the model edge and HIGH label
 while retaining the frozen Tuesday line.
 

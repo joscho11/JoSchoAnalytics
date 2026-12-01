@@ -3,7 +3,7 @@
 Production lives in the private leftover Ridge (`nfl_spread_v3_prod`). For 2026
 releases, the Tuesday US median drives the model, pick, model edge, and HIGH
 flag. The best US Tuesday quote for that side is displayed separately and used
-for grading. A later market move alone cannot add HIGH; an explicitly published
+for grading. A later market move alone cannot change HIGH; an explicitly published
 model-version correction may change the edge and HIGH labels. No MEDIUM.
 
 The 2021-2025 benchmark below is the current leakage-fixed median-triggered
@@ -114,24 +114,10 @@ def tuesday_high(pred, tuesday_spread) -> bool:
 
 
 def display_high(pred, tuesday_spread, live_spread=None, *, season=LIVE_SEASON, week=1, game_type="REG") -> bool:
-    """True only if the Tuesday ticket was HIGH and the live line still is."""
+    """HIGH is fixed by the Tuesday line; later live prices do not change it."""
     if is_finale_week(season, week, game_type):
         return False
-    if not tuesday_high(pred, tuesday_spread):
-        return False
-    line = tuesday_spread if live_spread is None or pd.isna(live_spread) else live_spread
-    return abs(float(pred) - float(line)) >= HIGH_GAP
-
-
-def high_dropped(pred, tuesday_spread, live_spread, *, season=LIVE_SEASON, week=1, game_type="REG") -> bool:
-    """Tuesday ticket was HIGH; live line shrank it under HIGH_GAP."""
-    if is_finale_week(season, week, game_type):
-        return False
-    if not tuesday_high(pred, tuesday_spread):
-        return False
-    if live_spread is None or pd.isna(live_spread):
-        return False
-    return abs(float(pred) - float(live_spread)) < HIGH_GAP
+    return tuesday_high(pred, tuesday_spread)
 
 
 def has_pick(row) -> bool:
@@ -189,10 +175,6 @@ def row_qualifying_edge(row):
     return pred - line
 
 
-def row_live_spread(row):
-    return _num(row.get("live_spread_line"))
-
-
 def row_game_type(row) -> str:
     gt = row.get("game_type")
     if gt is None or pd.isna(gt) or str(gt) == "nan":
@@ -206,20 +188,6 @@ def row_display_high(row) -> bool:
     return display_high(
         row_pred(row),
         row_qualifying_spread(row),
-        row_live_spread(row),
-        season=int(row.get("season", LIVE_SEASON)),
-        week=int(row.get("week", 1)),
-        game_type=row_game_type(row),
-    )
-
-
-def row_high_dropped(row) -> bool:
-    if str(row.get("qb_scenario_verdict", "")).strip() in {"blend_no_high", "blend_split_no_high"}:
-        return False
-    return high_dropped(
-        row_pred(row),
-        row_qualifying_spread(row),
-        row_live_spread(row),
         season=int(row.get("season", LIVE_SEASON)),
         week=int(row.get("week", 1)),
         game_type=row_game_type(row),

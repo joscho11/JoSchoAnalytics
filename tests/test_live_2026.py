@@ -21,14 +21,12 @@ from live_2026 import (  # noqa: E402
     TRACKER_2025_MD5,
     attach_slate,
     display_high,
-    high_dropped,
     is_finale_week,
     is_live_season,
     leftover_to_home_margin,
     row_display_high,
     row_qualifying_edge,
     row_qualifying_spread,
-    row_high_dropped,
     season_high_record,
     sportsbook_to_nflverse,
     tracker_2025_payload,
@@ -89,18 +87,15 @@ def test_attach_slate_skips_already_logged_2026_row(tmp_path):
     assert len(out) == 272
 
 
-def test_display_high_demote_only():
+def test_display_high_is_fixed_by_tuesday_line():
     # HIGH_GAP is 3.0 (bumped from 2.5, see betting/live_2026.py history).
     assert tuesday_high(10, 6.9)
     assert not tuesday_high(10, 7.1)
     assert tuesday_high(10, 7)
     assert display_high(10, 7, None)
     assert display_high(10, 7, 6.5)
-    assert not display_high(10, 7, 8)
-    assert high_dropped(10, 7, 8)
-    assert not high_dropped(10, 7, None)
+    assert display_high(10, 7, 8)
     assert not display_high(10, 8, 6)
-    assert not high_dropped(10, 8, 6)
 
 
 def test_finale_week_never_high():
@@ -122,8 +117,7 @@ def test_row_helpers_and_live_season():
             "game_type": "REG",
         }
     )
-    assert not row_display_high(row)
-    assert row_high_dropped(row)
+    assert row_display_high(row)
 
 
 def test_2026_high_qualifies_off_median_and_shop_cannot_promote():
@@ -164,15 +158,13 @@ def test_blend_no_high_verdict_blocks_numeric_high_and_drop(verdict):
     })
     assert row_qualifying_edge(row) == 3.5
     assert not row_display_high(row)
-    assert not row_high_dropped(row)
 
-    # A split ticket never qualified, so a smaller live gap is not a demotion.
+    # A split ticket never qualified, regardless of a later live line.
     row["live_spread_line"] = 1.0
     assert not row_display_high(row)
-    assert not row_high_dropped(row)
 
 
-def test_blend_high_keeps_tuesday_threshold_and_live_demotion():
+def test_blend_high_keeps_tuesday_threshold_despite_live_movement():
     row = pd.Series({
         "ens_predicted_margin": 3.5,
         "tuesday_median_spread_line": 0.0,
@@ -182,17 +174,14 @@ def test_blend_high_keeps_tuesday_threshold_and_live_demotion():
         "week": 8,
     })
     assert row_display_high(row)
-    assert not row_high_dropped(row)
 
     row["live_spread_line"] = 1.0
-    assert not row_display_high(row)
-    assert row_high_dropped(row)
+    assert row_display_high(row)
 
     # A verdict cannot override an under-threshold Tuesday gap or promote live.
     row["tuesday_median_spread_line"] = 1.0
     row["live_spread_line"] = 0.0
     assert not row_display_high(row)
-    assert not row_high_dropped(row)
 
 
 @pytest.mark.parametrize("verdict", [None, float("nan"), "", "high_all_clear", "high_split", "scenario_high_only", "no_high"])
@@ -205,10 +194,8 @@ def test_legacy_qb_verdicts_keep_numeric_high_rules(verdict):
         "week": 8,
     })
     assert row_display_high(row)
-    assert not row_high_dropped(row)
     row["live_spread_line"] = 1.0
-    assert not row_display_high(row)
-    assert row_high_dropped(row)
+    assert row_display_high(row)
 
 
 def test_one_sided_wilson_claim_matches_locked_book():

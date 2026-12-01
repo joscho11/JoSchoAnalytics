@@ -37,7 +37,6 @@ from live_2026 import (
     live_high_refit_note,
     is_live_season,
     row_display_high,
-    row_high_dropped,
     row_qualifying_edge,
     row_qualifying_spread,
 )
@@ -61,8 +60,7 @@ def _live_notice():
     st.success(
         "**Live 2026 · Tuesday model.** Every game gets a pick. "
         f"**HIGH** (green) is a {HIGH_GAP:g}+ point disagreement with the Tuesday US median. "
-        f"If the line moves and that gap falls under {HIGH_GAP:g}, HIGH is dropped. "
-        "A market move alone cannot add a HIGH label; an explicitly published model-version "
+        "Later market moves do not change the HIGH label; an explicitly published model-version "
         "correction may change predictions and HIGH labels while keeping the frozen Tuesday "
         "line. The named best-available quote is used for execution and grading."
     )
@@ -765,7 +763,7 @@ def render():
                 <span style='font-size:11px;color:#888;letter-spacing:1px;text-transform:uppercase;'>Tuesday HIGH</span>
                 <span style='font-size:12px;background:#1a3a1a;border:1px solid #00c853;
                             border-radius:4px;padding:2px 8px;color:#00c853;'>HIGH</span>
-                <span style='font-size:11px;color:#93A0B1;'>Green card = {HIGH_GAP:g}+ points vs the Tuesday US median, and the live line still {HIGH_GAP:g}+. TUESDAY LINE and the displayed edge use the median. Best available names the locked sportsbook quote used for grading. Every other game still shows a pick. No medium tier. A line move can drop HIGH. It cannot create HIGH.</span>
+                <span style='font-size:11px;color:#93A0B1;'>Green card = {HIGH_GAP:g}+ points vs the Tuesday US median. TUESDAY LINE and the displayed edge use the median. Best available names the locked sportsbook quote used for grading. Every other game still shows a pick. No medium tier. Later line moves do not change HIGH.</span>
             </div>
         """, unsafe_allow_html=True)
     elif _has_consensus_col:
@@ -927,12 +925,8 @@ def render():
 
             if live:
                 is_high = bool(_public_high(row))
-                dropped = bool(row_high_dropped(row))
                 if is_high:
                     tier_html = "&nbsp;&nbsp;<span style='background:#1a3a1a;border:1px solid #00c853;border-radius:4px;padding:1px 6px;font-size:11px;color:#00c853;font-weight:700'>HIGH PICK</span>"
-                elif dropped:
-                    tier_html = "&nbsp;&nbsp;<span style='background:#3a2a12;border:1px solid #ff9800;border-radius:4px;padding:1px 6px;font-size:11px;color:#ff9800'>LINE MOVED · no longer HIGH</span>"
-                    is_high = False
                 elif has_pick(row):
                     tier_html = ""
                     is_high = False
