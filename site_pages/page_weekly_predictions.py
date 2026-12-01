@@ -265,6 +265,14 @@ def _signed(value) -> str:
     return f"{float(value):+.1f}"
 
 
+def _tuesday_line(value) -> str:
+    """Keep quarter-point medians while retaining one decimal for whole lines."""
+    if value is None or pd.isna(value):
+        return "—"
+    result = f"{float(value):+.2f}".rstrip("0")
+    return result + "0" if result.endswith(".") else result
+
+
 def _scenario_items(row) -> tuple[list[dict], str]:
     """QB scenarios parsed from the release row, and the verdict computed by the producer."""
     raw = row.get("qb_scenarios")
@@ -425,8 +433,8 @@ def _render_qb_scenarios(items: list[dict], verdict: str, home: str, away: str, 
     """Simple view for a game whose QB is not settled: one equal card per listed QB, then one verdict."""
     st.markdown(
         f"<div style='font-size:12px;color:#93A0B1;margin:2px 0 6px'>Tuesday line: "
-        f"<b style='color:#ccc'>{_html.escape(public_team_abbr(home))} {_signed(-float(spread))}</b> &nbsp;|&nbsp; "
-        f"<b style='color:#ccc'>{_html.escape(public_team_abbr(away))} {_signed(float(spread))}</b>. "
+        f"<b style='color:#ccc'>{_html.escape(public_team_abbr(home))} {_tuesday_line(-float(spread))}</b> &nbsp;|&nbsp; "
+        f"<b style='color:#ccc'>{_html.escape(public_team_abbr(away))} {_tuesday_line(float(spread))}</b>. "
         + (
             "The starter is not settled. The official pick blends the QBs below by their chance of starting; "
             "QB paths are shown for context."
@@ -869,8 +877,8 @@ def render():
             # Convention (all weeks, live and historic): away team on top, home team on the bottom.
             top_team      = away
             bot_team      = home
-            top_spread    = fmt(spread)
-            bot_spread    = fmt(-spread)
+            top_spread    = _tuesday_line(spread) if live else fmt(spread)
+            bot_spread    = _tuesday_line(-spread) if live else fmt(-spread)
             # Display predictions in sportsbook style (favorite shows negative, underdog positive)
             # to match how the SPREAD column is displayed. Internally `predicted` is the model's
             # home_margin estimate (positive = home wins), so we negate for the home team's display

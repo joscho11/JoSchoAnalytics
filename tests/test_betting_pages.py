@@ -30,6 +30,20 @@ def _control_keys(at):
     return {getattr(w, "key", None) for w in list(at.selectbox) + list(at.slider)}
 
 
+def test_week13_tuesday_median_keeps_quarter_point(tmp_path):
+    at = _render_page(tmp_path, "page_weekly_predictions")
+    next(w for w in at.selectbox if getattr(w, "key", None) == "wp_season").set_value(2026)
+    next(w for w in at.selectbox if getattr(w, "key", None) == "wp_week").set_value(13)
+    at.run()
+    assert not at.exception, at.exception
+    markup = " ".join(str(item.value) for item in at.markdown)
+    assert "+15.25" in markup and "-15.25" in markup
+    import page_weekly_predictions as page
+    assert page._tuesday_line(15) == "+15.0"
+    assert page._tuesday_line(-15.5) == "-15.5"
+    assert page._tuesday_line(None) == "—"
+
+
 def test_weekly_predictions_renders_and_owns_controls(tmp_path):
     at = _render_page(tmp_path, "page_weekly_predictions")
     keys = _control_keys(at)
