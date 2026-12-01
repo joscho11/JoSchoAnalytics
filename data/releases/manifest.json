@@ -4,9 +4,9 @@
       "fantasy": {
         "latest": {
           "build_id": "fantasy-2026w12-3ee07ee0bbf7",
-          "final_games": 15,
-          "graded_at": "2026-11-30T08:28:44Z",
-          "graded_rows": 308,
+          "final_games": 16,
+          "graded_at": "2026-12-01T15:02:04Z",
+          "graded_rows": 410,
           "season": 2026,
           "week": 12
         }
@@ -14,9 +14,9 @@
       "predictions": {
         "latest": {
           "build_id": "predictions-2026w12-11e7f98ab952",
-          "final_games": 15,
-          "graded_at": "2026-11-30T08:28:44Z",
-          "graded_rows": 13,
+          "final_games": 16,
+          "graded_at": "2026-12-01T15:02:05Z",
+          "graded_rows": 14,
           "season": 2026,
           "week": 12
         }
@@ -1619,19 +1619,19 @@
           "build_id": "fantasy-2026w12-3ee07ee0bbf7",
           "grading": {
             "artifact": "data/releases/results/fantasy/2026/week12/fantasy-2026w12-3ee07ee0bbf7-graded.csv",
-            "artifact_sha256": "2ca436fdeaea2bdce7e0645fd3fee3869ec484eb878b191195760735c28ca3b1",
-            "complete": false,
-            "final_games": 15,
-            "graded_at": "2026-11-30T08:28:44Z",
-            "graded_rows": 308,
+            "artifact_sha256": "e9afe979af45ad9ecc32c4da9ad8c679cbf8df8574013b733fd1038d90a760d3",
+            "complete": true,
+            "final_games": 16,
+            "graded_at": "2026-12-01T15:02:04Z",
+            "graded_rows": 410,
             "metadata": "data/releases/results/fantasy/2026/week12/fantasy-2026w12-3ee07ee0bbf7-graded.json",
-            "missing_actuals": 102,
+            "missing_actuals": 0,
             "product": "fantasy",
             "schema_version": 1,
             "season": 2026,
             "source_build": "fantasy-2026w12-3ee07ee0bbf7",
             "week": 12,
-            "zero_filled_after_complete_feed": false
+            "zero_filled_after_complete_feed": true
           },
           "metadata": "data/releases/builds/fantasy/2026/week12/fantasy-2026w12-3ee07ee0bbf7/metadata.json",
           "model_version": "weekly-fantasy-v2-workload_v2-d5cc44f7611a",
@@ -19593,11 +19593,11 @@
           "build_id": "predictions-2026w12-11e7f98ab952",
           "grading": {
             "artifact": "data/releases/results/predictions/2026/week12/predictions-2026w12-11e7f98ab952-graded.csv",
-            "artifact_sha256": "b669041e3dd6bc41645cc45ccd86c05867826f46cd911e83aae4e94c6c8360fb",
-            "complete": false,
-            "final_games": 15,
-            "graded_at": "2026-11-30T08:28:44Z",
-            "graded_rows": 13,
+            "artifact_sha256": "66b9dea6efc3197343c44d06c31736b5a401eb31ab88768cdaf9c6fa3f996c1a",
+            "complete": true,
+            "final_games": 16,
+            "graded_at": "2026-12-01T15:02:05Z",
+            "graded_rows": 14,
             "metadata": "data/releases/results/predictions/2026/week12/predictions-2026w12-11e7f98ab952-graded.json",
             "product": "predictions",
             "pushes": 2,
@@ -19666,5 +19666,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-01T14:54:07Z"
+  "updated_at": "2026-12-01T15:02:05Z"
 }
