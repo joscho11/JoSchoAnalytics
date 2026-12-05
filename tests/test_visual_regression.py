@@ -184,7 +184,11 @@ def test_visual_fixture_load_renders_intelligence_tabs(tmp_path, monkeypatch):
 def test_linux_has_every_baseline_png(update_visual):
     if update_visual or not sys.platform.startswith("linux"):
         return
-    expected = {f"{case_id}.png" for case_id in _CASE_IDS}
+    expected = {
+        f"{case_id}.png"
+        for case_id, (scene, _) in zip(_CASE_IDS, _CASES)
+        if not scene.live_data
+    }
     found = {path.name for path in _BASELINES.glob("*.png")}
     missing = sorted(expected - found)
     assert not missing, (
@@ -281,6 +285,8 @@ def test_page_screenshot(browser, app_url, update_visual, scene, viewport):
         _ARTIFACTS.mkdir(parents=True, exist_ok=True)
         if os.environ.get("SAVE_VISUAL_ARTIFACTS") == "1":
             (_ARTIFACTS / name).write_bytes(png)
+        if scene.live_data:
+            return
         if update_visual:
             _BASELINES.mkdir(parents=True, exist_ok=True)
             baseline.write_bytes(png)

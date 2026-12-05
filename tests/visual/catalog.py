@@ -59,6 +59,9 @@ class Scene:
     must_contain: tuple[str, ...] = ()
     must_not_contain: tuple[str, ...] = ()
     nav_route: str | None = field(default=None)
+    # The page redraws from each week's releases and grades, so a committed PNG
+    # goes stale on the next publish. Copy and overflow checks only.
+    live_data: bool = False
 
     def __post_init__(self) -> None:
         if self.nav_route is None:
@@ -75,6 +78,7 @@ def _s(
     viewports: tuple[str, ...] = ALL_VIEWPORTS,
     must_contain: tuple[str, ...] = (),
     must_not_contain: tuple[str, ...] = (),
+    live_data: bool = False,
 ) -> Scene:
     return Scene(
         id=scene_id,
@@ -85,6 +89,7 @@ def _s(
         viewports=viewports,
         must_contain=must_contain,
         must_not_contain=must_not_contain,
+        live_data=live_data,
     )
 
 
@@ -123,7 +128,8 @@ SCENES: tuple[Scene, ...] = (
         "this_week_home",
         "matchup",
         "this-week",
-        must_contain=("This week",),
+        must_contain=("This week", "Weekly fantasy"),
+        live_data=True,
     ),
     _s(
         "wf_published_2025w10",
@@ -159,7 +165,8 @@ SCENES: tuple[Scene, ...] = (
         "credibility",
         "track-record",
         query="tr_season=2026",
-        must_contain=("Live 2026",),
+        must_contain=("Live 2026", "HIGH picks"),
+        live_data=True,
     ),
     _s(
         "help",
@@ -414,6 +421,7 @@ SCENES: tuple[Scene, ...] = (
         "fantasy",
         "dfs-optimizer",
         must_contain=("DFS optimizer", "Upload a DraftKings"),
+        live_data=True,
     ),
     _s(
         "dfs_uploaded",
