@@ -32,10 +32,10 @@ _STABILIZE_CSS = """
 [data-testid="stStatusWidget"],
 [data-testid="stToolbar"],
 [data-testid="stDecoration"] { visibility: hidden !important; }
-iframe, video, [data-testid="stIFrame"],
-.js-plotly-plot .main-svg, .js-plotly-plot canvas {
-  visibility: hidden !important;
-}
+iframe, video, [data-testid="stIFrame"] { visibility: hidden !important; }
+/* Charts must be in the capture. Only their pointer-driven overlays are hidden. */
+.js-plotly-plot .modebar-container,
+.js-plotly-plot .hoverlayer { visibility: hidden !important; }
 * { caret-color: transparent !important; }
 html { scrollbar-width: none !important; }
 ::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
@@ -47,6 +47,24 @@ html { scrollbar-width: none !important; }
   }
 }
 """
+
+# One entry per Plotly chart that takes up space (inactive tabs and the unused
+# phone/desktop twin are skipped). ready: drawn at its container's current size.
+_CHART_STATE = r"""() => [...document.querySelectorAll('.js-plotly-plot')]
+  .map(plot => ({plot, box: plot.getBoundingClientRect()}))
+  .filter(({box}) => box.width > 0 && box.height > 0)
+  .map(({plot, box}) => {
+    const layout = plot._fullLayout;
+    const svg = plot.querySelector('.main-svg');
+    const drawn = !!(layout && svg);
+    const size = drawn ? svg.getBoundingClientRect() : null;
+    return {
+      ready: drawn && Math.abs(size.width - box.width) <= 1
+        && Math.abs(size.height - box.height) <= 1,
+      sig: [Math.round(box.width), Math.round(box.height),
+            drawn ? plot.querySelector('.svg-container').innerHTML.length : 0].join('x'),
+    };
+  })"""
 
 _LAYOUT_PROBE = r"""() => {
   const vw = document.documentElement.clientWidth;
@@ -272,6 +290,30 @@ def wait_for_stable_layout(page, timeout_ms: int = 8_000) -> None:
         page.wait_for_timeout(250)
 
 
+def wait_for_charts(page, timeout_ms: int = 20_000) -> None:
+    """Block until every visible chart is drawn at final size and stops changing.
+
+    Raises instead of letting a blank or half-resized chart into a screenshot.
+    """
+    page.evaluate("() => document.fonts.ready.then(() => true)")
+    last = None
+    hits = 0
+    charts: list[dict] = []
+    deadline = time.monotonic() + timeout_ms / 1000
+    while time.monotonic() < deadline:
+        charts = page.evaluate(_CHART_STATE)
+        sig = [chart["sig"] for chart in charts]
+        if sig == last and all(chart["ready"] for chart in charts):
+            hits += 1
+            if hits >= 3:
+                return
+        else:
+            hits = 0
+            last = sig
+        page.wait_for_timeout(250)
+    raise AssertionError(f"charts did not settle within {timeout_ms}ms: {charts}")
+
+
 def screenshot_png(page) -> bytes:
     """Full document, not Streamlit's inner viewport scroller."""
     page.evaluate(
@@ -294,4 +336,6 @@ def screenshot_png(page) -> bytes:
         }"""
     )
     page.wait_for_timeout(200)
+    # Expanding the scrollers can resize charts, so settle them after it.
+    wait_for_charts(page)
     return page.screenshot(full_page=True, type="png", animations="disabled")

@@ -564,7 +564,6 @@ def render():
     if df.empty:
         st.warning("predictions_tracker.csv has no rows yet. Run the prediction pipeline to populate it.")
         st.stop()
-    _calib = dashboard_data.load_calibration(df)
     totals_df = dashboard_data.load_totals()
     default_season, default_week = page_common.release_default_selection(
         "predictions", (2025, 10)
@@ -790,6 +789,8 @@ def render():
 
         # One honest line per tab: how each tier has actually covered historically, with a
         # Wilson CI so a thin live sample doesn't read as a guarantee (betting/calibration.py).
+        # Only the viewed season: other seasons in the tracker come from a different model.
+        _calib = dashboard_data.load_calibration(df[df['season'] == season])
         if _calib.get("n_graded"):
             _bt = _calib["by_tier"]
             _parts = []

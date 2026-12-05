@@ -164,6 +164,24 @@ def test_weekly_predictions_shows_min_edge_on_2025_demo(tmp_path):
     assert "wp_edge" in keys, f"2025 demo must keep Min Edge; got {keys}"
 
 
+def test_weekly_predictions_2025_cover_rate_excludes_other_seasons(tmp_path):
+    """The three-model consensus line must not pool 2026 results from the Tuesday model.
+
+    The 2025 demo is frozen, so its record is pinned: 117 graded, HIGH 11/17,
+    MED 25/42, PASS 30/58.
+    """
+    at = _render_page(tmp_path, "page_weekly_predictions")
+    next(w for w in at.selectbox if getattr(w, "key", None) == "wp_season").set_value(2025)
+    next(w for w in at.selectbox if getattr(w, "key", None) == "wp_week").set_value(17)
+    at.run()
+    assert not at.exception, at.exception
+    line = next(str(m.value) for m in at.markdown if "Historical cover rate" in str(m.value))
+    assert "(117 graded bets)" in line
+    for label, rate, n in (("HIGH", "64.7", 17), ("MED", "59.5", 42), ("PASS", "51.7", 58)):
+        tier = line.split(f">{label}</b>")[1].split("</span>")[0]
+        assert f"{rate}%" in tier and f"n={n})" in tier, (label, tier)
+
+
 def test_weekly_predictions_reads_shared_season_week_url(tmp_path):
     h = tmp_path / "h_weekly_query.py"
     h.write_text(

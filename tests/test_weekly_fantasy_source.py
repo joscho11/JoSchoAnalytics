@@ -223,6 +223,71 @@ def test_weekly_fantasy_defaults_to_latest_published_week(tmp_path):
     assert not any(exp.label == "Why Sleeper is included for Week 1" for exp in at.expander)
 
 
+def test_unpublished_week_label_is_short_enough_for_a_phone_selectbox(tmp_path):
+    at = _render_weekly(tmp_path)
+    week = next(widget for widget in at.selectbox if widget.key == "wf_week")
+    assert "Week 18 · TBD" in week.options or "Week 17 · TBD" in week.options
+    # The half-width selectbox on a 360px phone holds about 13 characters.
+    assert all(len(option) <= 13 for option in week.options)
+
+
+def _next_captions(tmp_path, monkeypatch, pointer, selected, built_weeks, active):
+    """render_release_status against a synthetic manifest; returns its captions."""
+    import page_common
+
+    builds = {
+        f"b{season}w{week}": {"season": season, "week": week} for season, week in built_weeks
+    }
+    manifest = {"products": {"fantasy": {
+        "active_build": f"b{active[0]}w{active[1]}",
+        "builds": builds,
+        "next_release": {"season": pointer[0], "week": pointer[1], "scheduled_for": None},
+    }}}
+    captions = []
+    monkeypatch.setattr(page_common, "load_release_manifest", lambda: manifest)
+    monkeypatch.setattr(
+        page_common, "_manifest_release_status",
+        lambda product, season, week, **kwargs: {
+            "status": "Published" if (season, week) in built_weeks else "Awaiting projections",
+            "icon": ":material/check_circle:", "color": "green", "detail": "detail",
+        },
+    )
+    monkeypatch.setattr(page_common.st, "badge", lambda *args, **kwargs: None)
+    monkeypatch.setattr(page_common.st, "caption", captions.append)
+    page_common.render_release_status("fantasy", *selected)
+    return [text for text in captions if str(text).startswith("Next:")]
+
+
+def test_next_caption_is_hidden_when_the_pointer_lags_the_published_builds(tmp_path, monkeypatch):
+    built = [(2025, 17), (2026, 8), (2026, 12)]
+    for pointer in ((2026, 7), (2026, 8), (2026, 12)):
+        # Active may be rolled back below the latest published week; latest still counts.
+        for active in ((2026, 12), (2026, 8)):
+            assert _next_captions(
+                tmp_path, monkeypatch, pointer, (2025, 17), built, active
+            ) == []
+
+
+def test_next_caption_shows_a_pointer_ahead_of_every_build(tmp_path, monkeypatch):
+    built = [(2025, 17), (2026, 12)]
+    assert _next_captions(tmp_path, monkeypatch, (2026, 13), (2026, 12), built, (2026, 12)) == [
+        "Next: 2026 Week 13 · Awaiting projections. detail"
+    ]
+
+
+def test_2025_demo_page_shows_no_stale_next_caption(tmp_path):
+    at = _render_weekly(tmp_path)
+    at = next(w for w in at.selectbox if w.key == "wf_season").set_value(2025).run()
+    at = next(w for w in at.selectbox if w.key == "wf_week").set_value(17).run()
+    assert not at.exception, at.exception
+    import page_common
+
+    manifest = page_common.load_release_manifest()
+    upcoming = page_common._upcoming_release_week(manifest, "fantasy")
+    shown = [str(c.value) for c in at.caption if str(c.value).startswith("Next:")]
+    assert bool(shown) == (upcoming is not None)
+
+
 def test_manual_qb_default_renders_source_out_warning_and_player(tmp_path):
     path = tmp_path / "projections_2026_week07.csv"
     pd.DataFrame({
@@ -554,9 +619,16 @@ def test_preview_phone_grid_keeps_ranking_columns():
     postgame = ["Player", "Proj Pts", "Actual Pts", "Finish"]
     assert sum(page._WF_PHONE_POSTGAME_WIDTHS[column] for column in postgame) <= 330
     assert page._WF_PHONE_POSTGAME_WIDTHS["Player"] >= 180
-    # The 2025 demo grids with actuals keep their "#" and the compact widths.
-    demo = ["#", "Player", "Opponent", "Proj Pts", "Actual Pts"]
+    # The 2025 demo grids with actuals drop "#" and use the compact widths.
+    demo = ["Player", "Opponent", "Proj Pts", "Actual Pts"]
     assert sum(page._WF_PHONE_ACTUALS_WIDTHS[column] for column in demo) <= 330
+    # Pregame grids keep "#". Every grid fits "Matthew Stafford - LAR" in Player.
+    pregame = ["#", "Player", "Opponent", "Proj Pts"]
+    assert sum(page._WF_PHONE_WIDTHS[column] for column in pregame) <= 330
+    for widths in (
+        page._WF_PHONE_WIDTHS, page._WF_PHONE_ACTUALS_WIDTHS, page._WF_PHONE_POSTGAME_WIDTHS,
+    ):
+        assert widths["Player"] >= 178
 
 
 def test_week_one_phone_grid_keeps_sleeper_beside_model_projection():
@@ -573,7 +645,7 @@ def test_week_one_phone_grid_keeps_sleeper_beside_model_projection():
     ]
 
 
-def test_phone_grids_with_actuals_get_short_headers_and_tight_widths():
+def test_phone_grids_get_short_headers_and_tight_widths():
     desktop = {
         name: st.column_config.NumberColumn(name, format="%.1f", help=f"{name} help")
         for name in ("#", "Player", "Opponent", "Proj Pts", "Actual Pts", "Finish", "Health")
@@ -586,16 +658,16 @@ def test_phone_grids_with_actuals_get_short_headers_and_tight_widths():
         "#": "#", "Player": "Player", "Proj Pts": "Proj", "Actual Pts": "Actual",
         "Finish": "Finish", "Opponent": "Opp",
     }
-    assert with_actuals["Actual Pts"]["width"] == 56 and with_actuals["Finish"]["width"] == 50
+    assert with_actuals["Actual Pts"]["width"] == 52 and with_actuals["Finish"]["width"] == 50
     assert with_actuals["Proj Pts"]["help"] == "Proj Pts help"
     assert with_actuals["#"]["pinned"] is True and with_actuals["Player"]["pinned"] is True
 
-    # No actuals (pregame, Week 7): headers and widths are exactly what they were.
+    # No actuals (pregame): same short headers, "#" kept.
     pregame = weekly._phone_column_config(["#", "Player", "Opponent", "Proj Pts"], desktop)
     assert {k: v["label"] for k, v in pregame.items()} == {
-        "#": "#", "Player": "Player", "Opponent": "Opponent", "Proj Pts": "Proj Pts",
+        "#": "#", "Player": "Player", "Opponent": "Opp", "Proj Pts": "Proj",
     }
-    assert [pregame[k]["width"] for k in pregame] == [36, 140, 60, 60]
+    assert [pregame[k]["width"] for k in pregame] == [30, 178, 54, 46]
 
 
 def test_phone_column_config_preserves_desktop_help_and_formats():
@@ -1142,8 +1214,8 @@ def test_demo_week_with_live_actuals_keeps_actual_pts_inside_the_phone_grid(tmp_
     desktop = next(f for f in frames if "Off EPA" in f.columns)
     phone = next(f for f in frames if "Off EPA" not in f.columns)
     assert desktop["Actual Pts"].eq(12.5).all()
-    assert list(phone.columns) == weekly.LEGACY_PHONE_COLUMNS
-    # Without actuals the phone grid is unchanged: Health follows Proj Pts as before.
+    assert list(phone.columns) == [c for c in weekly.LEGACY_PHONE_COLUMNS if c != "#"]
+    # Actual Pts comes before Health, so Health is the column that scrolls in.
     assert weekly.LEGACY_PHONE_COLUMNS == ["#", "Player", "Opponent", "Proj Pts", "Actual Pts", "Health"]
 
 

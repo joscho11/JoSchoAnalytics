@@ -299,7 +299,7 @@ def _schedule_luck_figure(cl_df):
     luck_span = max(1.0, float(luck_sorted["luck_delta"].abs().max()) * 1.3)
     fig.add_vline(x=0, line_color="#94a3b8", line_width=1)
     fig.update_layout(
-        title="Schedule Luck: Actual Wins Minus All-Play Expected Wins",
+        title="Schedule Luck:<br>Actual vs All-Play Expected Wins",
         height=max(430, 40 * len(luck_sorted) + 120),
         template="plotly_dark",
         paper_bgcolor="rgba(0,0,0,0)",

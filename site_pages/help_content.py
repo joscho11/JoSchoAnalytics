@@ -245,7 +245,8 @@ Product pages carry a short status line under the title.
 
 - **Validated <date>:** the date the current release was published.
 - **Next: <season> Week N is published / scheduled / projections not out yet:** where
-  the next release stands. It is hidden when it would lag the week you selected.
+  the next release stands. It is hidden when it would lag the week you selected or
+  the newest published week.
 - **Pregame / Postgame:** on Weekly Fantasy, whether the selected week's games are
   still ahead (Pregame) or graded (Postgame).
 - **Last updated:** when the most recent revision of that release was built.

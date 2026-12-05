@@ -67,16 +67,13 @@ def render_release_status(product: str, season: int, week: int) -> dict:
     )
     st.badge(state["status"], icon=state["icon"], color=state["color"])
     st.caption(_humanize_stamps(state["detail"]))
-    next_release = manifest.get("products", {}).get(product, {}).get("next_release") or {}
-    try:
-        next_season, next_week = int(next_release["season"]), int(next_release["week"])
-    except (KeyError, TypeError, ValueError):
-        next_season = next_week = None
+    upcoming_week = _upcoming_release_week(manifest, product)
     if (
         state["status"] == "Published"
-        and next_season is not None
-        and (next_season, next_week) > (int(season), int(week))
+        and upcoming_week is not None
+        and upcoming_week > (int(season), int(week))
     ):
+        next_season, next_week = upcoming_week
         upcoming = _manifest_release_status(
             product, next_season, next_week, manifest=manifest, root=_HERE
         )
@@ -84,6 +81,30 @@ def render_release_status(product: str, season: int, week: int) -> dict:
             f"Next: {next_season} Week {next_week} · {upcoming['status']}. {_humanize_stamps(upcoming['detail'])}"
         )
     return state
+
+
+def _upcoming_release_week(manifest: dict, product: str) -> tuple[int, int] | None:
+    """The product's next_release week, only while it is ahead of every release.
+
+    The pointer is set by hand (``publishing.cli schedule``) and publishing never
+    advances it, so once a build reaches or passes that week it is not "next".
+    """
+    state = manifest.get("products", {}).get(product) or {}
+
+    def week_of(entry):
+        try:
+            return int(entry["season"]), int(entry["week"])
+        except (KeyError, TypeError, ValueError):
+            return None
+
+    pointer = week_of(state.get("next_release") or {})
+    if pointer is None:
+        return None
+    # Every recorded build, which includes the active one.
+    released = (week_of(build) for build in (state.get("builds") or {}).values())
+    if any(week is not None and week >= pointer for week in released):
+        return None
+    return pointer
 
 
 def query_value(name: str):

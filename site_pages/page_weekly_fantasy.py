@@ -57,26 +57,21 @@ LEGACY_PHONE_COLUMNS = ["#", "Player", "Opponent", "Proj Pts", "Actual Pts", "He
 PREVIEW_PHONE_POSTGAME_COLUMNS = [
     "Player", "Proj Pts", "Actual Pts", "Finish", "Opponent", "Health",
 ]
-# The phone table had no explicit column_config of its own (dataframe_phone_desktop's
-# fallback just filters the desktop config down to these columns, none of which carry
-# a width), so the grid auto-sized every column and ellipsized "Opponent" to "Oppo...".
-# Same unchanged header text and format/help as the desktop config; width and pinning
-# only, per column.
+# The phone grid needs its own widths and short headers, or the grid auto-sizes every
+# column and ellipsizes them. Player is wide enough for names such as "Matthew Stafford -
+# LAR". "#" through Health total 348px, inside the ~362px grid of a 390px phone.
+# Same format/help as the desktop config; width, label and pinning only.
 _WF_PHONE_WIDTHS = {
-    "#": 36, "Player": 140, "Opponent": 60, "Proj Pts": 60,
-    "Health": 46, "Actual Pts": 64, "Sleeper": 56, "Finish": 52,
+    "#": 30, "Player": 178, "Opponent": 54, "Proj Pts": 46,
+    "Health": 40, "Actual Pts": 52, "Sleeper": 56, "Finish": 52,
 }
-# Once a phone grid carries actuals it gets short headers and tighter widths. The
-# columns up to Finish (or Actual Pts on the older demo grid) total about 324px, so
-# they stay inside the ~334px grid of a 360px phone instead of clipping the last one.
-_WF_PHONE_ACTUALS_WIDTHS = {
-    **_WF_PHONE_WIDTHS, "#": 30, "Opponent": 56, "Proj Pts": 48, "Actual Pts": 56, "Finish": 50,
+_WF_PHONE_LABELS = {
+    "Opponent": "Opp", "Proj Pts": "Proj", "Actual Pts": "Actual", "Health": "Inj",
 }
-_WF_PHONE_ACTUALS_LABELS = {"Opponent": "Opp", "Proj Pts": "Proj", "Actual Pts": "Actual"}
+# A grid with actuals drops the "#" counter, so the columns up to Actual Pts total 330px.
+_WF_PHONE_ACTUALS_WIDTHS = {**_WF_PHONE_WIDTHS, "Proj Pts": 44, "Finish": 50}
 # Postgame grid: Player 186 plus Proj, Actual and Finish totals 328px, still inside the grid.
-_WF_PHONE_POSTGAME_WIDTHS = {
-    **_WF_PHONE_ACTUALS_WIDTHS, "Player": 186, "Proj Pts": 44, "Actual Pts": 52, "Finish": 46,
-}
+_WF_PHONE_POSTGAME_WIDTHS = {**_WF_PHONE_ACTUALS_WIDTHS, "Player": 186, "Finish": 46}
 PREVIEW_PROJECTED_COLUMNS = {
     "QB": ["Proj Pass Yds", "Proj Rush Yds"],
     "RB": ["Proj Rush Yds", "Proj Rec Yds"],
@@ -224,7 +219,7 @@ def _fantasy_season_week_controls(
             week_kwargs["index"] = weeks.index(want) if want in weeks else 0
         week = int(cols[1].selectbox(
             "Week", weeks,
-            format_func=lambda n: f"Week {n}" if (season, n) in available else f"Week {n} · Not yet scheduled",
+            format_func=lambda n: f"Week {n}" if (season, n) in available else f"Week {n} · TBD",
             **week_kwargs,
         ))
         page_common.sync_query_value("wf_week", week)
@@ -541,10 +536,10 @@ def _preview_phone_columns(
 def _phone_column_config(
     phone_keep: list[str], desktop_config: dict, *, postgame: bool = False,
 ) -> dict:
-    """Reuse each desktop column's content and override only phone width/pinning.
+    """Reuse each desktop column's content and override only phone width, label and pinning.
 
-    A grid that carries Actual Pts also gets the short headers and tighter widths, and
-    the postgame grid gives Player the room it needs.
+    A grid that carries Actual Pts gets tighter widths, and the postgame grid gives
+    Player a little more room.
     """
     with_actuals = "Actual Pts" in phone_keep
     widths = _WF_PHONE_ACTUALS_WIDTHS if with_actuals else _WF_PHONE_WIDTHS
@@ -556,8 +551,8 @@ def _phone_column_config(
             continue
         config = dict(desktop_config[col])
         config["width"] = widths[col]
-        if with_actuals and col in _WF_PHONE_ACTUALS_LABELS:
-            config["label"] = _WF_PHONE_ACTUALS_LABELS[col]
+        if col in _WF_PHONE_LABELS:
+            config["label"] = _WF_PHONE_LABELS[col]
         if col in {"#", "Player"}:
             config["pinned"] = True
         phone_config[col] = config
@@ -1654,6 +1649,9 @@ def render():
                     )
                 else:
                     phone_keep = [col for col in LEGACY_PHONE_COLUMNS if col in tbl.columns]
+                if "Actual Pts" in phone_keep:
+                    # No room for the row counter beside a full name and the actuals.
+                    phone_keep = [col for col in phone_keep if col != "#"]
                 dataframe_phone_desktop(
                     tbl.style.apply(style_fn, axis=None),
                     tbl[phone_keep].style.apply(style_fn, axis=None),
