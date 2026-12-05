@@ -2204,6 +2204,7 @@ def render():
                                 "zeroline": False,
                             },
                         )
+                        page_common.spread_scatter_labels(_fig_map)
                         page_common.plotly_labeled_scatter(_fig_map, slug="leaderboard-map")
 
                         def _names(_frame):
@@ -2533,7 +2534,7 @@ def render():
                         if _highlight_labels:
                             _highlighted = _matchup_df.loc[list(_highlight_labels)].copy()
                             _highlighted["record_label"] = [
-                                " / ".join(_highlight_labels[index])
+                                "<br>".join(_highlight_labels[index])
                                 for index in _highlighted.index
                             ]
                             _fig_chaos.add_trace(go.Scatter(
@@ -2580,6 +2581,7 @@ def render():
                             },
                             legend={"title": "Season", "orientation": "h", "y": -0.18},
                         )
+                        page_common.spread_scatter_labels(_fig_chaos)
                         page_common.plotly_labeled_scatter(_fig_chaos, slug="hof-chaos")
 
                         _shootout_type = (
@@ -3748,7 +3750,8 @@ def render():
                         _eligible_cl["luck_delta"].idxmin()
                     ]
 
-                    _c1, _c2, _c3, _c4 = st.columns(4)
+                    with st.container(key="jsa-lh-consistency-cards"):
+                        _c1, _c2, _c3, _c4 = st.columns(4)
                     with _c1:
                         st.metric(
                             "Most Consistent", _most_consistent["manager"],
@@ -3779,11 +3782,11 @@ def render():
                         )
 
                     _median_volatility = float(_cl_df["volatility"].median())
-                    _vol_top = max(
-                        1.0,
-                        float(_cl_df["volatility"].max()) * 1.15,
-                        _median_volatility * 1.15,
-                    )
+                    # Fit the swing axis to the data; starting at zero squeezed every
+                    # manager into one band and stacked their names.
+                    _vol_low = float(_cl_df["volatility"].min())
+                    _vol_high = float(_cl_df["volatility"].max())
+                    _vol_pad = max(1.0, (_vol_high - _vol_low) * 0.2)
                     _fig_consistency = go.Figure(go.Scatter(
                         x=_cl_df["avg_above_league"],
                         y=_cl_df["volatility"],
@@ -3827,10 +3830,11 @@ def render():
                         },
                         yaxis={
                             "title": "Week-to-week swing vs league (steadier at top)",
-                            "range": [_vol_top, -0.4],
+                            "range": [_vol_high + _vol_pad, max(0.0, _vol_low - _vol_pad)],
                             "gridcolor": "rgba(148,163,184,0.16)",
                         },
                     )
+                    page_common.spread_scatter_labels(_fig_consistency)
                     page_common.plotly_labeled_scatter(_fig_consistency, slug="consistency")
 
                     _top_scorer = _cl_df.loc[_cl_df["avg_above_league"].idxmax()]

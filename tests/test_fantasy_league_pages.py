@@ -508,6 +508,42 @@ def test_espn_account_keeps_one_name_across_seasons():
     ]
 
 
+def test_scatter_labels_move_apart_without_leaving_the_plot():
+    import plotly.graph_objects as go
+    import page_common
+
+    names = ["Christopher Example", "Alexandria Sample", "Jordan Placeholder"]
+    figure = go.Figure(go.Scatter(
+        # Two managers on the same spot, and one against the right edge.
+        x=[0.0, 0.0, 10.0], y=[5.0, 5.0, 1.0], text=names,
+        mode="markers+text", textposition="top center", marker={"size": 14},
+    ))
+    figure.update_layout(
+        height=500, margin={"t": 50, "b": 50},
+        xaxis={"range": [-10, 10.5]}, yaxis={"range": [0, 10]},
+    )
+    positions = page_common.spread_scatter_labels(figure).data[0].textposition
+    assert positions[0] != positions[1]
+    assert positions[2].endswith("left")
+    assert list(figure.data[0].text) == names
+    phone = page_common.unlabeled_scatter_copy(figure)
+    assert phone.data[0].mode == "markers"
+
+
+def test_scatter_labels_set_missing_axis_ranges():
+    import plotly.graph_objects as go
+    import page_common
+
+    figure = go.Figure(go.Scatter(
+        x=[100.0, 200.0], y=[3.0, 40.0], text=["A<br>B", "C"], mode="markers+text",
+    ))
+    figure.update_layout(yaxis={"rangemode": "tozero"})
+    page_common.spread_scatter_labels(figure)
+    assert tuple(figure.layout.xaxis.range) == (90.0, 210.0)
+    assert figure.layout.yaxis.range[0] == 0.0
+    assert len(figure.data[0].textposition) == 2
+
+
 def test_league_history_exposes_yahoo_provider_and_season(tmp_path):
     at = _render_page(tmp_path, "page_league_history")
     provider = next(w for w in at.segmented_control if w.key == "lh_provider")

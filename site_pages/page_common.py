@@ -300,6 +300,136 @@ def unlabeled_scatter_copy(fig):
     return phone
 
 
+_LABEL_POSITIONS = (
+    "top center", "bottom center", "middle right", "middle left",
+    "top right", "top left", "bottom right", "bottom left",
+)
+
+
+def _label_box(position, x, y, radius, width, height):
+    """Pixel box (left, top, right, bottom) of a Plotly marker label."""
+    vertical, horizontal = position.split()
+    left = {
+        "left": x - radius - width, "center": x - width / 2, "right": x + radius,
+    }[horizontal]
+    top = {
+        "top": y - radius - height, "middle": y - height / 2, "bottom": y + radius,
+    }[vertical]
+    return left, top, left + width, top + height
+
+
+def _overlap_area(a, b):
+    return (
+        max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+        * max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    )
+
+
+def _axis_range(fig, axis: str):
+    """Return the figure's explicit axis range, setting a padded one if absent."""
+    layout_axis = getattr(fig.layout, f"{axis}axis")
+    if layout_axis.range is not None:
+        return tuple(float(value) for value in layout_axis.range)
+    values = [
+        float(value)
+        for trace in fig.data
+        for value in (getattr(trace, axis) if getattr(trace, axis) is not None else ())
+    ]
+    low, high = min(values), max(values)
+    pad = (high - low or 1.0) * 0.1
+    low_end = 0.0 if layout_axis.rangemode == "tozero" and low >= 0 else low - pad
+    layout_axis.range = [low_end, high + pad]
+    return low_end, high + pad
+
+
+def spread_scatter_labels(fig, *, plot_width: int = 700):
+    """Choose a textposition per point so on-chart labels stop covering each other.
+
+    Plotly has no label collision handling.  Label boxes are estimated in pixels
+    for a narrow desktop plot (a wider one only pulls points apart), so an axis
+    without an explicit range is given one.  Each label takes the position with
+    the least overlap against other labels, markers and the plot edge.
+    """
+    labeled = [
+        trace for trace in fig.data
+        if "text" in str(trace.mode or "").split("+") and trace.text is not None
+    ]
+    if not labeled:
+        return fig
+    x_start, x_end = _axis_range(fig, "x")
+    y_start, y_end = _axis_range(fig, "y")
+    margin = fig.layout.margin
+    # Axis titles and legends push the margins out by roughly 40 px at render time.
+    plot_height = (fig.layout.height or 450) - (margin.t or 0) - (margin.b or 0) - 40
+
+    points = []
+    for trace in labeled:
+        font = trace.textfont.size or fig.layout.font.size or 12
+        size = trace.marker.size if trace.marker.size is not None else 6
+        default = trace.textposition if isinstance(trace.textposition, str) else None
+        for index, (x, y, text) in enumerate(zip(trace.x, trace.y, trace.text)):
+            lines = str(text).split("<br>")
+            points.append({
+                "trace": trace,
+                "index": index,
+                "x": (float(x) - x_start) / (x_end - x_start) * plot_width,
+                "y": (y_end - float(y)) / (y_end - y_start) * plot_height,
+                "radius": float(size if not hasattr(size, "__len__") else size[index]) / 2,
+                "width": max(map(len, lines)) * font * 0.5,
+                "height": font * 1.25 * len(lines),
+                "default": default or "top center",
+                "position": None,
+                "box": None,
+            })
+    for point in points:
+        radius = point["radius"]
+        point["marker_box"] = (
+            point["x"] - radius, point["y"] - radius,
+            point["x"] + radius, point["y"] + radius,
+        )
+
+    def cost(point, box):
+        area = point["width"] * point["height"]
+        outside = area - _overlap_area(box, (0, 0, plot_width, plot_height))
+        total = 4 * outside
+        for other in points:
+            if other is point:
+                continue
+            total += 0.5 * _overlap_area(box, other["marker_box"])
+            if other["box"] is not None:
+                total += _overlap_area(box, other["box"])
+        return total
+
+    def crowding(point):
+        return sum(
+            abs(point["x"] - other["x"]) < point["width"]
+            and abs(point["y"] - other["y"]) < 3 * point["height"]
+            for other in points
+        )
+
+    # Crowded points choose first; later passes let earlier choices move.
+    ordered = sorted(points, key=crowding, reverse=True)
+    for _ in range(4):
+        for point in ordered:
+            candidates = dict.fromkeys((point["default"], *_LABEL_POSITIONS))
+            boxes = {
+                position: _label_box(
+                    position, point["x"], point["y"], point["radius"],
+                    point["width"], point["height"],
+                )
+                for position in candidates
+            }
+            # min() keeps the first of equal costs, so the default wins ties.
+            point["position"] = min(boxes, key=lambda key: cost(point, boxes[key]))
+            point["box"] = boxes[point["position"]]
+
+    for trace in labeled:
+        trace.textposition = [
+            point["position"] for point in points if point["trace"] is trace
+        ]
+    return fig
+
+
 def plotly_phone_desktop(desktop_fig, phone_fig, *, slug: str) -> None:
     """Show desktop_fig above 640px and phone_fig at phone width.
 

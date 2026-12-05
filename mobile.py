@@ -756,12 +756,18 @@ details summary{
   }
   /* Hall of Fame: full manager names wrap in the matchup capsule instead of
      truncating, and the 4-up point totals stay whole. */
-  [class*="st-key-jsa-lh-hof-cards"] [data-testid="stMetricDelta"]{
+  :is(
+    [class*="st-key-jsa-lh-hof-cards"],
+    [class*="st-key-jsa-lh-consistency-cards"]
+  ) [data-testid="stMetricDelta"]{
     height:auto !important;
     max-width:100% !important;
     border-radius:8px !important;
   }
-  [class*="st-key-jsa-lh-hof-cards"] [data-testid="stMetricDelta"] *{
+  :is(
+    [class*="st-key-jsa-lh-hof-cards"],
+    [class*="st-key-jsa-lh-consistency-cards"]
+  ) [data-testid="stMetricDelta"] *{
     white-space:normal !important;
     overflow:visible !important;
     text-overflow:unset !important;
@@ -770,6 +776,16 @@ details summary{
   [class*="st-key-jsa-lh-hof-cards"] [data-testid="stMetricValue"],
   [class*="st-key-jsa-lh-hof-cards"] [data-testid="stMetricValue"] *{
     font-size:clamp(1.15rem, 1.9vw, 2rem) !important;
+  }
+  /* Consistency cards headline a manager name, so it wraps instead of clipping. */
+  [class*="st-key-jsa-lh-consistency-cards"] [data-testid="stMetricValue"],
+  [class*="st-key-jsa-lh-consistency-cards"] [data-testid="stMetricValue"] *{
+    white-space:normal !important;
+    overflow:visible !important;
+    text-overflow:unset !important;
+    overflow-wrap:anywhere !important;
+    font-size:clamp(1.05rem, 1.6vw, 1.6rem) !important;
+    line-height:1.2 !important;
   }
 }
 
