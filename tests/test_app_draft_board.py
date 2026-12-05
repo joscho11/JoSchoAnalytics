@@ -80,6 +80,18 @@ def test_scoring_format_recalculates_sleeper_projection_for_reception_players():
     assert ppr.set_index("player").loc["Bijan Robinson", "sleeper_proj"] == 324.9
 
 
+def test_scoring_caption_dates_the_reception_adjustment():
+    sys.path.insert(0, str(_HERE))
+    import draft_board_2026 as board
+
+    half = board._scoring_caption(board.DEFAULT_SCORING)
+    assert "Half-PPR season points" in half and "August 21" not in half
+    for scoring, change in (("Standard", "subtract half"), ("PPR", "add half")):
+        caption = board._scoring_caption(scoring)
+        assert change in caption and board.SLEEPER_SCORING_AS_OF in caption
+        assert "latest market snapshot" not in caption
+
+
 def test_outside_market_sort_is_numeric_and_blanks_sink():
     """Same guarantee for the outside-market explorer: every numeric sort orders on the
     number (never the display string) and blank talent cells stay at the BOTTOM in both

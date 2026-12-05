@@ -30,6 +30,7 @@ LIVE_YAHOO_OVERLAY = SEAS / "board_yahoo_adp_live_2026.csv"
 # Tracked extract of the 2026-08-21 Sleeper pull (Standard / Half / PPR totals and receptions).
 # The full snapshots are gitignored, so the deployed site can only read this file.
 SLEEPER_SCORING = SEAS / "board_sleeper_scoring_2026.csv"
+SLEEPER_SCORING_AS_OF = "August 21, 2026"
 # Legacy per-position files supply only optional Sleeper projection and team metadata.
 # The independent model projection is read solely from INDEPENDENT_V2.
 PROJ_RESULTS = _HERE / "fantasy" / "projections" / "results"
@@ -597,6 +598,23 @@ def apply_scoring_mode(df: pd.DataFrame, scoring: str) -> pd.DataFrame:
     out["model_gap"] = (out["pos_rank"] - out["model_proj_pos_rank"]).astype("Int64")
     out["sleeper_gap"] = (out["pos_rank"] - out["sleeper_proj_pos_rank"]).astype("Int64")
     return _attach_model_draft_rank(out)
+
+
+def _scoring_caption(scoring: str) -> str:
+    """Say what the selected format shows, including the older reception data."""
+    if scoring == DEFAULT_SCORING:
+        return (
+            f"Scoring format: **{scoring}**. Sleeper Proj and Model Proj are both "
+            "Half-PPR season points."
+        )
+    change = {"Standard": "subtract", "PPR": "add"}[scoring]
+    return (
+        f"Scoring format: **{scoring}**. Sleeper Proj and Model Proj {change} half a "
+        f"point per reception from Half-PPR, using Sleeper's {SLEEPER_SCORING_AS_OF} "
+        "reception projections. Ranks and gaps update to match. A player whose "
+        "projection changed after that date may be adjusted too much or too little, "
+        "and a player with no current Sleeper projection is not adjusted."
+    )
 
 
 # Preserve the existing test/maintenance API while the cached implementation
@@ -1563,11 +1581,7 @@ def render():
         if _k in display_view.columns:
             display_view[_k] = _blank_missing_talent(display_view[_k], decimals=0)
     st.caption(_adp_caption(market))
-    st.caption(
-        f"Scoring format: **{scoring}**. Sleeper Proj uses the selected scoring totals from "
-        "the latest market snapshot; Model Proj is translated by the same reception-point "
-        "delta, and positional ranks/gaps update with the displayed points."
-    )
+    st.caption(_scoring_caption(scoring))
     direction = "low to high" if ascending else "high to low"
     sort_note = (f"Sorted by **{sort_label}** ({direction}). The arrow and soft green tint mark "
                  "the active sort column.")
