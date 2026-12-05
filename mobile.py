@@ -754,6 +754,23 @@ details summary{
     font-size:clamp(0.75rem, 1.1vw, 1rem) !important;
     line-height:1.15 !important;
   }
+  /* Hall of Fame: full manager names wrap in the matchup capsule instead of
+     truncating, and the 4-up point totals stay whole. */
+  [class*="st-key-jsa-lh-hof-cards"] [data-testid="stMetricDelta"]{
+    height:auto !important;
+    max-width:100% !important;
+    border-radius:8px !important;
+  }
+  [class*="st-key-jsa-lh-hof-cards"] [data-testid="stMetricDelta"] *{
+    white-space:normal !important;
+    overflow:visible !important;
+    text-overflow:unset !important;
+    overflow-wrap:anywhere !important;
+  }
+  [class*="st-key-jsa-lh-hof-cards"] [data-testid="stMetricValue"],
+  [class*="st-key-jsa-lh-hof-cards"] [data-testid="stMetricValue"] *{
+    font-size:clamp(1.15rem, 1.9vw, 2rem) !important;
+  }
 }
 
 [class*="st-key-jsa-lh-leaderboard-ties"] [data-testid="stMarkdownContainer"],
