@@ -1246,7 +1246,7 @@ def _load_espn_history_with_status(
             )
         return {
             "league_name": chain[0]["name"] or "League",
-            "seasons": seasons,
+            "seasons": _espn.unify_manager_names(seasons),
             "player_directory": player_directory,
             "provider": "ESPN",
         }, None

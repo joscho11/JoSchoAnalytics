@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import concurrent.futures as cf
 import json
+import re
+from collections import Counter
 from collections.abc import Mapping
 
 import requests
@@ -39,6 +41,7 @@ _LINEUP_SLOT_NAMES = {
 }
 _NON_STARTER_SLOTS = {20, 21}
 _CORE_POSITIONS = {"QB", "RB", "WR", "TE", "D/ST", "K"}
+_ESPN_DEFAULT_ACCOUNT = re.compile(r"espn(fan)?\d+", re.IGNORECASE)
 
 
 class EspnLeagueError(RuntimeError):
@@ -305,18 +308,107 @@ def _request_drafted_players(season: int, player_ids: tuple[int, ...]) -> list[d
     return [row for row in payload if isinstance(row, dict)] if isinstance(payload, list) else []
 
 
-def _member_name(member: Mapping | None, owner_id: str) -> str:
+def _member_identity(member: Mapping | None) -> dict[str, str]:
+    """Return the manager's real name and account username, either may be blank."""
     member = member or {}
-    display = str(member.get("displayName") or "").strip()
-    if display:
-        return display
     full_name = " ".join(
-        value for value in (
-            str(member.get("firstName") or "").strip(),
-            str(member.get("lastName") or "").strip(),
-        ) if value
+        part
+        for key in ("firstName", "lastName")
+        for part in str(member.get(key) or "").split()
     )
-    return full_name or (f"Manager {owner_id[-4:]}" if owner_id else "—")
+    return {
+        "full_name": full_name,
+        "account": str(member.get("displayName") or "").strip(),
+    }
+
+
+def _short_owner_id(owner_id: str) -> str:
+    return owner_id.strip("{}")[-4:]
+
+
+def _manager_name(identity: Mapping[str, str], owner_id: str) -> str:
+    return (
+        identity.get("full_name")
+        or identity.get("account")
+        or (f"Manager {_short_owner_id(owner_id)}" if owner_id else "—")
+    )
+
+
+def _unique_manager_names(identities: Mapping[str, Mapping[str, str]]) -> dict[str, str]:
+    """Name each ESPN account, tagging accounts that share a name.
+
+    The page groups records by name, so two accounts must never share one.  A
+    chosen username is the tag; the short ID covers whatever still collides.
+    """
+    base = {
+        owner_id: _manager_name(identity, owner_id)
+        for owner_id, identity in identities.items()
+    }
+
+    def chosen_username(owner_id: str) -> str:
+        account = identities[owner_id].get("account", "")
+        return "" if _ESPN_DEFAULT_ACCOUNT.fullmatch(account) else account
+
+    names = dict(base)
+    for tag_for in (chosen_username, _short_owner_id):
+        counts = Counter(name.casefold() for name in names.values())
+        for owner_id, name in list(names.items()):
+            tag = tag_for(owner_id)
+            if counts[name.casefold()] > 1 and tag:
+                names[owner_id] = f"{base[owner_id]} ({tag})"
+    return names
+
+
+def _finisher_fields(standings: list[dict]) -> dict:
+    """Champion, runner-up and last-place fields derived from named standings."""
+    by_finish = {
+        int(row["playoff_finish"]): row
+        for row in standings
+        if row.get("playoff_finish") is not None
+    }
+    empty_manager = {"username": "?", "team_name": ""}
+
+    def manager(rank: int) -> dict:
+        row = by_finish.get(rank, empty_manager)
+        return {"username": row["username"], "team_name": row.get("team_name", "")}
+
+    last_rank = max(by_finish, default=0)
+    toilet_champions = [manager(last_rank)] if last_rank else []
+    toilet_finalists = sorted({
+        by_finish[rank]["username"]
+        for rank in (last_rank - 1, last_rank)
+        if rank in by_finish
+    })
+    return {
+        "champion": manager(1),
+        "runner_up": manager(2),
+        "toilet_champion": (
+            toilet_champions[0] if toilet_champions else dict(empty_manager)
+        ),
+        "toilet_champions": toilet_champions,
+        "toilet_finalists": toilet_finalists,
+        "toilet_bracket": toilet_finalists,
+    }
+
+
+def unify_manager_names(seasons: dict) -> dict:
+    """Give each ESPN account one unique name across all loaded seasons (in place).
+
+    The newest non-blank real name wins, so a season where ESPN omits it does
+    not split one manager into two rows.
+    """
+    identities: dict[str, dict[str, str]] = {}
+    for year in sorted(seasons, key=str):
+        for owner_id, found in (seasons[year].get("manager_identities") or {}).items():
+            identities.setdefault(owner_id, {}).update(
+                {key: value for key, value in found.items() if value}
+            )
+    names = _unique_manager_names(identities)
+    for payload in seasons.values():
+        for row in payload["standings"]:
+            row["username"] = names.get(row.get("owner_id"), row["username"])
+        payload.update(_finisher_fields(payload["standings"]))
+    return seasons
 
 
 def _player_position(player: Mapping | None) -> str:
@@ -414,6 +506,13 @@ def normalize_season(
     team_by_id = {str(team.get("id") or ""): team for team in teams}
     owner_by_team = {team_id: _owner_id(team) for team_id, team in team_by_id.items()}
 
+    manager_identities = {
+        owner_id: _member_identity(members.get(owner_id))
+        for owner_id in owner_by_team.values()
+        if owner_id
+    }
+    manager_names = _unique_manager_names(manager_identities)
+
     standings = []
     for team_id, team in team_by_id.items():
         owner_id = owner_by_team.get(team_id, "")
@@ -421,7 +520,7 @@ def normalize_season(
         standings.append({
             "roster_id": team.get("id"),
             "owner_id": owner_id,
-            "username": _member_name(members.get(owner_id), owner_id),
+            "username": manager_names.get(owner_id, "—"),
             "team_name": str(team.get("name") or team.get("abbrev") or ""),
             "wins": int(record.get("wins") or 0),
             "losses": int(record.get("losses") or 0),
@@ -434,29 +533,6 @@ def normalize_season(
         -row["wins"],
         -row["fpts"],
     ))
-
-    by_finish = {
-        int(row["playoff_finish"]): row
-        for row in standings
-        if row.get("playoff_finish") is not None
-    }
-    empty_manager = {"username": "?", "team_name": ""}
-    champion = by_finish.get(1, empty_manager)
-    runner_up = by_finish.get(2, empty_manager)
-    last_rank = max(by_finish, default=0)
-    toilet_rows = [
-        by_finish[rank]
-        for rank in (last_rank - 1, last_rank)
-        if rank in by_finish
-    ]
-    toilet_champions = (
-        [{
-            "username": by_finish[last_rank]["username"],
-            "team_name": by_finish[last_rank].get("team_name", ""),
-        }]
-        if last_rank else []
-    )
-    toilet_finalists = sorted({row["username"] for row in toilet_rows})
 
     regular_matchup_count = int(schedule_settings.get("matchupPeriodCount") or 14)
     matchups = []
@@ -579,25 +655,15 @@ def normalize_season(
 
     final_week = int(status.get("finalScoringPeriod") or 18)
     latest_week = int(status.get("latestScoringPeriod") or 0)
-    is_complete = latest_week >= final_week and bool(by_finish)
+    is_complete = latest_week >= final_week and any(
+        row["playoff_finish"] is not None for row in standings
+    )
     payload = {
         "league_id": str(league_id),
         "draft_id": f"espn:{league_id}:{season}",
         "status": "complete" if is_complete else "in_season",
-        "champion": {
-            "username": champion.get("username", "?"),
-            "team_name": champion.get("team_name", ""),
-        },
-        "runner_up": {
-            "username": runner_up.get("username", "?"),
-            "team_name": runner_up.get("team_name", ""),
-        },
-        "toilet_champion": (
-            toilet_champions[0] if toilet_champions else empty_manager
-        ),
-        "toilet_champions": toilet_champions,
-        "toilet_finalists": toilet_finalists,
-        "toilet_bracket": toilet_finalists,
+        **_finisher_fields(standings),
+        "manager_identities": manager_identities,
         "standings": standings,
         "matchups": matchups,
         "draft_picks": draft_picks,
@@ -705,7 +771,7 @@ def fetch_history(
         player_directory.update(players)
     return {
         "league_name": league_name or "League",
-        "seasons": seasons,
+        "seasons": unify_manager_names(seasons),
         "player_directory": player_directory,
         "provider": "ESPN",
     }
@@ -736,7 +802,7 @@ def fetch_history_private(
         player_directory.update(players)
     return {
         "league_name": league_name or "League",
-        "seasons": seasons,
+        "seasons": unify_manager_names(seasons),
         "player_directory": player_directory,
         "provider": "ESPN",
     }

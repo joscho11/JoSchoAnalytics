@@ -442,6 +442,72 @@ def test_espn_season_normalizes_to_existing_history_schema():
     assert players["202"]["position"] == "QB"
 
 
+def _espn_names_season(year, members):
+    """Normalize a season whose members are (owner_id, displayName, first, last)."""
+    data = {
+        "members": [
+            {"id": owner, "displayName": account, "firstName": first, "lastName": last}
+            for owner, account, first, last in members
+        ],
+        "teams": [
+            {"id": index, "primaryOwner": member[0], "rankCalculatedFinal": index}
+            for index, member in enumerate(members, 1)
+        ],
+    }
+    return espn_league_history.normalize_season("1", year, data)[0]
+
+
+def test_espn_managers_show_real_names_with_username_fallback():
+    payload = _espn_names_season(2025, [
+        ("{owner-a}", "ESPNFAN1000000000001", " Pat ", "Example"),
+        ("{owner-b}", "league_regular", "", ""),
+        ("{owner-c}", "", "", ""),
+    ])
+    assert [row["username"] for row in payload["standings"]] == [
+        "Pat Example", "league_regular", "Manager er-c",
+    ]
+    assert payload["champion"]["username"] == "Pat Example"
+    assert payload["runner_up"]["username"] == "league_regular"
+
+
+def test_espn_shared_real_names_stay_separate_managers():
+    payload = _espn_names_season(2025, [
+        ("{owner-a}", "first_account", "Pat", "Example"),
+        ("{owner-b}", "second_account", "Pat", "Example"),
+    ])
+    assert payload["champion"]["username"] == "Pat Example (first_account)"
+    assert payload["toilet_champion"]["username"] == "Pat Example (second_account)"
+    # A default ESPN username is never used as the tag.
+    payload = _espn_names_season(2025, [
+        ("{owner-1111}", "ESPNFAN1000000000001", "Pat", "Example"),
+        ("{owner-2222}", "espn1000000002", "Pat", "Example"),
+    ])
+    assert [row["username"] for row in payload["standings"]] == [
+        "Pat Example (1111)", "Pat Example (2222)",
+    ]
+
+
+def test_espn_account_keeps_one_name_across_seasons():
+    seasons = espn_league_history.unify_manager_names({
+        "2025": _espn_names_season(2025, [
+            ("{owner-a}", "acct_a", "Pat", "Example"),
+            ("{owner-b}", "acct_b", "Sam", "Sample"),
+        ]),
+        # ESPN omitted one name, and a second account shares it only across years.
+        "2024": _espn_names_season(2024, [
+            ("{owner-a}", "acct_a", "", ""),
+            ("{owner-z}", "acct_z", "Sam", "Sample"),
+        ]),
+    })
+    assert seasons["2024"]["champion"]["username"] == "Pat Example"
+    assert seasons["2025"]["champion"]["username"] == "Pat Example"
+    assert seasons["2025"]["runner_up"]["username"] == "Sam Sample (acct_b)"
+    assert seasons["2024"]["runner_up"]["username"] == "Sam Sample (acct_z)"
+    assert seasons["2024"]["toilet_finalists"] == [
+        "Pat Example", "Sam Sample (acct_z)",
+    ]
+
+
 def test_league_history_exposes_yahoo_provider_and_season(tmp_path):
     at = _render_page(tmp_path, "page_league_history")
     provider = next(w for w in at.segmented_control if w.key == "lh_provider")
