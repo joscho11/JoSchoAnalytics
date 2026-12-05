@@ -19,24 +19,29 @@ from streamlit.testing.v1 import AppTest
 
 import page_weekly_fantasy as weekly
 
+# Digests of the LF bytes Git stores, so Windows (CRLF) and Linux checkouts agree.
 DEMO_MD5 = {
-    "projections_2025_week10.csv": "46d2797210f539e89a427fb07ab94ca0",
-    "projections_2025_week11.csv": "7f974deb1399ec5cea7085b3465276e6",
-    "projections_2025_week12.csv": "fb458ba5fbeaf1de003a2cdae1c82d12",
-    "projections_2025_week13.csv": "08c1ee32cb21cae99b5bd552a57ac7f7",
-    "projections_2025_week14.csv": "8a41574dd3f066e81ca2198667a08193",
-    "projections_2025_week15.csv": "1a17329c9c0c1a51babd9729416cdba7",
-    "projections_2025_week16.csv": "46bd8859fe805f17f6ea12a502cb1bda",
-    "projections_2025_week17.csv": "e384d1f6baa0af1f7dd9a17be743a18d",
+    "projections_2025_week10.csv": "6cd4fba3b82423efc514f41c43df65e4",
+    "projections_2025_week11.csv": "235b1861e9a07995b554d44b5f09766c",
+    "projections_2025_week12.csv": "eb285713048edc35ec8a59d6a58d9af6",
+    "projections_2025_week13.csv": "b5ef8eda54dffa246743eff36444cb5a",
+    "projections_2025_week14.csv": "1a7f9e35feaeea9585b2f59f176ca375",
+    "projections_2025_week15.csv": "1eff283475c053a8d759d25e39086517",
+    "projections_2025_week16.csv": "32d70d95adcd7807ee1393e7a9b7c575",
+    "projections_2025_week17.csv": "2ecd191d5313b0b796e321acab02285e",
 }
 
 
-def test_2025_demo_csvs_byte_identical():
+def _demo_digests():
     folder = _HERE / "fantasy" / "fantasy_projections"
-    assert sorted(DEMO_MD5) == sorted(p.name for p in folder.glob("projections_2025_week*.csv"))
-    for name, digest in DEMO_MD5.items():
-        payload = (folder / name).read_bytes()
-        assert hashlib.md5(payload).hexdigest() == digest, name
+    return {
+        p.name: hashlib.md5(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for p in folder.glob("projections_2025_week*.csv")
+    }
+
+
+def test_2025_demo_csvs_byte_identical():
+    assert _demo_digests() == DEMO_MD5
 
 
 def test_parse_proj_name():
@@ -1143,13 +1148,11 @@ def test_demo_week_with_live_actuals_keeps_actual_pts_inside_the_phone_grid(tmp_
 
 
 def test_demo_week_with_live_actuals_leaves_the_frozen_csvs_untouched(tmp_path):
-    folder = _HERE / "fantasy" / "fantasy_projections"
-    before = {p.name: hashlib.md5(p.read_bytes()).hexdigest() for p in folder.glob("projections_2025_week*.csv")}
+    before = _demo_digests()
 
     _render_demo_week_with_live_actuals(tmp_path, 17)
 
-    after = {p.name: hashlib.md5(p.read_bytes()).hexdigest() for p in folder.glob("projections_2025_week*.csv")}
-    assert after == before == DEMO_MD5
+    assert _demo_digests() == before == DEMO_MD5
 
 
 def test_standard_scoring_actual_pts_are_filled_when_the_live_feed_supplies_receptions(tmp_path):
@@ -1281,14 +1284,22 @@ def test_rank_columns_show_only_in_half_ppr_and_other_formats_get_a_caption(tmp_
 
 
 def test_pregame_and_demo_grids_keep_their_player_column_and_no_rank_caption(tmp_path):
-    at = _render_weekly(tmp_path)
-    # The ranking grids carry a "#" column. A review-held table (Status/Reason/Original proj)
-    # may also have a Player column and precede them, so it must not be picked by "Player" alone.
-    grids = [d for d in at.dataframe if {"#", "Player"} <= set(d.value.columns)]
-    assert grids
-    # The first ranking grid is the desktop one; the phone copy that follows it pins its own widths.
-    assert "width" not in json.loads(grids[0].proto.columns)["Player"]
-    assert not any("Rank columns follow half-PPR" in str(c.value) for c in at.caption)
+    # Pinned artifacts, not the page default: the default release turns postgame (and widens
+    # Player) as soon as the grading workflow completes it.
+    pregame = (
+        _HERE / "data" / "releases" / "builds" / "fantasy" / "2026" / "week12"
+        / "fantasy-2026w12-2cc888378d3b" / "artifact.csv"
+    )
+    demo = _HERE / "fantasy" / "fantasy_projections" / "projections_2025_week17.csv"
+    for path, season, week in ((pregame, 2026, 12), (demo, 2025, 17)):
+        at = _render_weekly_release(tmp_path, path, season=season, week=week)
+        # The ranking grids carry a "#" column. A review-held table (Status/Reason/Original proj)
+        # may also have a Player column and precede them, so it must not be picked by "Player" alone.
+        grids = [d for d in at.dataframe if {"#", "Player"} <= set(d.value.columns)]
+        assert grids, (season, week)
+        # The first ranking grid is the desktop one; the phone copy that follows it pins its own widths.
+        assert "width" not in json.loads(grids[0].proto.columns)["Player"], (season, week)
+        assert not any("Rank columns follow half-PPR" in str(c.value) for c in at.caption)
 
 
 def test_metric_help_strings_are_short_enough_for_a_phone_tooltip():

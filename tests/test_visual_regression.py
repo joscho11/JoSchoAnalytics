@@ -200,7 +200,8 @@ def test_long_pages_capture_below_the_fold(update_visual):
     mins = {
         "wp_published_2025w10__phone.png": 3500,
         "wp_graded_2025w17__phone.png": 3500,
-        "track_record_2025__phone.png": 3500,
+        # Shorter since the Track Record revamp moved detail behind "More detail".
+        "track_record_2025__phone.png": 2400,
         "draft_board__desktop.png": 1500,
         "home__phone.png": 1200,
     }

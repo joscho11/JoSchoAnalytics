@@ -93,9 +93,11 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install deps
+        # --with-deps pulls from apt mirrors and the browser CDN; retry once if either flakes.
         run: |
           pip install -r requirements-test.txt
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium ||
+            { sleep 30; python -m playwright install --with-deps chromium; }
       - name: Run responsive and visual suites and REQUIRE zero skips
         env:
           APP_OFFLINE: '1'

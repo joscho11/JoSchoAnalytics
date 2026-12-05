@@ -27,7 +27,9 @@ DATASET = SEAS / "season_dataset_2014_2026.csv"
 LIVE_OVERLAY = SEAS / "board_adp_live_2026.csv"
 LIVE_ESPN_OVERLAY = SEAS / "board_espn_adp_live_2026.csv"
 LIVE_YAHOO_OVERLAY = SEAS / "board_yahoo_adp_live_2026.csv"
-MARKET_SNAPSHOT_ROOT = SEAS / "market_snapshots" / "2026"
+# Tracked extract of the 2026-08-21 Sleeper pull (Standard / Half / PPR totals and receptions).
+# The full snapshots are gitignored, so the deployed site can only read this file.
+SLEEPER_SCORING = SEAS / "board_sleeper_scoring_2026.csv"
 # Legacy per-position files supply only optional Sleeper projection and team metadata.
 # The independent model projection is read solely from INDEPENDENT_V2.
 PROJ_RESULTS = _HERE / "fantasy" / "projections" / "results"
@@ -222,12 +224,11 @@ def _load_projections():
 def _latest_market_scoring():
     """Return optional Sleeper scoring totals with GSIS and name/position identity."""
     columns = ["gsis_id", "player", "position", "pts_half_ppr", "pts_std", "pts_ppr", "rec"]
-    snapshots = sorted(MARKET_SNAPSHOT_ROOT.glob("*/normalized.csv"))
-    if not snapshots:
+    if not SLEEPER_SCORING.exists():
         return pd.DataFrame(columns=columns)
     try:
         frame = pd.read_csv(
-            snapshots[-1], usecols=columns,
+            SLEEPER_SCORING, usecols=columns,
             dtype={"gsis_id": "string"},
         )
     except (OSError, ValueError, pd.errors.EmptyDataError):
@@ -482,7 +483,7 @@ def _board_source_fingerprint():
         *(PROJ_RESULTS / f"{position}_projection_2026.csv"
           for position in ("rb", "wr", "te", "qb")),
         ANALYST_PROJECTION_ADJUSTMENTS,
-        *(MARKET_SNAPSHOT_ROOT.glob("*/normalized.csv")),
+        SLEEPER_SCORING,
         TALENT_CSV,
         ROOKIE_CSV,
         COLLEGE_QB_CSV,

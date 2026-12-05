@@ -65,6 +65,8 @@ def test_scoring_format_recalculates_sleeper_projection_for_reception_players():
     sleeper = pd.to_numeric(base["sleeper_proj"], errors="coerce")
     receptions = pd.to_numeric(base["sleeper_receptions"], errors="coerce")
     affected = sleeper.notna() & receptions.gt(0)
+    # Without the tracked scoring extract nothing is "affected" and the checks below are vacuous.
+    assert affected.sum() > 100, int(affected.sum())
 
     for view in (standard, ppr):
         changed = (

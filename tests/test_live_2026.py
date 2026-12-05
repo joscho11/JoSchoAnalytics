@@ -49,8 +49,9 @@ def _wilson_one_sided_lower(wins: int, n: int, z: float) -> float:
 def test_2025_tracker_byte_identical():
     digest = hashlib.md5(tracker_2025_payload(_TRACKER)).hexdigest()
     assert digest == TRACKER_2025_MD5, digest
-    if b",2026," not in _TRACKER.read_bytes():
-        assert hashlib.md5(_TRACKER.read_bytes()).hexdigest() == TRACKER_2025_MD5
+    whole = _TRACKER.read_bytes().replace(b"\r\n", b"\n")
+    if b",2026," not in whole:
+        assert hashlib.md5(whole).hexdigest() == TRACKER_2025_MD5
 
 
 def test_slate_is_matchups_only():

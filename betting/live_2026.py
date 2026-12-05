@@ -43,7 +43,7 @@ LIVE_HIGH_WILSON_CLEARS = LIVE_HIGH_WILSON_LOWER > BREAKEVEN
 # passer who took the first dropback) and the uncertain-QB flag was dropped (the previous
 # bundle scored 261/449). Every page tells that the same way.
 LIVE_HIGH_PREVIOUS_RECORD = "261/449"
-TRACKER_2025_MD5 = "88d526ca46e8cbb9f1eea77a3d96fa08"
+TRACKER_2025_MD5 = "33165489d5e0eb52aa53bac266bd4ce5"  # LF bytes, as Git stores them
 
 
 def live_high_refit_note() -> str:
@@ -78,8 +78,8 @@ def sportsbook_to_nflverse(sportsbook_spread) -> float:
 
 
 def tracker_2025_payload(path) -> bytes:
-    """Header plus 2025 data rows, original bytes. 2026 appends must not rewrite these."""
-    data = Path(path).read_bytes()
+    """Header plus 2025 data rows with LF endings. 2026 appends must not rewrite these."""
+    data = Path(path).read_bytes().replace(b"\r\n", b"\n")
     lines = data.splitlines(keepends=True)
     if not lines:
         return data
