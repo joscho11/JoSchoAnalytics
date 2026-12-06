@@ -527,6 +527,20 @@ def _validate_fantasy(
     if sched.empty:
         report.errors.append(f"schedule has no rows for {season} Week {week}")
         return
+    excluded = metadata.get("first_release_excluded_games")
+    if excluded is not None:
+        # Approved one-time 2026 Week 13 first release: KC@LA is omitted entirely.
+        if (
+            (season, week) != (2026, 13)
+            or excluded != ["2026_13_KC_LA"]
+            or metadata.get("rolling_refresh")
+            or "2026_13_KC_LA" not in set(sched.game_id.astype(str))
+            or set(frame["team"].astype(str)) & {"KC", "LA"}
+        ):
+            report.errors.append("first-release game exclusion is not the approved 2026 Week 13 KC@LA case")
+            return
+        sched = sched.loc[sched.game_id.astype(str).ne("2026_13_KC_LA")]
+        report.warnings.append("approved first release omits 2026_13_KC_LA (already kicked off)")
     scheduled_pairs = {
         (str(row.home_team), str(row.away_team)) for row in sched.itertuples()
     }

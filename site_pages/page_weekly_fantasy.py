@@ -1030,6 +1030,11 @@ def render():
         status_bits.append(last_updated)
     if status_bits:
         st.caption(" · ".join(status_bits))
+    if selected_metadata.get("first_release_excluded_games") == ["2026_13_KC_LA"]:
+        st.warning(
+            "KC at LAR is not on this board. It kicked off before the first Week 13 "
+            "release, so no projections were made for either team."
+        )
     scoring = DEFAULT_SCORING
     if has_board:
         scoring = st.segmented_control(
