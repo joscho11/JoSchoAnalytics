@@ -1,0 +1,15 @@
+{
+  "artifact": "data/releases/results/fantasy/2026/week13/fantasy-2026w13-5507696facab-graded.csv",
+  "artifact_sha256": "158a6bed1b68a6c0504c4626e46796f6a0eb754bc152de0da13cda148f1095b7",
+  "complete": false,
+  "final_games": 1,
+  "graded_at": "2026-12-06T03:06:57Z",
+  "graded_rows": 0,
+  "missing_actuals": 333,
+  "product": "fantasy",
+  "schema_version": 1,
+  "season": 2026,
+  "source_build": "fantasy-2026w13-5507696facab",
+  "week": 13,
+  "zero_filled_after_complete_feed": false
+}
