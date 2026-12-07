@@ -1,0 +1,125 @@
+{
+  "season": 2026,
+  "week": 13,
+  "mode": "tournament_ceiling",
+  "engine_version": "0.2.4",
+  "projection_sha256": "2a9b162d69758eb4f02994f95517849efb46031f54128bee5978ff497335d3d0",
+  "salary_sha256": "f6b2aa576836509b3aedf9c539c80fb507e4f58252cbd883cd9895e63a670176",
+  "field": {
+    "median": 120,
+    "top": 214
+  },
+  "lineups": [
+    {
+      "label": "Optimizer lineup",
+      "kind": "untouched",
+      "exclusions": [],
+      "total_actual": 97.0,
+      "total_ceiling": 184.02,
+      "total_mean": 140.17,
+      "salary": 50000,
+      "top_pct": 87,
+      "players": [
+        {
+          "slot": "QB",
+          "player": "Michael Penix Jr.",
+          "pos": "QB",
+          "team": "ATL",
+          "salary": 5100,
+          "ceiling": 26.45,
+          "mean": 18.04,
+          "actual": 0.0,
+          "own": "6%"
+        },
+        {
+          "slot": "RB",
+          "player": "Bijan Robinson",
+          "pos": "RB",
+          "team": "ATL",
+          "salary": 8000,
+          "ceiling": 26.78,
+          "mean": 21.56,
+          "actual": 15.2,
+          "own": "31%"
+        },
+        {
+          "slot": "RB",
+          "player": "Tony Pollard",
+          "pos": "RB",
+          "team": "TEN",
+          "salary": 6500,
+          "ceiling": 22.93,
+          "mean": 17.71,
+          "actual": 14.7,
+          "own": "20%"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Tyler Allgeier",
+          "pos": "RB",
+          "team": "ARI",
+          "salary": 5200,
+          "ceiling": 20.74,
+          "mean": 15.52,
+          "actual": 24.8,
+          "own": "17%"
+        },
+        {
+          "slot": "WR",
+          "player": "Amon-Ra St. Brown",
+          "pos": "WR",
+          "team": "DET",
+          "salary": 7900,
+          "ceiling": 25.8,
+          "mean": 20.49,
+          "actual": 12.1,
+          "own": "20%"
+        },
+        {
+          "slot": "WR",
+          "player": "Drake London",
+          "pos": "WR",
+          "team": "ATL",
+          "salary": 6500,
+          "ceiling": 21.49,
+          "mean": 16.18,
+          "actual": 22.8,
+          "own": "31%"
+        },
+        {
+          "slot": "WR",
+          "player": "Makai Lemon",
+          "pos": "WR",
+          "team": "PHI",
+          "salary": 4300,
+          "ceiling": 17.21,
+          "mean": 11.9,
+          "actual": 5.1,
+          "own": "16%"
+        },
+        {
+          "slot": "TE",
+          "player": "Sam LaPorta",
+          "pos": "TE",
+          "team": "DET",
+          "salary": 4500,
+          "ceiling": 17.01,
+          "mean": 13.16,
+          "actual": 5.3,
+          "own": "14%"
+        },
+        {
+          "slot": "DST",
+          "player": "Dolphins",
+          "pos": "DST",
+          "team": "MIA",
+          "salary": 2000,
+          "ceiling": 5.62,
+          "mean": 5.62,
+          "actual": -3.0,
+          "own": "7%"
+        }
+      ]
+    }
+  ]
+}
