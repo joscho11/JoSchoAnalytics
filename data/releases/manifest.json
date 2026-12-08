@@ -1718,7 +1718,7 @@
       "previous_build": "fantasy-2026w12-3ee07ee0bbf7"
     },
     "predictions": {
-      "active_build": "predictions-2026w13-01313a614c16",
+      "active_build": "predictions-2026w14-bb7eebaa1e5c",
       "builds": {
         "predictions-2025w10-8f1701d7a6db": {
           "artifact": "data/releases/builds/predictions/2025/week10/predictions-2025w10-8f1701d7a6db/artifact.csv",
@@ -19716,6 +19716,32 @@
             "warnings": []
           },
           "week": 13
+        },
+        "predictions-2026w14-bb7eebaa1e5c": {
+          "artifact": "data/releases/builds/predictions/2026/week14/predictions-2026w14-bb7eebaa1e5c/artifact.csv",
+          "build_id": "predictions-2026w14-bb7eebaa1e5c",
+          "metadata": "data/releases/builds/predictions/2026/week14/predictions-2026w14-bb7eebaa1e5c/metadata.json",
+          "model_version": "spread-v3-prod-sunday-tuesday-market-actual-starter-0c213b99e845",
+          "produced_at": "2026-12-08T14:30:42Z",
+          "product": "predictions",
+          "published_at": "2026-12-08T14:42:54Z",
+          "row_count": 15,
+          "season": 2026,
+          "sha256": "bb7eebaa1e5ccd419d18076759246fdc1c2168811f2406981c1e28eb30da9c6e",
+          "status": "Published",
+          "validation": {
+            "checks": {
+              "artifact_sha256": "bb7eebaa1e5ccd419d18076759246fdc1c2168811f2406981c1e28eb30da9c6e",
+              "produced_at_utc": "2026-12-08T14:30:42Z",
+              "scheduled_games": 15
+            },
+            "errors": [],
+            "ok": true,
+            "product": "predictions",
+            "row_count": 15,
+            "warnings": []
+          },
+          "week": 14
         }
       },
       "next_release": {
@@ -19724,9 +19750,9 @@
         "status": "Awaiting projections",
         "week": 7
       },
-      "previous_build": "predictions-2026w12-11e7f98ab952"
+      "previous_build": "predictions-2026w13-01313a614c16"
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-07T08:19:57Z"
+  "updated_at": "2026-12-08T14:42:54Z"
 }
