@@ -45,11 +45,15 @@ SEASON_TOTALS_COEF = {
     "Forward strength of schedule": -0.14151717343486517,
 }
 
+# The MAE and pairwise values cover metric_window only. seasons_beat_adp and
+# lost_season cover the longer 2020-2025 span, so do not print them as 2021-2025.
 DRAFT_BOARD_EVAL = {
+    "metric_window": "2021-2025",
     "model_mae": 49.31,
     "adp_mae": 51.75,
     "model_pairwise": 0.7101,
     "adp_pairwise": 0.6965,
+    "metric_window_beat_adp": "all 5",
     "seasons_beat_adp": "5 of 6",
     "lost_season": 2020,
 }
@@ -129,15 +133,26 @@ def _snapshot() -> dict:
     return data
 
 
+def _readable(models: list[dict]) -> list[dict]:
+    """Copy of snapshot cards with the doubled word in a few stored labels removed."""
+    cards = copy.deepcopy(models)
+    for card in cards:
+        card["features"] = [
+            [name.replace("Expected expected", "Expected"), value]
+            for name, value in card["features"]
+        ]
+    return cards
+
+
 def shap_models():
     models = _snapshot().get("shap_models")
     if models is None:
         return [], ["Model explanation snapshot"]
-    return copy.deepcopy(models), []
+    return _readable(models), []
 
 
 def native_models():
-    return copy.deepcopy(_snapshot().get("native_models", []))
+    return _readable(_snapshot().get("native_models", []))
 
 
 def snapshot_sources() -> dict[str, str]:

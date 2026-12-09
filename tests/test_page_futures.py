@@ -291,3 +291,18 @@ def test_phone_high_calls_are_one_line_and_desktop_stays_a_row():
     assert "proj vs" in text
     assert " vs " in text
     assert "BAL" in text and "ARI" in text
+
+
+def _below_cards_entry():
+    import pandas as pd
+    import page_futures
+    page_futures._render_2026_high_cards(pd.DataFrame(
+        [{"Team": "NYG", "Proj Wins": 5.2, "Posted": 6.5, "vs posted": -1.3}]
+    ))
+
+
+def test_below_the_posted_number_has_no_minus_sign():
+    at = AppTest.from_function(_below_cards_entry, default_timeout=180).run()
+    assert not at.exception, at.exception
+    text = " ".join(str(m.value) for m in at.markdown)
+    assert "Below by 1.3" in text and "Below by -" not in text

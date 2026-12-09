@@ -6,7 +6,7 @@ JoScho Analytics is a source-available Streamlit site for football and basketbal
 
 ## Current site
 
-The app retains 14 routes. Active products are grouped in the navigation as Betting, Fantasy, and More. Touchdown Props and College Basketball are paused and hidden from navigation; their old URLs show a pause notice.
+The app retains 14 routes. Active products are grouped in the navigation as Betting, Fantasy, and More. Touchdown Props and College Basketball are paused and hidden from navigation; their old URLs show a pause notice. Film Room is also hidden from navigation.
 
 | Route | Purpose |
 |---|---|
@@ -21,11 +21,11 @@ The app retains 14 routes. Active products are grouped in the navigation as Bett
 | Draft Board | 2026 season projections, market ranks, and descriptive talent context. |
 | Rookie Board | Rookie hit probabilities, projections, college production, and athletic context. |
 | College Basketball predictions (paused) | Retained URL with a pause notice; historical code and records preserved. |
-| Film Room | Short video breakdowns with written analysis. |
+| Film Room (hidden) | Short video breakdowns with written analysis, reachable by URL. |
 | League History | Sleeper, ESPN, and Yahoo league records and manager trends. |
 | Help & Guide | Plain-language product methods, definitions, and limitations. |
 
-The checked-in manifest was last updated October 27, 2026. It points to active 2026 spread and fantasy builds for Week 8, with Week 7 as the latest grading pointer for both. The touchdown release manifest also includes Week 8. For live status, use the manifest files and `python -m publishing.cli status`; weekly status changes more often than this README.
+Weekly status changes more often than this README. For the active builds and the latest graded week, check `data/releases/manifest.json` or run `python -m publishing.cli status`.
 
 Weekly pasted TD odds logging continues privately without scoring new predictions or publishing new boards. See [product archive and restoration](docs/product_archive.md) for the logging boundary and restoration steps.
 

@@ -205,8 +205,9 @@ def _render_history_week(payload: dict, *, season: int) -> None:
 def _render_history() -> None:
     st.subheader("History")
     st.caption(
-        "Tournament lineup built before kickoff, scored with official DraftKings points, "
-        "percentile against every lineup in one large DraftKings tournament field."
+        "Tournament lineups rebuilt after each week from the pre-kickoff projections, "
+        "scored with official DraftKings points, percentile against every lineup in one "
+        "large DraftKings tournament field."
     )
     seasons = runtime.history_seasons()
     if not seasons:
@@ -248,8 +249,8 @@ def render():
         st.markdown(
             "Cash builds the highest-expected-score lineup from mean projections. "
             "Tournament swaps in a per-player 85th-percentile ceiling, which is the "
-            "right direction for GPPs — first place usually needs roughly 4x salary "
-            "per slot, around 200 points — but a ceiling objective alone is not a GPP "
+            "right direction for GPPs (first place usually needs about 4 points per "
+            "$1,000 of salary, around 200 points), but a ceiling objective alone is not a GPP "
             "model. There is no stacking or ownership leverage yet, so the lineup "
             "ignores correlation between a quarterback and his receivers and ignores "
             "what the field will roster. Anyone we do not project is excluded, which "
@@ -461,8 +462,8 @@ def render():
                     + ". Other players use the published Weekly Fantasy model."
                 )
         st.caption(
-            "Using the published artifact — see \"What this beta does — and does not "
-            "do\" above for how Week 1 vs Week 2 projections are built.",
+            "Using the published artifact. The \"What this beta does\" box above explains "
+            "how Week 1 and later-week projections are built.",
             help="Full methodology, including the 2025 Sleeper-vs-model check, is in the expander at the top of the page.",
         )
     _render_pool_summary(pool, summary)

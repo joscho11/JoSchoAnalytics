@@ -116,7 +116,7 @@ season-total products are separate systems; their numbers should not be mixed.
         ("track-record", "Track Record", "Graded ATS results by season, confidence tier, and day of the week."),
         ("season-totals", "Season Totals (Beta)", "Team win projections compared with posted regular-season totals."),
         ("weekly-fantasy", "Weekly Fantasy (Beta)", "Current-week player projections in Standard, Half-PPR, or PPR, with an optional projected-yards view for player props."),
-        ("dfs-optimizer", "DFS Optimizer (Beta)", "DraftKings Classic lineups from checked direct-DK projections, plus a History view of past lineups."),
+        ("dfs-optimizer", "DFS Optimizer (Beta)", "DraftKings Classic lineups from checked projections converted to DK points, plus a History view of past lineups."),
         ("draft-board", "Draft Board", "Preseason season-total projections beside Sleeper, ESPN, and Yahoo ADP."),
         ("rookie-board", "Rookie Board", "Rookie hit probabilities and season-total projection context."),
         ("league-history", "League History", "Sleeper, ESPN, Yahoo, and CBS league imports and history views."),
@@ -129,6 +129,16 @@ season-total products are separate systems; their numbers should not be mixed.
         "Yahoo does not price every one of the 180 players on Draft Board; those "
         "cells remain blank rather than being filled from another source."
     )
+
+
+def _render_this_week() -> None:
+    st.markdown(
+        """
+This Week puts the current week in one place: the season's HIGH record, this week's
+HIGH picks, and the release status of Weekly Fantasy, with links to the full pages.
+        """
+    )
+    _page_link("this-week", "Open This Week")
 
 
 def _render_states() -> None:
@@ -155,15 +165,22 @@ a number, especially when a page combines current and historical material.
 def _render_updates_and_locks() -> None:
     st.markdown(
         """
-Weekly Predictions uses the first valid Tuesday market capture in its stated
-window. The Tuesday US median drives the 2026 model input, pick, displayed edge,
-and HIGH qualification; the separately displayed best captured quote is used for
-execution and grading.
+Spread picks are released on Tuesdays. Weekly Fantasy usually releases on Tuesday
+and is revised before the weekend games. The DFS projection sync and result grading
+run automatically on a schedule.
+
+Weekly Predictions uses one Tuesday market capture: from Week 4 on, a validated
+paid 09:00 ET snapshot is preferred, otherwise the first valid free capture from
+09:00-21:00 ET. The Tuesday US median drives the 2026 model input, pick, displayed
+edge, and HIGH qualification; the separately displayed best captured quote is used
+for execution and grading.
 
 Weekly Fantasy releases are immutable revisions. Once a game starts, its rows
 are copied unchanged in later releases while future games may be recomputed.
-Season-total and draft products have their own refresh notes because their
-published projections and market inputs move on different schedules.
+
+Season Totals and the Draft Board are preseason products. Season Totals uses win
+totals posted August 17, 2026, and Draft Board ADP stopped updating on September 8,
+2026.
         """
     )
 
@@ -184,9 +201,11 @@ control (Half-PPR by default), a **More info: projected yards for player props**
 toggle, and a player search. The DFS Optimizer switches between **Optimizer** and
 **History** and picks an **Objective**, Cash or Tournament. The Draft Board
 **Draft price** control chooses Sleeper ADP (the default), ESPN ADP, Yahoo ADP, or
-Model Draft Rank. Its projections are frozen at the freeze date and ADP refreshes
-are paused after it. League History loads one provider at a time and then filters
-every tab by **Season**: All Time or a single year.
+Model Draft Rank. Its **Scoring format** control switches Standard, Half-PPR (the
+default), or PPR: Sleeper Proj and Model Proj move by half a point per projected
+reception, ranks and gaps update, and ADP stays as published. League History loads
+one provider at a time and then filters every tab by **Season**: All Time or a
+single year.
 
 The site opens on **Home** every time. There is no sidebar; the top navigation
 holds the product pages.
@@ -208,6 +227,9 @@ leagues need the Y and T cookie values. CBS leagues always need the signed-in ac
 token. Treat all of these like passwords: retrieve them on a signed-in desktop
 browser, never paste them into chat, and do not share them with the site owner.
 They stay in the current browser session and are not logged or shared-cached.
+
+Before loading, **History depth** picks **Last 3 seasons** (the faster default) or
+**All available seasons**. **All Time** covers only the seasons you loaded.
 
 Public results are cached for an hour. A brand-new league can load with empty
 tabs until it has a draft or scored weeks. This page describes your league's
@@ -400,19 +422,61 @@ medium tier. A separately validated and
 published model-version correction can change the model edge and HIGH label
 while retaining the frozen Tuesday line.
 
+Two cases never get HIGH, even with a big gap: **Week 18** games, and a QB blend
+where a quarterback with at least a 25% chance of starting does not back the
+blended side.
+
 HIGH is a documented threshold, not a confidence guarantee. The page still
 shows every game so the filter is visible rather than hiding the misses.
         """
     )
 
 
+def _render_prediction_card() -> None:
+    st.markdown(
+        """
+Each card is one game, away team @ home team, with the largest model gap first.
+On a 2026 card:
+
+- **TUESDAY LINE:** the Tuesday US median.
+- **PREDICTED:** the model's own line, written like a sportsbook line, so the
+  favorite has the minus sign.
+- **▶ box:** the side the model takes. Phones hide the box, so look for the green
+  PREDICTED number.
+- **Best available:** the line, price, and sportsbook used for grading.
+- **QB:** under a team name, the quarterback or weighted quarterbacks the release
+  assumed.
+- **HIGH PICK:** a badge and green header when the pick is HIGH.
+- **After the game:** a SCORE column and WIN, LOSS, or PUSH.
+        """
+    )
+    _page_link("weekly-predictions", "Open Weekly Predictions")
+
+
+def _render_track_record() -> None:
+    st.markdown(
+        """
+Track Record shows graded picks by season. The 2026 view opens with the HIGH record,
+HIGH profit, and the all-picks record, then HIGH picks week by week and HIGH against
+the other picks. **More detail** adds weekly, cumulative, and day-of-week views.
+
+- Records read **wins-losses-pushes**. Win % leaves pushes out.
+- **Units** assume the same stake on every pick at -110, risking 1.1 to win 1. A win
+  adds 1 unit, a loss takes away 1.1, and a push changes nothing.
+- A **streak** is a run of wins or losses in game order. Pushes are skipped.
+        """
+    )
+    _page_link("track-record", "Open Track Record")
+
+
 def _render_line_movement() -> None:
     st.markdown(
         """
 Lines move when sportsbooks and bettors update the price in response to new
-information, injuries, limits, and market demand. I don't have sharp-money or
-verified line-movement data. Background explanations about
-professional and public bettors are not model inputs.
+information, injuries, limits, and market demand. I don't have sharp-money data.
+The 2026 spread model does use line movement that I capture: how the spread and the
+total moved from the Sunday 11:20 p.m. ET snapshot to Tuesday. Background
+explanations about professional and public bettors are not model inputs.
 
 The 2026 release documents exactly which Tuesday market capture and locked quote
 it uses. If a source cannot prove where a market claim came from, the site does
@@ -431,14 +495,13 @@ Individual QB projection paths are hidden.
 
 The pill on the card says whether the blend qualifies:
 
-- **HIGH under all N QBs:** every listed QB points the same way and clears the HIGH gap.
-- **QB split:** HIGH under only some of the QBs, so pass until the starter is known.
 - **Blended pick is HIGH:** every QB with a real chance of starting backs the blended side.
 - **Blended pick does not meet the HIGH requirements:** the average gap is under the
   HIGH threshold.
 - **QBs do not all back the blended side:** the pick is not HIGH.
 
-A QB split is a reason for caution, not a reason to trust either side.
+A split between the quarterbacks is a reason for caution, not a reason to trust
+either side.
         """
     )
     _page_link("weekly-predictions", "Open Weekly Predictions")
@@ -449,7 +512,8 @@ def _render_season_totals() -> None:
         """
 Season Totals (Beta) projects each team's regular-season wins and compares that
 number with the posted win total. The caption names the sportsbook and the date of
-the posted numbers.
+the posted numbers. These are preseason numbers: the posted totals date from August
+17, 2026, and the projections are not updated during the season.
 
 - **Hero record:** the held-out record of high-confidence calls, with a one-sided 95%
   Wilson lower bound. The bound shows how low the true rate could plausibly be.
@@ -477,10 +541,18 @@ tabs, or **Search player** to jump to one name.
   the team's implied total, and a health column. It is context, not a pick.
 - **Health legend:** ✅ healthy, 🟡 questionable, ⚠️ doubtful, ❌ out, taken from Sleeper's
   injury status.
-- **Ranking scorecard:** rank correlation by week, showing how well past orderings
-  tracked actual results.
 - **Actuals:** after games finish, the page shows what players scored beside the
   projection.
+- **Versus Sleeper:** once a 2026 week is fully graded, **How the rankings did**
+  compares my list with Sleeper's on top-tier hits, average miss, and rank
+  correlation, with a **Season to date** view. In Half-PPR the player tables add
+  **Our Rk**, **Finish**, and **Rk Δ** (my rank minus finish).
+- **Role holdouts:** a player who was active in his team's last game with no
+  offensive snaps or touches, or whose availability data is missing, is hidden from
+  the rankings and listed under **Held out for role review**. It is not an injury flag.
+- **QB defaults:** a quarterback I set as the expected starter can stay on the board
+  even if his source label says Out. The page warns you before kickoff, and the health
+  mark still shows the label.
 
 Check the release status line for Pregame or Postgame and the last-updated time
 before setting a lineup.
@@ -548,17 +620,24 @@ def _render_dfs() -> None:
     st.markdown(
         """
 The DFS Optimizer solves a DraftKings Classic lineup under the contest's salary
-and roster rules. It uses direct-DK projections from a checked artifact; it does
-not convert Weekly Fantasy half-PPR points into DK points. A valid lineup still
-requires the contest's salary CSV and late-news review.
+and roster rules. The published projections are my Weekly Fantasy half-PPR points
+converted and calibrated to DraftKings scoring (Week 1 used Sleeper's). They are not
+from a model trained on DraftKings points. A valid lineup still requires the
+contest's salary CSV and late-news review.
 
-Choose an **Objective**. **Cash (expected points)** builds the lineup with the
-highest expected score. **Tournament (ceiling)** swaps in an upside estimate for
-each player, and it is unavailable when the projection file has no ceiling column.
-The **History** view shows the tournament lineup built before kickoff for each past
-week, scored with official DraftKings points and placed as a percentile against every
-lineup in one large DraftKings tournament field. One field per week is a small sample,
-not a win rate.
+Upload the salary CSV, choose an **Objective**, use **Lock players** or **Exclude
+players** if you want, press **Optimize lineup**, then **Download DraftKings
+lineup** for the CSV.
+
+**Cash (expected points)** builds the lineup with the highest expected score.
+**Tournament (ceiling)** swaps in an upside estimate for each player, and it is
+unavailable when the projection file has no ceiling column.
+
+In **History**, pick a season and week to replay that week's tournament lineup. It
+is rebuilt after the week from the pre-kickoff projections, scored with official
+DraftKings points, and placed as a percentile against every lineup in one large
+DraftKings tournament field. A lineup marked hypothetical was not entered. One
+field per week is a small sample, not a win rate.
 
 The optimizer is a constrained research tool, not a claim that the lineup will
 beat a field.
@@ -637,11 +716,12 @@ def _render_model_rundowns() -> None:
 FAQS = (
     FAQItem("Site Guide", "What is JoScho Analytics?", ("about", "purpose", "advice"), _render_what_is_jsa),
     FAQItem("Site Guide", "Which page should I use?", ("directory", "pages", "products", "navigation"), _render_page_directory),
+    FAQItem("Site Guide", "What is on the This Week page?", ("this week", "hub", "current week"), _render_this_week),
     FAQItem("Site Guide", "What do Live, Demo, Experimental, Beta, Seasonal, and Paused mean?", ("status", "current", "historical", "beta", "paused"), _render_states),
     FAQItem("Site Guide", "What do the release status lines mean?", ("validated", "next", "pregame", "postgame", "last updated", "release status", "caption"), _render_release_status),
     FAQItem("Site Guide", "How often do pages update, and when do values lock?", ("freshness", "cadence", "kickoff", "release", "immutable"), _render_updates_and_locks),
     FAQItem("Site Guide", "How do filters and shareable URLs work?", ("season", "week", "min edge", "query", "url", "scoring format", "objective", "draft price", "adp", "provider"), _render_filters_and_urls),
-    FAQItem("Site Guide", "How does League History work?", ("sleeper", "espn", "yahoo", "cbs", "cookies", "credentials", "league id", "rivalries", "report cards", "hall of fame", "luck"), _render_league_history),
+    FAQItem("Site Guide", "How does League History work?", ("sleeper", "espn", "yahoo", "cbs", "cookies", "credentials", "league id", "history depth", "rivalries", "report cards", "hall of fame", "luck"), _render_league_history),
     FAQItem("Site Guide", "Where are the video guides?", ("video", "walkthrough", "breakdown", "Film Room"), _render_video_guides),
     FAQItem("Football", "How does an NFL game become a score and a margin?", ("scoring", "possessions", "touchdown", "field goal", "game script"), _render_scoring),
     FAQItem("Football", "What is EPA?", ("expected points added", "efficiency", "play"), _render_epa),
@@ -649,16 +729,18 @@ FAQS = (
     FAQItem("Betting", "What do spread, favorite, underdog, cover, and push mean?", ("ats", "margin", "handicap"), _render_spread_terms),
     FAQItem("Betting", "What are moneylines, totals, odds, juice, and break-even?", ("american odds", "implied probability", "over", "under", "52.4"), _render_market_terms),
     FAQItem("Betting", "What win rate is needed to break even?", ("profit", "rate", "benchmark", "wilson", "record"), _render_break_even),
-    FAQItem("Betting", "What are model edge and HIGH?", ("edge", "threshold", "tuesday", "3.0", "confidence"), _render_edge_and_high),
+    FAQItem("Betting", "What are model edge and HIGH?", ("edge", "threshold", "tuesday", "3.0", "confidence", "week 18"), _render_edge_and_high),
+    FAQItem("Betting", "How do I read a prediction card?", ("card", "tuesday line", "predicted", "best available", "score"), _render_prediction_card),
+    FAQItem("Betting", "What is on Track Record, and what do units and streaks mean?", ("track record", "units", "streak", "profit", "pushes"), _render_track_record),
     FAQItem("Betting", "What moves a betting line, and what does this site track?", ("sharp money", "public money", "line movement", "market", "provenance"), _render_line_movement),
     FAQItem("Betting", "What does the QB blend card mean?", ("qb blend", "quarterback", "qb split", "starter", "blended pick", "pill"), _render_qb_blend),
     FAQItem("Betting", "How do I read Season Totals?", ("season totals", "win total", "posted", "wins", "wilson", "high confidence"), _render_season_totals),
     FAQItem("Betting", "Why can a good projection still lose?", ("variance", "uncertainty", "sample size", "backtest", "chance"), _render_uncertainty),
-    FAQItem("Fantasy", "How do I read Weekly Fantasy?", ("weekly fantasy", "scoring format", "props", "yards", "health", "injury status", "scorecard", "actuals", "search"), _render_weekly_fantasy),
+    FAQItem("Fantasy", "How do I read Weekly Fantasy?", ("weekly fantasy", "scoring format", "props", "yards", "health", "injury status", "scorecard", "actuals", "search", "held out", "role review", "starter", "versus sleeper"), _render_weekly_fantasy),
     FAQItem("Fantasy", "What is half-PPR scoring?", ("ppr", "points per reception", "standard", "full ppr"), _render_half_ppr),
     FAQItem("Fantasy", "What is the difference between a projection, ranking, and ADP?", ("draft", "market", "model proj", "positional rank"), _render_projection_vs_rank),
     FAQItem("Fantasy", "How do role, opportunity, efficiency, and matchup affect fantasy?", ("snaps", "routes", "targets", "carries", "red zone"), _render_role_and_matchup),
-    FAQItem("Fantasy", "How is DFS different from season-long fantasy?", ("draftkings", "classic", "salary", "lineup", "dk points", "objective", "cash", "tournament", "history"), _render_dfs),
+    FAQItem("Fantasy", "How is DFS different from season-long fantasy?", ("draftkings", "classic", "salary", "lineup", "dk points", "objective", "cash", "tournament", "history", "lock", "exclude", "download"), _render_dfs),
     FAQItem("Fantasy", "What do the Rookie Board and Talent Scores mean?", ("rookie", "hit probability", "nfl talent", "college talent"), _render_rookies_and_talent),
     FAQItem("Models & Data", "How does a published model become a page?", ("pipeline", "features", "training", "holdout", "walk-forward", "artifact", "grading"), _render_pipeline),
     FAQItem("Models & Data", "How should I read the evaluation metrics?", ("mae", "rank correlation", "auc", "ats", "confidence interval", "feature importance"), _render_metrics),

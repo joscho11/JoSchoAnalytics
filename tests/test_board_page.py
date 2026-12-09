@@ -980,7 +980,8 @@ def test_espn_adp_toggle_reprices_board_without_moving_model_proj():
     assert control.value == "Sleeper ADP"
     sleeper = _board_df(at).set_index("player")
     captions = " ".join(str(c.value) for c in at.caption)
-    assert "5 of 6" in captions
+    beat = board.model_explanations.DRAFT_BOARD_EVAL["metric_window_beat_adp"]
+    assert f"beat ADP ordering in {beat} seasons" in captions
     assert "does not apply to ESPN ADP" not in captions
 
     at = control.set_value("ESPN ADP").run()
@@ -1003,7 +1004,7 @@ def test_espn_adp_toggle_reprices_board_without_moving_model_proj():
     assert int(row["sleeper_gap"]) == int(row["pos_rank"] - row["sleeper_proj_pos_rank"])
     captions = " ".join(str(c.value) for c in at.caption)
     assert "does not apply to ESPN ADP" in captions
-    assert "Live ESPN ADP refresh" in captions
+    assert "ESPN ADP as of September 8, 2026" in captions
     assert _adp_control(at).value == "ESPN ADP"
     text = " ".join(str(m.value) for m in at.markdown)
     hits = _FORBIDDEN.findall(text)
@@ -1056,7 +1057,8 @@ def test_yahoo_adp_toggle_reprices_board_without_moving_model_proj():
     assert control.value == "Sleeper ADP"
     sleeper = _board_df(at).set_index("player")
     captions = " ".join(str(c.value) for c in at.caption)
-    assert "5 of 6" in captions
+    beat = board.model_explanations.DRAFT_BOARD_EVAL["metric_window_beat_adp"]
+    assert f"beat ADP ordering in {beat} seasons" in captions
     assert "does not apply to Yahoo ADP" not in captions
 
     at = control.set_value("Yahoo ADP").run()
@@ -1083,7 +1085,7 @@ def test_yahoo_adp_toggle_reprices_board_without_moving_model_proj():
     assert int(row["sleeper_gap"]) == int(row["pos_rank"] - row["sleeper_proj_pos_rank"])
     captions = " ".join(str(c.value) for c in at.caption)
     assert "does not apply to Yahoo ADP" in captions
-    assert "Live Yahoo ADP refresh" in captions
+    assert "Yahoo ADP as of September 8, 2026" in captions
     assert _adp_control(at).value == "Yahoo ADP"
     text = " ".join(str(m.value) for m in at.markdown)
     hits = _FORBIDDEN.findall(text)

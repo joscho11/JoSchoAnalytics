@@ -243,7 +243,7 @@ def _render_2026_high_cards(picks: pd.DataFrame) -> None:
             st.markdown(
                 f"**{row['Team']}** {HIGH_YES}\n\n"
                 f"{row['Proj Wins']:.1f} proj vs {row['Posted']:.1f} posted\n\n"
-                f"{direction} by {_format_delta(delta)}"
+                f"{direction} by {abs(delta):.1f}"
             )
 
 
@@ -341,10 +341,7 @@ def render():
     csv_stamp = _file_stamp(_CSV)
     df = _load(csv_stamp)
     if df.empty:
-        st.info(
-            "Season win-total projections are not published yet. From "
-            "season_totals_v2_prod run `python src/publish_site.py`."
-        )
+        st.info("Season win-total projections are not published yet.")
         return
 
     ev = _read_json(str(_EVIDENCE), _file_stamp(_EVIDENCE))
@@ -410,7 +407,4 @@ def render():
     with st.expander("How this is built"):
         st.markdown(METHOD)
         stamp = str(df["generated_at"].iloc[0])[:19].replace("T", " ")
-        st.caption(
-            f"line_in · {season} season · generated {stamp} UTC · "
-            "season_totals_v2_prod"
-        )
+        st.caption(f"{season} season · generated {stamp} UTC")

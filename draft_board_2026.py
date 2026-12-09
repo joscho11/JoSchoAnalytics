@@ -10,6 +10,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+import model_explanations
 import page_common
 from fantasy_scoring import DEFAULT_SCORING, SCORING_MODES
 from dashboard_chrome import TABLE_HEIGHT, dataframe_phone_desktop
@@ -798,44 +799,41 @@ def _adp_caption(market: str = "Sleeper ADP"):
         if not iso:
             return ("The draft-price column is Model Draft Rank (1.0 = first). "
                     "Position Rank, Sleeper Gap, and Model Gap stay on Sleeper ADP. "
-                    "Model Proj is frozen. Live Sleeper ADP will appear after the next "
-                    "successful daily market pull.")
+                    "Model Proj is frozen. Sleeper ADP is not available right now.")
         pretty = _pretty_iso_date(iso)
         return (f"The draft-price column is Model Draft Rank (1.0 = first). "
                 f"Position Rank, Sleeper Gap, and Model Gap stay on Sleeper ADP "
-                f"(live refresh {pretty}). Model Proj points and ranks remain frozen until "
-                "the early-September snapshot.")
+                f"as of {pretty}. Model Proj points and ranks are frozen.")
     if market == ESPN_ADP_MARKET:
         iso = _espn_refresh_date()
         if not iso:
             return ("Model Proj is frozen. "
-                    "ESPN ADP will appear after the next successful ESPN market pull. "
+                    "ESPN ADP is not available right now. "
                     "Sleeper prices stay on the Sleeper view.")
         pretty = _pretty_iso_date(iso)
-        return (f"Live ESPN ADP refresh: {pretty}. Draft-price ranks, Sleeper Gap, "
-                "and Model Gap update from this pull; Model Proj points and ranks remain "
-                "frozen until the early-September snapshot. ESPN publishes one ADP, "
+        return (f"ESPN ADP as of {pretty}. Draft-price ranks, Sleeper Gap, "
+                "and Model Gap use that pull; Model Proj points and ranks are "
+                "frozen. ESPN publishes one ADP, "
                 "not a half-PPR-specific ranking.")
     if market == YAHOO_ADP_MARKET:
         iso = _yahoo_refresh_date()
         if not iso:
             return ("Model Proj is frozen. "
-                    "Yahoo ADP will appear after the next successful Yahoo market pull. "
+                    "Yahoo ADP is not available right now. "
                     "Sleeper prices stay on the Sleeper view.")
         pretty = _pretty_iso_date(iso)
-        return (f"Live Yahoo ADP refresh: {pretty}. Draft-price ranks, Sleeper Gap, "
-                "and Model Gap update from this pull; Model Proj points and ranks remain "
-                "frozen until the early-September snapshot. Yahoo publishes one ADP, "
+        return (f"Yahoo ADP as of {pretty}. Draft-price ranks, Sleeper Gap, "
+                "and Model Gap use that pull; Model Proj points and ranks are "
+                "frozen. Yahoo publishes one ADP, "
                 "not a half-PPR-specific ranking. Players Yahoo has not priced stay blank.")
     iso = _refresh_date()
     if not iso:
         return ("Model Proj is frozen. "
-                "Live Sleeper ADP and Sleeper projection refreshes will appear after the next "
-                "successful daily market pull.")
+                "Sleeper ADP and Sleeper projections are not available right now.")
     pretty = _pretty_iso_date(iso)
-    return (f"Live Sleeper ADP and Sleeper projection refresh: {pretty}. Draft-price ranks, "
-            "Sleeper ranks, Sleeper Gap, and Model Gap update from this pull; Model Proj "
-            "points and ranks remain frozen until the early-September snapshot.")
+    return (f"Sleeper ADP and Sleeper projections as of {pretty}. Draft-price ranks, "
+            "Sleeper ranks, Sleeper Gap, and Model Gap use that pull; Model Proj "
+            "points and ranks are frozen.")
 
 
 # Sortable display column -> the underlying NUMERIC field it sorts on. Every sentinel
@@ -1014,8 +1012,8 @@ COLUMN_META = [
      "Sleeper's projected season-total half-PPR points (raw).",
      {"format": "%d", "width": "small"}),
     ("model_proj", _NUM, "Model Proj",
-     "Published season-total half-PPR points on this board. Frozen until the "
-     "early-September snapshot. ADP is not a model input. Backtested on 2021-2025 "
+     "Published season-total half-PPR points on this board, frozen before the "
+     "season. ADP is not a model input. Backtested on 2021-2025 "
      "and not live-validated.",
      {"format": "%d", "width": "small"}),
     ("nfl_talent", _NUM, "NFL Talent Score",
@@ -1430,12 +1428,13 @@ def render():
     with st.expander("How to read this board", expanded=False):
         st.markdown(
             "This board lists the independent model's exact 180-player 2026 universe: "
-            "24 QB, 60 RB, 72 WR and 24 TE. For each, it shows the current draft "
+            "24 QB, 60 RB, 72 WR and 24 TE. For each, it shows the preseason draft "
             "price and **Model Proj**, plus Sleeper's projection when its record "
             "matches. Use **Draft price** to switch Sleeper ADP (the default), ESPN ADP, "
             "Yahoo ADP, or **Model Draft Rank** for the same 180 players. Sleeper ADP, ESPN ADP, Yahoo ADP, "
             "Sleeper Proj, and both gap "
-            "columns refresh daily; Model Proj points and ranks stay frozen. For each "
+            "columns are as of the date shown above the table; Model Proj points and "
+            "ranks stay frozen. For each "
             "available projection, the gap between his draft-price rank and his projected "
             "rank at his position.\n\n"
             "- **Sleeper ADP / ESPN ADP / Yahoo ADP / Model Draft Rank** fills the draft-price "
@@ -1591,23 +1590,24 @@ def render():
                       "applied but its values are off-screen; turn the detail toggle back on to "
                       "see them.")
     st.caption(sort_note)
+    ev = model_explanations.DRAFT_BOARD_EVAL
+    backtest = (f"Backtested on {ev['metric_window']} and not live-validated. On that "
+                f"backtest Model Proj beat ADP ordering in {ev['metric_window_beat_adp']} seasons. ")
     if market == MODEL_DRAFT_MARKET:
         st.caption("Model Proj and Model Gap are the published season-total projection "
                    "for this board. ADP is not a "
-                   "model input. Backtested on 2021-2025 and not live-validated. On that "
-                   "backtest Model Proj beat ADP ordering in 5 of 6 seasons. "
+                   f"model input. {backtest}"
                    "2026-09-02 availability adjustment: Josh Jacobs 6 games after "
                    "the commissioner's exempt list, MarShawn Lloyd added to the 180.")
     elif market == DEFAULT_ADP_MARKET:
         st.caption("Model Proj and Model Gap are the published season-total projection "
                    "for this board. ADP is not a "
-                   "model input. Backtested on 2021-2025 and not live-validated. On that "
-                   "backtest Model Proj beat ADP ordering in 5 of 6 seasons. "
+                   f"model input. {backtest}"
                    "2026-09-02 availability adjustment: Josh Jacobs 6 games after "
                    "the commissioner's exempt list, MarShawn Lloyd added to the 180.")
     else:
         st.caption(f"Model Proj and Model Gap in this view use {market} draft prices. ADP is not a "
-                   "model input. The 5-of-6 ADP-ordering backtest is vs Sleeper ADP and does "
+                   "model input. The ADP-ordering backtest is vs Sleeper ADP and does "
                    f"not apply to {market}. 2026-09-02 availability adjustment: Josh Jacobs "
                    "6 games after the commissioner's exempt list, MarShawn Lloyd added "
                    "to the 180.")

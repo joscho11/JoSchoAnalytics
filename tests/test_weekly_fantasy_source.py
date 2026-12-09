@@ -886,9 +886,9 @@ def test_week06_graded_release_shows_ranking_scorecard_and_rank_columns(tmp_path
     # The banner no longer implies Sleeper is only a Week 1 pregame comparison.
     banner = next(str(i.value) for i in at.success if str(i.value).startswith("Live 2026"))
     assert banner == (
-        "Live 2026. Our model scores the players. The Week 1 board shows Sleeper beside ours, "
-        "and settled weeks add a scorecard comparing our rankings with Sleeper's. Completed "
-        "releases show settled fantasy points, and later revisions change future games only."
+        "Live 2026. Our model scores the players. Settled weeks add a scorecard comparing "
+        "our rankings with Sleeper's. Completed releases show settled fantasy points, and "
+        "later revisions change future games only."
     )
     assert "\u2014" not in banner and "\u2013" not in banner
     card_grid = next(d for d in at.dataframe if {"Position", "Who"} <= set(d.value.columns))
@@ -1394,3 +1394,34 @@ def test_tooltip_width_cap_lives_only_in_the_phone_media_query():
         css,
     )
     assert block, "the stTooltipContent cap must sit inside @media (max-width: 640px)"
+
+
+def test_rams_show_as_lar_in_qb_warning_and_role_holdout_table(tmp_path):
+    path = tmp_path / "projections_2026_week07.csv"
+    pd.DataFrame({
+        "player_id": ["00-0026498", "00-0039075"],
+        "player_display_name": ["Matthew Stafford", "Puka Nacua"],
+        "position": ["QB", "WR"],
+        "team": ["LA", "LA"],
+        "opponent_team": ["LAC", "LAC"],
+        "season": [2026, 2026], "week": [7, 7],
+        "projected_pts": [15.0, 12.0],
+        "injury_status": ["Out", "Healthy"],
+        "injury_status_score": [0.0, 1.0],
+        "is_home": [0.0, 0.0], "off_epa_rank": [8.0, 8.0],
+        "implied_team_total": [22.75, 22.75],
+        "qb_manual_assumption": [True, False],
+        "qb_assumption_source": ["user_manual_override", ""],
+        "qb_assumption_reason": ["Approved main path", ""],
+        "qb_assumption_as_of_utc": ["2026-10-13T13:53:14Z", ""],
+        "review_status": ["", "needs_review"],
+        "review_reason": ["", "No snaps last game"],
+        "review_original_projected_pts": [None, 12.0],
+        "kickoff": [_upcoming_kickoff()] * 2,
+    }).to_csv(path, index=False)
+
+    at = _render_weekly_release(tmp_path, path, season=2026, week=7)
+    warnings = " ".join(str(item.value) for item in at.warning)
+    assert "Matthew Stafford (LAR)" in warnings
+    held = next(d.value for d in at.dataframe if "Reason" in d.value.columns)
+    assert held["Team"].tolist() == ["LAR"]

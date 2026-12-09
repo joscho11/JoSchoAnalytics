@@ -1065,17 +1065,16 @@ def render():
         live_format_preview = (int(season), int(week)) == LIVE_FORMAT_PREVIEW
         if int(season) >= LIVE_FROM_SEASON:
             st.success(
-                "Live 2026. Our model scores the players. The Week 1 board shows Sleeper "
-                "beside ours, and settled weeks add a scorecard comparing our rankings with "
-                "Sleeper's. Completed releases show settled fantasy points, and later "
-                "revisions change future games only."
+                "Live 2026. Our model scores the players. Settled weeks add a scorecard "
+                "comparing our rankings with Sleeper's. Completed releases show settled "
+                "fantasy points, and later revisions change future games only."
             )
         elif live_format_preview:
             st.info(
-                "2026 format preview: these are the frozen 2025 Week 17 projections "
-                "in the planned live layout. Rankings are simple by default; turn on "
-                "More info for the full matchup and stat context. The source CSV has "
-                "not been changed."
+                "2025 Week 17 demo: these are the frozen projections from the previous "
+                "weekly model, shown in the 2026 layout. Rankings are simple by default; "
+                "turn on More info for the full matchup and stat context. The source CSV "
+                "has not been changed."
             )
         elif int(season) == DEMO_SEASON:
             st.info(f"This is the 2025 Week {week} demo from the previous weekly model.")
@@ -1102,7 +1101,7 @@ def render():
         ]
         if not manual_out_rows.empty:
             names = ", ".join(
-                f"{row.player_display_name} ({row.team})"
+                f"{row.player_display_name} ({public_team_abbr(row.team)})"
                 for row in manual_out_rows.itertuples(index=False)
             )
             st.warning(
@@ -1175,6 +1174,8 @@ def render():
                     "review_status": "Status", "review_reason": "Reason",
                     "review_original_projected_pts": "Original proj",
                 })
+                if "Team" in _held.columns:
+                    _held["Team"] = _held["Team"].map(public_team_abbr)
                 _held_cols = [c for c in ("Player", "Pos", "Team", "Status", "Reason", "Original proj")
                               if c in _held.columns]
                 st.dataframe(_held[_held_cols].sort_values("Original proj", ascending=False)

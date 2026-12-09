@@ -780,3 +780,22 @@ def test_track_record_units_profit_formula_at_minus_110():
     assert (wins, losses) == (23, 11)
     assert round(profit, 1) == 10.9  # win 1 unit, risk 1.1 units; not 1,090 dollars-at-$100
     assert page_track_record.units_profit(sub.iloc[0:0], "model_correct")[0] == 0
+
+
+def test_weekly_predictions_tuesday_badge_and_eastern_stamp(tmp_path):
+    at = _render_page(tmp_path, "page_weekly_predictions")
+    import page_weekly_predictions as page
+    assert page._format_logged_at("2026-12-08T14:29:39Z") == "Dec 8, 2026 at 9:29 AM ET"
+    assert page._format_logged_at("2026-05-20 21:47") == "May 20, 2026"
+    assert page._format_logged_at(float("nan")) is None
+    markdown = " ".join(str(m.value) for m in at.markdown)
+    assert "Tuesday card" in markdown and "Manual run" not in markdown
+    stamped = [str(c.value) for c in at.caption if "Tuesday US median" in str(c.value)]
+    assert stamped and stamped[0].endswith(" ET")
+    assert "Average model edge" in {m.label for m in at.metric}
+
+    # Unstamped slate weeks drop the "updated" clause instead of printing a blank stamp.
+    at = next(w for w in at.selectbox if w.key == "wp_week").set_value(18).run()
+    assert not at.exception, at.exception
+    captions = " ".join(str(c.value) for c in at.caption)
+    assert "updated not yet" not in captions and "updated nan" not in captions

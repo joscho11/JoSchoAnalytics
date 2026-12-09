@@ -56,6 +56,18 @@ def _demo_2025_notice():
     )
 
 
+def _format_logged_at(value) -> str | None:
+    """Tracker stamp in Eastern time. None when the row carries no stamp."""
+    stamp = pd.to_datetime(value, errors="coerce")
+    if pd.isna(stamp):
+        return None
+    if stamp.tzinfo is None:  # 2025 demo stamps have no zone, so show the date only
+        return f"{stamp:%b} {stamp.day}, {stamp.year}"
+    stamp = stamp.tz_convert("America/New_York")
+    clock = stamp.strftime("%I:%M %p").lstrip("0")
+    return f"{stamp:%b} {stamp.day}, {stamp.year} at {clock} ET"
+
+
 def _live_notice():
     st.success(
         "**Live 2026 · Tuesday model.** Every game gets a pick. "
@@ -649,25 +661,24 @@ def render():
         _latest   = week_df.sort_values('logged_at')
         _latest   = _latest.iloc[-1]
         mode      = _latest['mode']
-        logged_at = _latest['logged_at']
-        if pd.isna(logged_at):
-            logged_at = "not yet"
+        logged_at = _format_logged_at(_latest['logged_at'])
         mode_labels = {
             'monday':   ('🟡', 'Early Lines',       'Updated Monday with initial lines'),
             'thursday': ('🟠', 'Injury Reports In', 'Updated Thursday with injury data'),
             'sunday':   ('🟢', 'Final Predictions', 'Final update, games starting soon'),
             'backfill': ('🔵', 'Backfilled',        'Historical predictions'),
             'matchup':  ('⚪', 'Schedule',          'Paid Tuesday 09:00 ET snapshot preferred; free live capture is the fallback'),
+            'tuesday':  ('🟢', 'Tuesday card',      'Picks and HIGH flags use the Tuesday US median'),
         }
         _icon, label, desc = mode_labels.get(mode, ('⚪', 'Manual run', ''))
         _badge_colors = {
             'monday': 'yellow', 'thursday': 'orange', 'sunday': 'green',
-            'backfill': 'blue', 'matchup': 'gray',
+            'backfill': 'blue', 'matchup': 'gray', 'tuesday': 'blue',
         }
         _badge_icons = {
             'monday': ':material/schedule:', 'thursday': ':material/medical_services:',
             'sunday': ':material/check_circle:', 'backfill': ':material/history:',
-            'matchup': ':material/calendar_today:',
+            'matchup': ':material/calendar_today:', 'tuesday': ':material/check_circle:',
         }
         with st.container(horizontal=True, vertical_alignment="center"):
             st.badge(
@@ -675,7 +686,7 @@ def render():
                 color=_badge_colors.get(mode, 'gray'),
                 icon=_badge_icons.get(mode, ':material/info:'),
             )
-            st.caption(f"{desc} · updated {logged_at}")
+            st.caption(f"{desc} · updated {logged_at}" if logged_at else desc)
 
     st.divider()
 
@@ -710,10 +721,12 @@ def render():
                 delta_color="gray", delta_arrow="off", border=True,
             )
         _avg_edge = week_df[_primary_edge].abs().mean()
+        # 2026 is a single Ridge; only the 2025 demo was a three-model ensemble.
+        _edge_label = "Average model edge" if live else "Average ensemble edge"
         if pd.isna(_avg_edge):
-            st.metric("Average ensemble edge", None, border=True)
+            st.metric(_edge_label, None, border=True)
         else:
-            st.metric("Average ensemble edge", f"{_avg_edge:.1f} points", border=True)
+            st.metric(_edge_label, f"{_avg_edge:.1f} points", border=True)
 
         if results_in and len(filtered_df) > 0:
             sc, losses, pushes, pct = ats_record_parts(filtered_df, _correct_col)

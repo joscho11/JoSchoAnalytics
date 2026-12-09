@@ -178,14 +178,36 @@ def test_help_covers_live_model_rundowns(tmp_path):
     assert not any("How does the 2026 Tuesday model work?" in lab for lab in labels)
     assert not any("How does the prediction model work?" in lab for lab in labels)
     assert not any("How accurate is the model?" in lab for lab in labels)
-    md = " ".join(str(m.value) for m in at.markdown)
+    # Collapse source line wrapping so phrase pins do not depend on where a line breaks.
+    md = " ".join(" ".join(str(m.value) for m in at.markdown).split())
     assert "mean absolute Tree SHAP" in md or "XGBoost gain" in md
     assert "absolute ridge coefficient" in md
-    assert "4.999" in md
-    assert "0.395" in md
-    assert "prior season" in md
+    assert "5.007" in md
+    assert "0.389" in md
+    assert "prior-season" in md
     assert "not an input" in md
     assert "not a claim it beats Sleeper" in md
+    assert "4.999" not in md and "first build precedes" not in md
+    assert "converted and calibrated" in md and "does not convert" not in md
+    assert "sidecar" not in md
+    assert "09:00-21:00 ET" in md and "15:30" not in md
+    assert "beat ADP ordering in all 5 of those seasons" in md
+    assert "Counting 2020 as well, it is 5 of 6" in md
+    assert "Recreational money" not in md
+    assert "among the six largest of 16 inputs" in md
+    assert "Expected expected" not in md
+
+
+def test_help_answers_current_week_questions(tmp_path):
+    at = _render(tmp_path, topic="Betting")
+    labels = [str(e.label) for e in at.expander]
+    assert "How do I read a prediction card?" in labels
+    assert "What is on Track Record, and what do units and streaks mean?" in labels
+    md = " ".join(" ".join(str(m.value) for m in at.markdown).split())
+    assert "Week 18" in md
+    assert "risking 1.1 to win 1" in md
+    assert "HIGH under all" not in md and "**QB split:**" not in md
+    assert "line movement that I capture" in md
 
 
 def test_help_topics_and_search_cover_all_sections(tmp_path):

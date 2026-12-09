@@ -8,6 +8,7 @@ import dashboard_data
 import email_signup
 import dashboard_chrome as chrome
 import live_2026
+from dashboard_utils import format_ats_record, push_mask
 
 
 def _page_link(slug: str, label: str, icon: str) -> None:
@@ -23,11 +24,18 @@ def _live_record_line() -> str:
     """Compact 2026 HIGH record for the Track Record card - blends into the card
     and never claims a figure the tracker does not have. Empty on any load error."""
     try:
-        wins, n, pct = live_2026.season_high_record(dashboard_data.load_predictions())
+        preds = dashboard_data.load_predictions()
+        wins, n, pct = live_2026.season_high_record(preds)
+        if n > 0:
+            # Same graded HIGH rows, counted again only to get the pushes.
+            graded = preds[(preds["season"] == live_2026.LIVE_SEASON) & preds["actual_margin"].notna()]
+            high = graded[graded.apply(live_2026.row_display_high, axis=1)]
+            pushes = int(push_mask(high).sum())
     except Exception:
         return ""
     if n > 0 and pct is not None:
-        return f"**{live_2026.LIVE_SEASON} HIGH:** {wins}/{n} ({pct}%)"
+        return (f"**{live_2026.LIVE_SEASON} HIGH:** "
+                f"{format_ats_record(wins, n - wins, pushes)} ({pct}%)")
     return f"**{live_2026.LIVE_SEASON} HIGH:** first graded card after Week 1"
 
 

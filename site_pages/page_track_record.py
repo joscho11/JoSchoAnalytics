@@ -527,9 +527,8 @@ def render():
             st.subheader("🎯 Over/Under Model Performance — Experimental")
             st.warning(
                 "**Tracking only — do not bet.** The totals model has a CV edge (55.7% on 575 picks across "
-                "2020–2025) but the live 2025 sample is too small to confirm it. Currently sitting near "
-                "break-even live. I track it through the 2026 season and reassess after a full season "
-                "(~96 picks) of real evidence."
+                "2020–2025), but the 2025 live sample sat near break-even and was too small to confirm "
+                "it. I did not carry totals into 2026."
             )
             st.caption("UNDER picks only — model bets UNDER when both XGBoost and Ridge agree. Break-even: 52.4%.")
 

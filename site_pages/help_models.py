@@ -95,7 +95,7 @@ def render_rundowns():
 def _spread_2026():
     with st.expander("How the 2026 spread model works"):
         st.markdown(f"""
-Each week the model guesses the **margin leftover versus the first valid Tuesday market capture (09:00-15:30 ET)**.
+Each week the model guesses the **margin leftover versus the Tuesday market capture**.
 It is a Ridge regression with **44 core features and 47 fitted inputs**. It removes
 the five general injury-availability features and vacated snaps, while retaining
 three QB features. Those QB features are trained on the quarterback who actually took
@@ -126,8 +126,8 @@ ATS ({LIVE_HIGH_PUSHES} pushes among {LIVE_HIGH_LABELS} HIGH labels), one-sided 
 2021-2025. {live_high_bar_sentence()} {live_high_refit_note()} Starting with 2026 releases, the model, pick,
 edge, and HIGH flag use the Tuesday US median. The selected shopped quote is displayed
 separately and used for grading, matching the benchmark's execution rule. Betting every
-game is not the claim. Week 1 is now graded on the Track Record page; the live 2026
-sample is still early and should not be read as a long-run performance claim.
+game is not the claim. Graded 2026 weeks are on the Track Record page; a season still
+in progress is a small sample and should not be read as a long-run performance claim.
 This is Tuesday line value, not closing-line value.
 
 **When a team's starting QB is unsettled,** the model scores the game once for each
@@ -136,7 +136,7 @@ is to start. The official pick is HIGH only if that average gap is 3.0 or more p
 every QB with at least a 25% chance of starting points the same way. The 2026 board shows
 one official pick and hides individual QB projection paths.
 
-The public spread release uses the first valid Tuesday market capture from 09:00-15:30 ET. Published matchups appear on Weekly Predictions as releases become available.
+From Week 4 on, a validated paid historical snapshot anchored at Tuesday 09:00 ET is preferred; otherwise the whole slate uses the first valid free capture from 09:00-21:00 ET. The release records which one it used. Published matchups appear on Weekly Predictions as releases become available.
         """)
         rows = me.spread_high_season_rows()
         _bar(
@@ -213,22 +213,24 @@ withheld because camp rosters do not match post-cutdown history.
             colors=["#8abcf5", "#8abcf5", "#d3ad63", "#00c853"],
         )
         st.caption(
-            "Average miss per team on 352 held-out team-seasons (2015-2025). Lower is "
-            "better. The posted number is still the tightest sheet. This chart is the "
-            "all-teams projection, not the HIGH slice."
+            "Average miss per team on held-out team-seasons (2015-2025): 352 for every "
+            "bar except Retired Monte Carlo, which covers 320. Lower is better. The "
+            "posted number is still the tightest sheet. This chart is the all-teams "
+            "projection, not the HIGH slice."
         )
         imp = me.season_totals_importance()
         _cards([{
             "label": "Season Totals · what the fit leans on",
-            "method": "absolute ridge coefficient share",
+            "method": "absolute ridge coefficient share among the six largest of 16 inputs",
             "n": 384,
             "features": imp,
         }])
         st.caption(
-            "The posted win total is the largest term. The other bars are the nudges: "
-            "true home games, a missing starter QB, and last year's efficiency. Signs "
-            "matter on the page (unavailable QB pulls the projection down). This is not "
-            "a causal ranking."
+            "These are the six largest of 16 inputs, and each percentage is a share of "
+            "those six only. The posted win total is the largest term. The other bars "
+            "are the nudges: true home games, a missing starter QB, last year's "
+            "efficiency, and the schedule ahead. Signs matter on the page (unavailable "
+            "QB pulls the projection down). This is not a causal ranking."
         )
 
 
@@ -244,14 +246,14 @@ turned into an overall snake-draft order by subtracting a replacement starter at
 position (QB14, RB30, WR36, TE14). It is a Draft price toggle: the draft-price column
 shows that overall rank (1.0 = first). Not a separate forecast.
 
-Points and positional ranks stay frozen until the dated early-September public-information
-snapshot. Sleeper ADP (the default), ESPN ADP, and Yahoo ADP refreshed daily through the preseason and are
-paused once the season starts; those values rewrite the market ranks and both gap columns, not Model Proj. The 5-of-6
-ADP-ordering result is vs Sleeper ADP.
+Points and positional ranks are frozen. Sleeper ADP (the default), ESPN ADP, and Yahoo ADP
+refreshed daily through the preseason and stopped on September 8, 2026. ADP only changes the
+market ranks and both gap columns, not Model Proj.
 
-**How it scored historically.** On 2021-2025 Model Proj pairwise **{ev['model_pairwise']:.4f}**
+**How it scored historically.** On {ev['metric_window']} Model Proj pairwise **{ev['model_pairwise']:.4f}**
 versus ADP **{ev['adp_pairwise']:.4f}**, MAE **{ev['model_mae']:.2f}** versus **{ev['adp_mae']:.2f}**,
-and beat ADP ordering in {ev['seasons_beat_adp']} seasons (it lost {ev['lost_season']}).
+and beat ADP ordering in {ev['metric_window_beat_adp']} of those seasons. Counting 2020 as well, it is
+{ev['seasons_beat_adp']}: it lost {ev['lost_season']}. The ADP here is Sleeper ADP.
 It is **not live-validated**. The first live test is the 2026 season.
         """)
         _bar(
@@ -272,55 +274,51 @@ It is **not live-validated**. The first live test is the 2026 season.
 def _weekly_fantasy():
     with st.expander("How weekly fantasy projections are built"):
         st.markdown("""
-**The current 2026 release is live.** Each published release covers the scheduled
-QB, RB, WR, and TE universe in the captured Sleeper projection payload with a
-numeric half-PPR benchmark. The independent model supplies the score; Sleeper's
-projection is not an input.
+**2026 releases are live.** One LightGBM model covers QB, RB, WR, and TE and predicts
+this week's half-PPR points (0.5 per reception, yards and touchdowns as usual). It
+trains on 2021-2025. Form is the last four played games, most recent weighted
+40/25/20/15, with prior-season games filling the window early in the year. Missed games
+are skipped, not zeroed. It also sees the depth chart, teammate availability, venue and
+weather, the captured Tuesday market, and an estimate of each player's carries, targets,
+and pass attempts. Missing rookie history stays missing rather than becoming zero.
+Sleeper's weekly projection is the benchmark and decides who is covered; it is not an
+input. Projected yards and receptions come from separate smaller models.
 
-**What you can read today** is the **2025 demo** (weeks 10-17). Those files came from
-four per-position XGBoost models trained on 2020-2024, with 2025 held out. Scoring is
-half-PPR: 0.5 per reception, yards and touchdowns as usual. Demo weeks also carry extra
-stat columns (pass/rush/rec yards, receptions) from eight smaller models. Those extras
-will not appear on a 2026 live week unless that file has them.
+Releases are immutable revisions: later builds copy every started game's rows exactly
+and recompute only games that have not begun. The first Week 13 release came after KC at
+LAR had kicked off, so that game is not on its board.
 
-**2026 live model.** One LightGBM across QB, RB, WR,
-and TE. It predicts this week's half-PPR points. Form is the last four played games,
-most recent weighted 40/25/20/15. Early in the year it blends prior-season games.
-Missed games are skipped, not zeroed. Early-season releases use history through the
-prior season, the current roster and depth chart, reviewed venue context, and the
-captured Tuesday market. Missing
-rookie history stays missing rather than becoming zero. Sleeper's weekly projection is
-the benchmark and universe definition, not an input.
+**2025 check** (fit on the seasons before 2025, from 2021; 3,060 player-weeks from
+Sleeper's top 180 each week): MAE **5.007** vs Sleeper **5.188**. Rank correlation
+**0.389** vs Sleeper **0.402**. Point error is a bit better. Ordering is a bit worse.
+That is not a claim it beats Sleeper. On that one check it also scored very slightly
+below the version before it; I promoted it on its 2023-2024 results.
 
-Releases are immutable revisions. The first build precedes the first kickoff; later
-builds copy every started game's rows exactly and recompute only games that have not begun.
-
-On the 2025 holdout (train 2021-2024, n=3,060 Sleeper-covered top-180 player-weeks):
-MAE **4.999** vs Sleeper **5.188**. Rank correlation **0.395** vs Sleeper **0.402**.
-Walk-forward rank 2023-2025: **0.394**. Point error is a bit better. Ordering is a
-bit worse. That is not a claim it beats Sleeper.
+**The 2025 demo** (weeks 10-17) came from older per-position XGBoost models trained on
+2020-2024, with 2025 held out.
         """)
         points = me.weekly_point_cards()
         if points:
             st.caption("2025 demo: which inputs the four fantasy-point models leaned on (XGBoost gain).")
             _cards(points)
             st.caption(
-                "Recent snaps and recent fantasy points dominate every position. That is "
-                "the honest story: last week's role is most of next week's projection. "
-                "Top five bars do not sum to 100%."
+                "Recent usage leads each of these four demo models: snap share at QB, and "
+                "recent expected points (an opportunity-based estimate) at RB, WR, and TE. "
+                "The top five bars do not sum to 100%, so they are only part of each model."
             )
 
 
 def _dfs_optimizer():
     with st.expander("How the DFS optimizer works"):
         st.markdown("""
-The public page builds a DraftKings NFL Classic lineup from **direct DK-point**
-projections. It is not the half-PPR Weekly Fantasy model, and it does not convert
-those rankings into DK points.
+The public page builds a DraftKings NFL Classic lineup from DK-point projections. The
+published file is my Weekly Fantasy half-PPR projections **converted and calibrated** to
+DraftKings points, one calibration per position fit on 2025 (Week 1 used Sleeper's
+projections instead). It is not a model trained on DraftKings scoring.
 
-You supply the salary file for the contest. The projection file is either a checked
-producer artifact or an upload with the same contract: direct DK points plus a sidecar
-that names the product, scoring, season, week, and file hash. The solver is a reviewed
+You supply the salary file for the contest. You can also override the published file
+with your own CSV for the same week: player name, position, team, season, week, and
+`projected_pts`, plus a `projection_units` column set to `direct_dk_points`. The solver is a reviewed
 vendored integer program: $50,000 cap, standard Classic slots, one FLEX from RB/WR/TE.
 
 DST is not a trained player model. It uses opponent implied total mapped to
@@ -328,8 +326,8 @@ Classic points-allowed buckets plus a locked league-mean bonus. No line: DraftKi
 average, labeled on the page. Injured and unmatched skill players are dropped.
 Questionable stays in.
 
-No projection-edge claim. A current direct-DK artifact may be published; a real
-lineup still requires the DraftKings salary CSV for the contest.
+No projection-edge claim. A real lineup still requires the DraftKings salary CSV for
+the contest.
         """)
         st.caption(
             "This page does not prove a Classic lineup will beat the field. It is a "
@@ -345,8 +343,7 @@ does not show totals.
 
 The 2025 demo runs a second pair of models (XGBoost and Ridge) on whether the combined
 score lands under the Vegas total. A card only flags **UNDER** when both models agree.
-There are no OVER bets. Recreational money shades totals high, which is the only reason
-an UNDER-only rule was worth testing.
+There are no OVER bets.
 
 Walk-forward CV (2020-2025, n=575) hit **55.7%**. Live 2025 weeks 10-17 (n=46) hit
 **52.2%**, which is break-even inside a wide interval. The amber dashed badge is there
