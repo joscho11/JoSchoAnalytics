@@ -22,7 +22,7 @@ jobs:
       contents: write
     env:
       DFS_OPTIMIZER_ROOT: ${{ github.workspace }}/.producer-src
-      DFS_PRODUCER_REVISION: 19d0e1ecc8731e91910e8f85447311e383d03272
+      DFS_PRODUCER_REVISION: 1dc08add01c43a5d8e8a160b5375ab5523c8f177
 
     steps:
       - name: Checkout website and releases
@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: joscho11/dfs_optimizer_v1_prod
-          ref: 19d0e1ecc8731e91910e8f85447311e383d03272
+          ref: 1dc08add01c43a5d8e8a160b5375ab5523c8f177
           # Configure this repo secret with contents:read access to the private producer repo.
           token: ${{ secrets.DFS_PRODUCER_READ_TOKEN }}
           path: .producer-src
