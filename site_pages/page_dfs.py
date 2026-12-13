@@ -288,6 +288,9 @@ def render():
         return
 
     active_fantasy, _active_fantasy_path = runtime.active_fantasy_source()
+    public_note = runtime.fantasy_release_note(active_fantasy)
+    if public_note:
+        st.warning(public_note)
     published_projection = runtime.active_projection_path(active_fantasy)
     published_metadata = (
         runtime.projection_metadata(published_projection) if published_projection else None

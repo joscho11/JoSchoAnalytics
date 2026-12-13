@@ -75,6 +75,19 @@ def test_page_is_real_slate_upload_only():
     )
 
 
+def test_optimizer_shows_active_fantasy_release_review_note(tmp_path, monkeypatch):
+    metadata = tmp_path / "review.json"
+    metadata.write_text(json.dumps({"release_review": {"public_note": "Gibbs and Swift are missing from projections."}}))
+    monkeypatch.setattr(runtime, "SITE_ROOT", tmp_path)
+    monkeypatch.setattr(runtime, "active_fantasy_source", lambda root=None: (
+        {"build_id": "test", "season": 2026, "week": 14, "metadata": "review.json"},
+        tmp_path / "fantasy.csv",
+    ))
+    monkeypatch.setattr(runtime, "active_projection_path", lambda build: None)
+    at = _run()
+    assert any("Gibbs and Swift are missing" in item.value for item in at.warning)
+
+
 def test_valid_salary_explains_missing_projection(tmp_path, monkeypatch):
     monkeypatch.setenv("DFS_OPTIMIZER_ROOT", str(tmp_path / "optimizer"))
     monkeypatch.setenv("DFS_PROJECTION_ROOT", str(tmp_path / "published"))

@@ -1,0 +1,732 @@
+{
+  "artifact_name": "projections_2026_week14.csv",
+  "artifact_sha256": "d6bb04553b38d56e703fd639281d0a79c119043c7b9ef562b2a1e6a31af8142b",
+  "expected_gsis_id_sha256": "dc14519068439e7bec07a2b8ba53173709d2cceff21ff4cd11664c5ffa64e2ea",
+  "expected_player_ids_sha256": "712a93de5513338da713765a30b89bae4ea722672630d4cb29566456fed5d160",
+  "expected_rows": 413,
+  "expected_sleeper_id_sha256": "555c5ecf7e08fea2edc33c91466bee91429868fccf6c0e2e9667d9734b24b983",
+  "expected_teams": [
+    "ATL",
+    "BAL",
+    "BUF",
+    "CAR",
+    "CHI",
+    "CIN",
+    "CLE",
+    "DEN",
+    "DET",
+    "GB",
+    "HOU",
+    "IND",
+    "JAX",
+    "KC",
+    "LA",
+    "LAC",
+    "LV",
+    "MIA",
+    "MIN",
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PHI",
+    "PIT",
+    "SEA",
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
+  ],
+  "identity_aliases": [
+    "gsis_id",
+    "sleeper_id"
+  ],
+  "legacy_bootstrap": false,
+  "manual_qb_assumptions": [
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_TEN_DET",
+      "player_id": "00-0033106",
+      "player_name": "Jared Goff",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "DET"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_LA_SF",
+      "player_id": "00-0037834",
+      "player_name": "Brock Purdy",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "SF"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_CHI_MIA",
+      "player_id": "00-0039918",
+      "player_name": "Caleb Williams",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "CHI"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_TEN_DET",
+      "player_id": "00-0040676",
+      "player_name": "Cam Ward",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "TEN"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_KC_CIN",
+      "player_id": "00-0033873",
+      "player_name": "Patrick Mahomes",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "KC"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_BUF_GB",
+      "player_id": "00-0034857",
+      "player_name": "Josh Allen",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "BUF"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_PIT_JAX",
+      "player_id": "00-0036971",
+      "player_name": "Trevor Lawrence",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "JAX"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_HOU_WAS",
+      "player_id": "00-0039163",
+      "player_name": "C.J. Stroud",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "HOU"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_KC_CIN",
+      "player_id": "00-0036442",
+      "player_name": "Joe Burrow",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "CIN"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_LAC_LV",
+      "player_id": "00-0036355",
+      "player_name": "Justin Herbert",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "LAC"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_NO_CAR",
+      "player_id": "00-0039150",
+      "player_name": "Bryce Young",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "CAR"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_DEN_NYJ",
+      "player_id": "00-0039732",
+      "player_name": "Bo Nix",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "DEN"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_BUF_GB",
+      "player_id": "00-0036264",
+      "player_name": "Jordan Love",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "GB"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_NYG_SEA",
+      "player_id": "00-0034869",
+      "player_name": "Sam Darnold",
+      "reason": "Joseph approved: Darnold single path, no injury news.",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "SEA"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_IND_PHI",
+      "player_id": "00-0039398",
+      "player_name": "Joe Milton",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "PHI"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_LAC_LV",
+      "player_id": "00-0041562",
+      "player_name": "Fernando Mendoza",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "LV"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_LA_SF",
+      "player_id": "00-0026498",
+      "player_name": "Matthew Stafford",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "LA"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_TB_BAL",
+      "player_id": "00-0034855",
+      "player_name": "Baker Mayfield",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "TB"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_ATL_CLE",
+      "player_id": "00-0040668",
+      "player_name": "Shedeur Sanders",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "CLE"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_TB_BAL",
+      "player_id": "00-0033119",
+      "player_name": "Jacoby Brissett",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "BAL"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_HOU_WAS",
+      "player_id": "00-0039910",
+      "player_name": "Jayden Daniels",
+      "reason": "Joseph approved: most likely QB of WAS split Daniels .65 / Mariota .35.",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "WAS"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_NO_CAR",
+      "player_id": "00-0039376",
+      "player_name": "Spencer Rattler",
+      "reason": "Joseph approved: Shough out (shoulder), Rattler started Week 13.",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "NO"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_DEN_NYJ",
+      "player_id": "00-0030565",
+      "player_name": "Geno Smith",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "NYJ"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_PIT_JAX",
+      "player_id": "00-0034771",
+      "player_name": "Mason Rudolph",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "PIT"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_CHI_MIA",
+      "player_id": "00-0040014",
+      "player_name": "Kyle McCord",
+      "reason": "Joseph approved: McCord 80%, Willis below 75% rule so single path; Willis IR window opened only.",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "MIA"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_ATL_CLE",
+      "player_id": "00-0027973",
+      "player_name": "Andy Dalton",
+      "reason": "Joseph approved: Penix ruled out Week 14 (Underdog NFL 2026-12-07).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "ATL"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_IND_PHI",
+      "player_id": "00-0039164",
+      "player_name": "Anthony Richardson Sr.",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "IND"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_NYG_SEA",
+      "player_id": "00-0039923",
+      "player_name": "J.J. McCarthy",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "NYG"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_MIN_NE",
+      "player_id": "00-0029604",
+      "player_name": "Kirk Cousins",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "MIN"
+    },
+    {
+      "as_of_utc": "2026-12-08T17:00:00Z",
+      "game_id": "2026_14_MIN_NE",
+      "player_id": "00-0038476",
+      "player_name": "Tommy DeVito",
+      "reason": "Joseph approved Week 14 starting QB list (previous-game leader).",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "NE"
+    }
+  ],
+  "model_version": "weekly-fantasy-v2-workload_v2-d5cc44f7611a",
+  "position_counts": {
+    "QB": 31,
+    "RB": 105,
+    "TE": 109,
+    "WR": 168
+  },
+  "produced_at": "2026-12-13T16:19:52Z",
+  "product": "fantasy",
+  "release_review": {
+    "approval_date": "2026-12-13",
+    "population_omissions_approved_by": "Joseph",
+    "public_note": "Jahmyr Gibbs and D'Andre Swift are not included because the current projection source did not provide usable projections. Both are questionable and reported unlikely to play; their absence here does not confirm they are inactive. Other omitted players include David Montgomery, Ollie Gordon II, Quinshon Judkins, Parker Washington and Brandon Aiyuk. Check current player status before making decisions.",
+    "receipt": "candidate_receipt.json"
+  },
+  "review_gate": {
+    "counts": {
+      "clear": 396,
+      "exclude": 1,
+      "flagged": 11,
+      "include": 1,
+      "needs_review": 4
+    },
+    "excluded_by_default": [
+      {
+        "original_projected_pts": 0.606068626125554,
+        "player_id": "00-0036158",
+        "player_name": "J.K. Dobbins",
+        "review_reason": "availability_evidence_missing|decision_stale:build_hash_changed",
+        "review_status": "needs_review",
+        "team": "JAX"
+      },
+      {
+        "original_projected_pts": 0.5747459459754523,
+        "player_id": "00-0038951",
+        "player_name": "Sean Tucker",
+        "review_reason": "role_collapse_zero_use_active_last_game|decision_stale:build_hash_changed",
+        "review_status": "flagged",
+        "team": "TB"
+      },
+      {
+        "original_projected_pts": 0.5391081344068348,
+        "player_id": "00-0037557",
+        "player_name": "Ronnie Rivers",
+        "review_reason": "role_collapse_zero_use_active_last_game|decision_stale:build_hash_changed",
+        "review_status": "flagged",
+        "team": "LA"
+      },
+      {
+        "original_projected_pts": 0.5297999817724489,
+        "player_id": "00-0039021",
+        "player_name": "Roschon Johnson",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "CHI"
+      },
+      {
+        "original_projected_pts": 0.4880334733318137,
+        "player_id": "00-0038488",
+        "player_name": "Brady Russell",
+        "review_reason": "role_collapse_zero_use_active_last_game|decision_stale:build_hash_changed",
+        "review_status": "flagged",
+        "team": "SEA"
+      },
+      {
+        "original_projected_pts": 0.4821532289848126,
+        "player_id": "00-0040644",
+        "player_name": "Trevor Etienne",
+        "review_reason": "role_collapse_zero_use_active_last_game|decision_stale:build_hash_changed",
+        "review_status": "flagged",
+        "team": "CAR"
+      },
+      {
+        "original_projected_pts": 0.0670704004633226,
+        "player_id": "00-0035594",
+        "player_name": "Travis Homer",
+        "review_reason": "role_collapse_zero_use_active_last_game|decision_stale:build_hash_changed",
+        "review_status": "flagged",
+        "team": "PIT"
+      },
+      {
+        "original_projected_pts": 0.0408360227934715,
+        "player_id": "00-0040959",
+        "player_name": "Jaydn Ott",
+        "review_reason": "role_collapse_zero_use_active_last_game|decision_stale:build_hash_changed",
+        "review_status": "flagged",
+        "team": "KC"
+      },
+      {
+        "original_projected_pts": 0.0080479074299231,
+        "player_id": "00-0040394",
+        "player_name": "Anthony Tyus III",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "CAR"
+      },
+      {
+        "original_projected_pts": 0.6547283125467505,
+        "player_id": "00-0034439",
+        "player_name": "Tyler Conklin",
+        "review_reason": "availability_evidence_missing|decision_stale:build_hash_changed",
+        "review_status": "needs_review",
+        "team": "DET"
+      },
+      {
+        "original_projected_pts": 0.4994847175825395,
+        "player_id": "sleeper:13270",
+        "player_name": "CJ Daniels",
+        "review_reason": "availability_evidence_missing|decision_stale:build_hash_changed",
+        "review_status": "needs_review",
+        "team": "LA"
+      },
+      {
+        "original_projected_pts": 0.1186029608440479,
+        "player_id": "00-0040259",
+        "player_name": "Gage Larvadain",
+        "review_reason": "role_collapse_zero_use_active_last_game|decision_stale:build_hash_changed",
+        "review_status": "flagged",
+        "team": "BAL"
+      },
+      {
+        "original_projected_pts": 0.0601855991622174,
+        "player_id": "00-0036345",
+        "player_name": "K.J. Osborn",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "TEN"
+      },
+      {
+        "original_projected_pts": 0.0231011961518585,
+        "player_id": "sleeper:12848",
+        "player_name": "Josh Kelly",
+        "review_reason": "availability_evidence_missing",
+        "review_status": "needs_review",
+        "team": "HOU"
+      },
+      {
+        "original_projected_pts": 0.0176857514625762,
+        "player_id": "00-0041342",
+        "player_name": "Dillon Bell",
+        "review_reason": "role_collapse_zero_use_active_last_game|decision_stale:build_hash_changed",
+        "review_status": "flagged",
+        "team": "CLE"
+      },
+      {
+        "original_projected_pts": 0.2358453183564291,
+        "player_id": "sleeper:13516",
+        "player_name": "Max Bredeson",
+        "review_reason": "availability_evidence_missing",
+        "review_status": "exclude",
+        "team": "MIN"
+      }
+    ],
+    "policy": "Players with projection > 0 who were active (ACT, not injured out) in their team's latest completed game with 0 offensive snaps and 0 opportunities, or whose availability evidence is missing, are hidden from the default ranking and the DFS pool until a reviewer decides. Original projections stay in review_original_projected_pts. This is a role flag, not an injury."
+  },
+  "rolling_refresh": {
+    "as_of_utc": "2026-12-13T16:19:27.729712+00:00",
+    "baseline_artifact_sha256": "8b01d011cf0148c27cac768a0ee30a0375431e8a00da932fc944cb794ba311d4",
+    "baseline_build_id": "fantasy-2026w14-8b01d011cf01",
+    "baseline_forward_sha256": "93a78d339869d890e5fbe272369d6f780b2411d3da5dc2c4aed4a82e84f7f1bb",
+    "baseline_metadata_sha256": "8e6ac228bcb693d6f47096eade4a4a3492ba5f86f8446b9182b69f44c0777d80",
+    "locked_game_ids": [
+      "2026_14_MIN_NE"
+    ],
+    "source_requested_utc": "2026-12-13T16:07:11Z"
+  },
+  "schema_version": 1,
+  "season": 2026,
+  "team_position_counts": {
+    "ATL": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 5
+    },
+    "BAL": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 4,
+      "WR": 5
+    },
+    "BUF": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 6
+    },
+    "CAR": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 5,
+      "WR": 4
+    },
+    "CHI": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 2,
+      "WR": 5
+    },
+    "CIN": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 6
+    },
+    "CLE": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 8
+    },
+    "DEN": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 4,
+      "WR": 5
+    },
+    "DET": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 3,
+      "WR": 6
+    },
+    "GB": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 3,
+      "WR": 6
+    },
+    "HOU": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 5,
+      "WR": 6
+    },
+    "IND": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 3,
+      "WR": 5
+    },
+    "JAX": {
+      "QB": 1,
+      "RB": 5,
+      "TE": 4,
+      "WR": 5
+    },
+    "KC": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 5
+    },
+    "LA": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 5
+    },
+    "LAC": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 3,
+      "WR": 6
+    },
+    "LV": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 4,
+      "WR": 7
+    },
+    "MIA": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 3,
+      "WR": 5
+    },
+    "MIN": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 3,
+      "WR": 6
+    },
+    "NE": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 3,
+      "WR": 5
+    },
+    "NO": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 3,
+      "WR": 6
+    },
+    "NYG": {
+      "QB": 2,
+      "RB": 4,
+      "TE": 4,
+      "WR": 4
+    },
+    "NYJ": {
+      "QB": 1,
+      "RB": 5,
+      "TE": 4,
+      "WR": 7
+    },
+    "PHI": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 5
+    },
+    "PIT": {
+      "QB": 1,
+      "RB": 6,
+      "TE": 3,
+      "WR": 6
+    },
+    "SEA": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 3,
+      "WR": 6
+    },
+    "SF": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 3,
+      "WR": 7
+    },
+    "TB": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 6
+    },
+    "TEN": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 5
+    },
+    "WAS": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 5
+    }
+  },
+  "tuesday_sleeper_projection_signal": {
+    "players": [
+      {
+        "player_id": "00-0040506",
+        "player_name": "Myles Price",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 1.5,
+        "sleeper_roster_status": "Active",
+        "team": "MIN"
+      }
+    ],
+    "policy": "A numeric current-week Sleeper projection plus an exact Out/Doubtful Sleeper directory label is a provisional Tuesday signal, not confirmation of play.",
+    "row_count": 1,
+    "source": {}
+  },
+  "validation": {
+    "checks": {
+      "artifact_sha256": "d6bb04553b38d56e703fd639281d0a79c119043c7b9ef562b2a1e6a31af8142b",
+      "locked_fantasy_rows": 26,
+      "produced_at_utc": "2026-12-13T16:19:52Z",
+      "scheduled_teams": 30,
+      "team_position_cells": 120,
+      "team_position_gap_exceptions": 0
+    },
+    "errors": [],
+    "ok": true,
+    "product": "fantasy",
+    "row_count": 413,
+    "warnings": [
+      "35 projections are below zero; retained as a model diagnostic"
+    ]
+  },
+  "week": 14
+}

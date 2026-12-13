@@ -18,6 +18,7 @@ from pathlib import Path
 import pandas as pd
 
 from publishing.manifest import active_release, load_manifest, resolve_build_artifact
+from publishing.paths import resolve_site_path
 
 _LOG = logging.getLogger(__name__)
 
@@ -126,6 +127,20 @@ def active_fantasy_source(root: Path | None = None) -> tuple[dict | None, Path |
     if build is None or artifact is None or not build.get("sha256"):
         return None, None
     return build, artifact
+
+
+def fantasy_release_note(build: dict | None, *, root: Path | None = None) -> str | None:
+    """Return the active fantasy release's public review note, when present."""
+    if not build or not build.get("metadata"):
+        return None
+    site_root = Path(root).resolve() if root is not None else SITE_ROOT
+    try:
+        path = resolve_site_path(build["metadata"], root=site_root)
+        metadata = json.loads(path.read_text(encoding="utf-8"))
+        note = (metadata.get("release_review") or {}).get("public_note")
+    except (OSError, ValueError, TypeError, AttributeError):
+        return None
+    return str(note) if note else None
 
 
 def projection_metadata(path: Path) -> dict | None:
