@@ -27,7 +27,7 @@ class DfsRuntimeUnavailable(RuntimeError):
     pass
 
 
-EXPECTED_ENGINE_VERSION = "0.2.4"
+EXPECTED_ENGINE_VERSION = "0.2.5"
 SITE_ROOT = Path(__file__).resolve().parents[1]
 
 
