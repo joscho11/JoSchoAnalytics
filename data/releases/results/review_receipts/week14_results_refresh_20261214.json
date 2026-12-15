@@ -1,0 +1,12 @@
+{
+  "scope": "2026 week 14 results refresh",
+  "run_at_utc": "2026-12-15T04:37:39Z",
+  "baseline_commit": "04dbd5a483d546b0b9cd2d6abf02308c5e06a8f3",
+  "predictions": {"build": "predictions-2026w14-bb7eebaa1e5c", "final_games": 15, "graded_rows": 15, "complete": true, "result_sha256": "cabea38377537fba8c816d7f64d67d3c878737d4e065a9b8fbec9e634a77edbd"},
+  "fantasy": {"build": "fantasy-2026w14-d6bb04553b38", "final_games": 15, "graded_rows": 318, "missing_actuals": 95, "complete": false, "reason": "weekly player stats feed has not refreshed for Monday game"},
+  "training_or_new_predictions": false,
+  "validation": "Both result hashes match publishing.contract.sha256_file; Monday score checked against NFL gamebook. Publishing tests: 96 passed, one unrelated floating point roundoff assertion failed under this Python runtime.",
+  "visual_review": "Not performed",
+  "deployment": "Local commit requires human push and hosted verification",
+  "rollback": "Revert this scoped result refresh; frozen builds remain unchanged."
+}
