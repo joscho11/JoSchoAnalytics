@@ -1,0 +1,14 @@
+{
+  "artifact": "data/releases/results/predictions/2026/week15/predictions-2026w15-2771b8325f51-graded.csv",
+  "artifact_sha256": "8094dd4d954ef601d4fa97b70b43047e7e7b6b027ad48f66c3e3b36dba007bec",
+  "complete": false,
+  "final_games": 1,
+  "graded_at": "2026-12-18T05:27:54Z",
+  "graded_rows": 1,
+  "product": "predictions",
+  "pushes": 0,
+  "schema_version": 1,
+  "season": 2026,
+  "source_build": "predictions-2026w15-2771b8325f51",
+  "week": 15
+}
