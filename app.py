@@ -116,8 +116,6 @@ atd_pg = st.Page(_lazy_render("page_anytime_td", slug="anytime-tds"), title="Tou
                  visibility="hidden" if nav_registry.is_archived("anytime-tds") else "visible")
 wf_pg = st.Page(_lazy_render("page_weekly_fantasy"), title="Weekly Fantasy (Beta)", icon=":material/trophy:",
                 url_path="weekly-fantasy")
-dfs_pg = st.Page(_lazy_render("page_dfs"), title="DFS Optimizer (Beta)", icon=":material/target:",
-                 url_path="dfs-optimizer")
 tr_pg = st.Page(_lazy_render("page_track_record"), title="Track Record", icon=":material/monitoring:",
                 url_path="track-record")
 film_pg = st.Page(_lazy_render("page_film_room"), title="Film Room", icon=":material/movie:",
@@ -137,7 +135,7 @@ cbb_pg = st.Page(_lazy_render("page_cbb_daily", slug="college-basketball"), titl
 # cross-link registry (design 4g) — populated before nav.run() so pages can link
 nav_registry.PAGES = {
     "home": home_pg, "this-week": tw_pg, "draft-board": board_pg, "weekly-predictions": wp_pg, "anytime-tds": atd_pg,
-    "weekly-fantasy": wf_pg, "dfs-optimizer": dfs_pg,
+    "weekly-fantasy": wf_pg,
     "college-basketball": cbb_pg,
     "track-record": tr_pg, "film-room": film_pg, "league-history": lh_pg, "help": help_pg,
     "rookie-board": rb_pg, "season-totals": fut_pg,
@@ -159,7 +157,7 @@ mobile.inject()
 nav = st.navigation(
     {"": [home_pg, tw_pg],
      "Betting": [wp_pg, atd_pg, tr_pg, fut_pg],
-     "Fantasy": [wf_pg, dfs_pg, board_pg, rb_pg],
+     "Fantasy": [wf_pg, board_pg, rb_pg],
      **({"College Basketball": [cbb_pg]} if not nav_registry.is_archived("college-basketball") else {}),
      "More": [film_pg, lh_pg, help_pg] + ([cbb_pg] if nav_registry.is_archived("college-basketball") else [])},
     position="top",

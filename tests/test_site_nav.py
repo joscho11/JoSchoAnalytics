@@ -61,7 +61,7 @@ def test_default_is_home():
     links = " ".join(
         str(getattr(link, "label", "")) for link in at.get("page_link")
     )
-    assert "DFS Optimizer" in links
+    assert "DFS Optimizer" not in links
 
 
 def test_nav_groups_betting_then_fantasy():
@@ -183,19 +183,17 @@ def test_page_analytics_are_route_specific_and_deduplicated(tmp_path):
     assert "private_filter" not in json.dumps(events)
 
 
-def test_dfs_is_available_in_the_public_fantasy_nav():
+def test_dfs_is_retired_but_runtime_is_preserved():
     src = Path(ENTRY).read_text(encoding="utf-8")
-    assert '_lazy_render("page_dfs")' in src
+    assert '_lazy_render("page_dfs")' not in src
     assert (_HERE / "site_pages" / "page_dfs.py").is_file()
     wheel = _HERE / "vendor" / "jsa_dfs_optimizer-0.2.5-py3-none-any.whl"
     assert wheel.is_file() and wheel.stat().st_size > 0
     req = (_HERE / "requirements.txt").read_text(encoding="utf-8")
     assert "./vendor/jsa_dfs_optimizer-0.2.5-py3-none-any.whl" in req
     fantasy = src.split('"Fantasy":', 1)[1].split("]", 1)[0]
-    assert "dfs_pg" in fantasy
+    assert "dfs_pg" not in fantasy
     assert "wf_pg" in fantasy
-    assert fantasy.index("wf_pg") < fantasy.index("dfs_pg")
-    assert fantasy.index("dfs_pg") < fantasy.index("board_pg")
     betting = src.split('"Betting":', 1)[1].split("]", 1)[0]
     assert "atd_pg" in betting
 

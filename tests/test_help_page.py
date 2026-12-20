@@ -111,7 +111,7 @@ def test_help_site_org_and_paused_copy(tmp_path):
     assert "opens on **Home**" in md
     assert any("Which page should I use?" in str(e.label) for e in at.expander)
     assert not any("Season Totals (Beta)" in str(e.label) for e in at.expander)
-    assert "DFS Optimizer" in md
+    assert "DFS Optimizer" not in md
     assert "currently uses mock data" not in md
     assert "roadmap for the 2026 season" not in md
     assert "same automated pipeline that runs the betting predictions" not in md
@@ -188,7 +188,6 @@ def test_help_covers_live_model_rundowns(tmp_path):
     assert "not an input" in md
     assert "not a claim it beats Sleeper" in md
     assert "4.999" not in md and "first build precedes" not in md
-    assert "converted and calibrated" in md and "does not convert" not in md
     assert "sidecar" not in md
     assert "09:00-21:00 ET" in md and "15:30" not in md
     assert "beat ADP ordering in all 5 of those seasons" in md

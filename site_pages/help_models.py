@@ -87,7 +87,6 @@ def render_rundowns():
     _season_totals()
     _draft_board()
     _weekly_fantasy()
-    _dfs_optimizer()
     _totals_demo()
     _rookie_board()
 
@@ -306,33 +305,6 @@ below the version before it; I promoted it on its 2023-2024 results.
                 "recent expected points (an opportunity-based estimate) at RB, WR, and TE. "
                 "The top five bars do not sum to 100%, so they are only part of each model."
             )
-
-
-def _dfs_optimizer():
-    with st.expander("How the DFS optimizer works"):
-        st.markdown("""
-The public page builds a DraftKings NFL Classic lineup from DK-point projections. The
-published file is my Weekly Fantasy half-PPR projections **converted and calibrated** to
-DraftKings points, one calibration per position fit on 2025 (Week 1 used Sleeper's
-projections instead). It is not a model trained on DraftKings scoring.
-
-You supply the salary file for the contest. You can also override the published file
-with your own CSV for the same week: player name, position, team, season, week, and
-`projected_pts`, plus a `projection_units` column set to `direct_dk_points`. The solver is a reviewed
-vendored integer program: $50,000 cap, standard Classic slots, one FLEX from RB/WR/TE.
-
-DST is not a trained player model. It uses opponent implied total mapped to
-Classic points-allowed buckets plus a locked league-mean bonus. No line: DraftKings
-average, labeled on the page. Injured and unmatched skill players are dropped.
-Questionable stays in.
-
-No projection-edge claim. A real lineup still requires the DraftKings salary CSV for
-the contest.
-        """)
-        st.caption(
-            "This page does not prove a Classic lineup will beat the field. It is a "
-            "constrained optimizer on this model's DK-point estimates."
-        )
 
 
 def _totals_demo():

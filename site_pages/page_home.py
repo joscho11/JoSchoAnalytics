@@ -102,8 +102,7 @@ def render() -> None:
 
     if preseason:
         st.info(
-            "The site is in preseason mode. The Draft Board, Week 1 matchups, weekly fantasy rankings, and DFS projections are live. "
-            "The DFS Optimizer still needs the DraftKings salary CSV for the contest. "
+            "The site is in preseason mode. The Draft Board, Week 1 matchups, and weekly fantasy rankings are live. "
             + ("Touchdown Props has live 2026 Anytime TD, 2+ TD, and First TD markets, plus a 2025 demo. "
                if not nav_registry.is_archived("anytime-tds") else "")
             + f"The next planned Draft Board model snapshot is before {season_start:%B %d}."
@@ -118,7 +117,6 @@ def render() -> None:
     with st.container(horizontal=True, gap="small", key="jsa-home-explore"):
         _page_link("draft-board", "Draft Board", ":material/list_alt:")
         _page_link("rookie-board", "Rookie Board", ":material/biotech:")
-        _page_link("dfs-optimizer", "DFS Optimizer", ":material/target:")
         _page_link("season-totals", "Season Totals", ":material/bar_chart:")
         _page_link("league-history", "League History", ":material/history:")
 

@@ -20,7 +20,6 @@ NAV_ROUTES = {
     "weekly-predictions": "Weekly Predictions",
     "anytime-tds": "Touchdown Props",
     "weekly-fantasy": "Weekly Fantasy",
-    "dfs-optimizer": "DFS Optimizer",
     "track-record": "Track Record",
     "film-room": "Film Room",
     "league-history": "League History",
@@ -415,20 +414,6 @@ SCENES: tuple[Scene, ...] = (
         "fantasy",
         "rookie-board",
         must_contain=("Rookie", "Backtested"),
-    ),
-    _s(
-        "dfs_empty",
-        "fantasy",
-        "dfs-optimizer",
-        must_contain=("DFS optimizer", "Upload a DraftKings"),
-        live_data=True,
-    ),
-    _s(
-        "dfs_uploaded",
-        "fantasy",
-        "dfs-optimizer",
-        action="dfs_upload_and_optimize",
-        must_contain=("Salary slate accepted", "Optimize lineup", "Optimized lineup"),
     ),
     # ── 5. League History intelligence ───────────────────────────────────
     _s(

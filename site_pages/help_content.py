@@ -116,7 +116,6 @@ season-total products are separate systems; their numbers should not be mixed.
         ("track-record", "Track Record", "Graded ATS results by season, confidence tier, and day of the week."),
         ("season-totals", "Season Totals (Beta)", "Team win projections compared with posted regular-season totals."),
         ("weekly-fantasy", "Weekly Fantasy (Beta)", "Current-week player projections in Standard, Half-PPR, or PPR, with an optional projected-yards view for player props."),
-        ("dfs-optimizer", "DFS Optimizer (Beta)", "DraftKings Classic lineups from checked projections converted to DK points, plus a History view of past lineups."),
         ("draft-board", "Draft Board", "Preseason season-total projections beside Sleeper, ESPN, and Yahoo ADP."),
         ("rookie-board", "Rookie Board", "Rookie hit probabilities and season-total projection context."),
         ("league-history", "League History", "Sleeper, ESPN, Yahoo, and CBS league imports and history views."),
@@ -198,8 +197,7 @@ back to its current valid selection rather than inventing a result.
 
 Other pages have their own controls. Weekly Fantasy has a **Scoring format**
 control (Half-PPR by default), a **More info: projected yards for player props**
-toggle, and a player search. The DFS Optimizer switches between **Optimizer** and
-**History** and picks an **Objective**, Cash or Tournament. The Draft Board
+toggle, and a player search. The Draft Board
 **Draft price** control chooses Sleeper ADP (the default), ESPN ADP, Yahoo ADP, or
 Model Draft Rank. Its **Scoring format** control switches Standard, Half-PPR (the
 default), or PPR: Sleeper Proj and Model Proj move by half a point per projected
@@ -616,35 +614,6 @@ before setting a lineup.
     )
 
 
-def _render_dfs() -> None:
-    st.markdown(
-        """
-The DFS Optimizer solves a DraftKings Classic lineup under the contest's salary
-and roster rules. The published projections are my Weekly Fantasy half-PPR points
-converted and calibrated to DraftKings scoring (Week 1 used Sleeper's). They are not
-from a model trained on DraftKings points. A valid lineup still requires the
-contest's salary CSV and late-news review.
-
-Upload the salary CSV, choose an **Objective**, use **Lock players** or **Exclude
-players** if you want, press **Optimize lineup**, then **Download DraftKings
-lineup** for the CSV.
-
-**Cash (expected points)** builds the lineup with the highest expected score.
-**Tournament (ceiling)** swaps in an upside estimate for each player, and it is
-unavailable when the projection file has no ceiling column.
-
-In **History**, pick a season and week to replay that week's tournament lineup. It
-is rebuilt after the week from the pre-kickoff projections, scored with official
-DraftKings points, and placed as a percentile against every lineup in one large
-DraftKings tournament field. A lineup marked hypothetical was not entered. One
-field per week is a small sample, not a win rate.
-
-The optimizer is a constrained research tool, not a claim that the lineup will
-beat a field.
-        """
-    )
-
-
 def _render_rookies_and_talent() -> None:
     st.markdown(
         """
@@ -740,7 +709,6 @@ FAQS = (
     FAQItem("Fantasy", "What is half-PPR scoring?", ("ppr", "points per reception", "standard", "full ppr"), _render_half_ppr),
     FAQItem("Fantasy", "What is the difference between a projection, ranking, and ADP?", ("draft", "market", "model proj", "positional rank"), _render_projection_vs_rank),
     FAQItem("Fantasy", "How do role, opportunity, efficiency, and matchup affect fantasy?", ("snaps", "routes", "targets", "carries", "red zone"), _render_role_and_matchup),
-    FAQItem("Fantasy", "How is DFS different from season-long fantasy?", ("draftkings", "classic", "salary", "lineup", "dk points", "objective", "cash", "tournament", "history", "lock", "exclude", "download"), _render_dfs),
     FAQItem("Fantasy", "What do the Rookie Board and Talent Scores mean?", ("rookie", "hit probability", "nfl talent", "college talent"), _render_rookies_and_talent),
     FAQItem("Models & Data", "How does a published model become a page?", ("pipeline", "features", "training", "holdout", "walk-forward", "artifact", "grading"), _render_pipeline),
     FAQItem("Models & Data", "How should I read the evaluation metrics?", ("mae", "rank correlation", "auc", "ats", "confidence interval", "feature importance"), _render_metrics),
