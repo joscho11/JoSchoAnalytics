@@ -14,9 +14,9 @@
       "predictions": {
         "latest": {
           "build_id": "predictions-2026w15-2771b8325f51",
-          "final_games": 3,
-          "graded_at": "2026-12-20T05:06:54Z",
-          "graded_rows": 3,
+          "final_games": 10,
+          "graded_at": "2026-12-20T21:39:35Z",
+          "graded_rows": 10,
           "season": 2026,
           "week": 15
         }
@@ -19949,11 +19949,11 @@
           "build_id": "predictions-2026w15-2771b8325f51",
           "grading": {
             "artifact": "data/releases/results/predictions/2026/week15/predictions-2026w15-2771b8325f51-graded.csv",
-            "artifact_sha256": "fb65239f31b1e4fc5bdad00029ea2d96ea73a6ad24e74cfb92c87b3b9736909d",
+            "artifact_sha256": "ec7fb4f6927fc1df016af5f91143a10aaaffb13b35b79b9981c5764e4e53c634",
             "complete": false,
-            "final_games": 3,
-            "graded_at": "2026-12-20T05:06:54Z",
-            "graded_rows": 3,
+            "final_games": 10,
+            "graded_at": "2026-12-20T21:39:35Z",
+            "graded_rows": 10,
             "metadata": "data/releases/results/predictions/2026/week15/predictions-2026w15-2771b8325f51-graded.json",
             "product": "predictions",
             "pushes": 0,
@@ -19996,5 +19996,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-20T12:23:33Z"
+  "updated_at": "2026-12-20T21:39:35Z"
 }
