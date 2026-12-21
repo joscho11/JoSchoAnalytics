@@ -4,9 +4,9 @@
       "fantasy": {
         "latest": {
           "build_id": "fantasy-2026w15-0eac3d3c32fe",
-          "final_games": 3,
-          "graded_at": "2026-12-20T12:23:33Z",
-          "graded_rows": 65,
+          "final_games": 15,
+          "graded_at": "2026-12-21T05:44:53Z",
+          "graded_rows": 317,
           "season": 2026,
           "week": 15
         }
@@ -14,9 +14,9 @@
       "predictions": {
         "latest": {
           "build_id": "predictions-2026w15-2771b8325f51",
-          "final_games": 10,
-          "graded_at": "2026-12-20T21:39:35Z",
-          "graded_rows": 10,
+          "final_games": 15,
+          "graded_at": "2026-12-21T05:44:55Z",
+          "graded_rows": 15,
           "season": 2026,
           "week": 15
         }
@@ -1806,13 +1806,13 @@
           "build_id": "fantasy-2026w15-0eac3d3c32fe",
           "grading": {
             "artifact": "data/releases/results/fantasy/2026/week15/fantasy-2026w15-0eac3d3c32fe-graded.csv",
-            "artifact_sha256": "b3fc80b3b2b173ea9e701515410ee1362405f72ab5a4bf34c57926d416d8c051",
+            "artifact_sha256": "c7423d4837ebd5767a4a9eb5b961e17008a5c5bf5571590c10b34999e0364bff",
             "complete": false,
-            "final_games": 3,
-            "graded_at": "2026-12-20T12:23:33Z",
-            "graded_rows": 65,
+            "final_games": 15,
+            "graded_at": "2026-12-21T05:44:53Z",
+            "graded_rows": 317,
             "metadata": "data/releases/results/fantasy/2026/week15/fantasy-2026w15-0eac3d3c32fe-graded.json",
-            "missing_actuals": 362,
+            "missing_actuals": 110,
             "product": "fantasy",
             "schema_version": 1,
             "season": 2026,
@@ -19949,11 +19949,11 @@
           "build_id": "predictions-2026w15-2771b8325f51",
           "grading": {
             "artifact": "data/releases/results/predictions/2026/week15/predictions-2026w15-2771b8325f51-graded.csv",
-            "artifact_sha256": "ec7fb4f6927fc1df016af5f91143a10aaaffb13b35b79b9981c5764e4e53c634",
+            "artifact_sha256": "8cb23709c457a19577640cf68da005c5732ca1fc2ad509bf68610b0a4936e882",
             "complete": false,
-            "final_games": 10,
-            "graded_at": "2026-12-20T21:39:35Z",
-            "graded_rows": 10,
+            "final_games": 15,
+            "graded_at": "2026-12-21T05:44:55Z",
+            "graded_rows": 15,
             "metadata": "data/releases/results/predictions/2026/week15/predictions-2026w15-2771b8325f51-graded.json",
             "product": "predictions",
             "pushes": 0,
@@ -19996,5 +19996,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-20T21:39:35Z"
+  "updated_at": "2026-12-21T05:44:55Z"
 }
