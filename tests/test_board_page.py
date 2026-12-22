@@ -173,8 +173,8 @@ def test_phone_board_includes_nfl_talent():
     assert cfg["nfl_talent"]["label"] == "NFL"
     assert cfg["nfl_talent"]["width"] == board._PHONE_WIDTHS["nfl_talent"]
     assert cfg["adp_half_ppr"]["width"] == board._PHONE_WIDTHS["adp_half_ppr"]
-    assert cfg["adp_half_ppr"]["pinned"] is True
-    assert not cfg["player"]["pinned"]
+    assert cfg["player"]["pinned"] is True
+    assert not any(cfg[key]["pinned"] for key in board._PHONE_COLS if key != "player")
 
 
 def test_compact_view_keeps_numeric_sort_and_the_full_csv():
@@ -1022,7 +1022,7 @@ def test_espn_adp_toggle_reprices_board_without_moving_model_proj():
     phone = _board_df(compact_at, phone=True)
     assert list(phone.columns) == [board._ROW_NO] + board._PHONE_COLS
     cfg = board._phone_column_config(market=board.ESPN_ADP_MARKET)
-    assert cfg["adp_half_ppr"]["pinned"] is True
+    assert cfg["player"]["pinned"] is True
     labels = [m[2] for m in board.column_meta_for(board.ESPN_ADP_MARKET)]
     assert "ESPN ADP" in labels
     assert "Sleeper ADP" not in labels

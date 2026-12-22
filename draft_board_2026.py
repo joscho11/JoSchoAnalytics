@@ -1091,8 +1091,9 @@ _PHONE_COLS = [
     "player", "position", "adp_half_ppr", "pos_rank", "sleeper_gap", "model_gap",
     "nfl_talent",
 ]
-# Short headers + pinned pixel widths so the extra talent column fits. 50px is
-# the grid's hard minimum. Player stays unpinned and takes leftover space.
+# Short headers + compact widths; 50px is the grid's hard minimum. Pinned columns
+# render first and never scroll, so pin only the player: pinning the numbers pushes
+# the names off a phone screen.
 _PHONE_LABELS = {
     "position": "Pos",
     "adp_half_ppr": "ADP",
@@ -1102,6 +1103,7 @@ _PHONE_LABELS = {
     "nfl_talent": "NFL",
 }
 _PHONE_WIDTHS = {
+    "player": 134,
     "position": 50,
     "adp_half_ppr": 54,
     "pos_rank": 50,
@@ -1178,7 +1180,7 @@ def _column_config(active_sort_key: str | None = None, ascending: bool = True,
 
 def _phone_column_config(active_sort_key: str | None = None, ascending: bool = True,
                          market: str = DEFAULT_ADP_MARKET):
-    """Phone grid: same help/format as desktop, shorter labels, pinned widths."""
+    """Phone grid: same help/format as desktop, shorter labels, compact widths."""
     meta = {m[0]: m for m in column_meta_for(market)}
     cfg = {_ROW_NO: st.column_config.NumberColumn("#", help=_ROW_NO_HELP, format="%d",
                                                   width=_ROW_NO_WIDTH, pinned=True)}
@@ -1193,7 +1195,7 @@ def _phone_column_config(active_sort_key: str | None = None, ascending: bool = T
             help_ = f"Current sort field ({'low to high' if ascending else 'high to low'}). {help_}"
         if key in _PHONE_WIDTHS:
             extra["width"] = _PHONE_WIDTHS[key]
-            extra["pinned"] = True
+            extra["pinned"] = key == "player"
         if key in _TALENT_KEYS:
             extra.pop("format", None)
             cfg[key] = st.column_config.TextColumn(
