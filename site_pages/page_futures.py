@@ -11,6 +11,7 @@ Hero is the high-confidence win record. Copy is checked against
 futures/language_fence.py.
 """
 import json
+import logging
 from pathlib import Path
 
 import pandas as pd
@@ -23,10 +24,13 @@ _CSV = _HERE / "futures" / "published" / "season_totals_2026.csv"
 _EVIDENCE = _HERE / "futures" / "published" / "evidence.json"
 
 HIGH_COL = "High Confidence"
-HIGH_YES = "\u2705"
+HIGH_YES = "HIGH"
 HIGH_NO = "-"
 BAR_PCT = 52.4
-# Phone grid: same columns as desktop, shorter headers, every column pinned
+RECORD_COL = "Record"
+SEASON_GAMES = 17
+_STATUS_COLORS = {"Won": "green", "Lost": "red", "Open": "gray", "Push": "gray"}
+# Phone grid: no Record column (the call lines carry it), shorter headers, every column pinned
 # so Glide cannot shunt Team to the right. 50px is Glide's hard minimum.
 _PHONE_LABELS = {
     "Proj Wins": "Proj",
@@ -39,12 +43,12 @@ _PHONE_WIDTHS = {
     # container, so the leftover ~46px rendered as a blank trailing column
     # (same header-row background, no header text, no cell content). Widened
     # to sum to ~362px; no column added or removed.
-    "#": 54,
-    "Team": 64,
-    "Proj Wins": 62,
-    "Posted": 62,
-    "vs posted": 62,
-    HIGH_COL: 58,
+    "#": 50,
+    "Team": 56,
+    "Proj Wins": 60,
+    "Posted": 60,
+    "vs posted": 60,
+    HIGH_COL: 76,
 }
 
 PROJ_HELP = (
@@ -53,6 +57,7 @@ PROJ_HELP = (
 )
 POSTED_HELP = "The posted regular-season win total. Also an input to the ridge fit."
 VS_HELP = "Projection minus posted. Positive means the model is above the number."
+RECORD_HELP = "Wins-losses, with ties last when a team has one. Updates as games are graded."
 HIGH_HELP = (
     f"{HIGH_YES} means high confidence: the projection is at least 1 full win off the "
     f"posted number. {HIGH_NO} means we still show a projection but it is not a "
@@ -97,6 +102,69 @@ def _read_json(path_str: str, stamp: float) -> dict:
 
 def _high_flag(certified: str) -> str:
     return HIGH_YES if str(certified).strip().lower() == "yes" else HIGH_NO
+
+
+def _team_records(games: pd.DataFrame, season: int) -> dict[str, tuple[int, int, int]]:
+    """Wins, losses and ties by stored team code, from graded games only."""
+    if games.empty:
+        return {}
+    margins = pd.to_numeric(games["actual_margin"], errors="coerce")
+    played = games.assign(actual_margin=margins)
+    played = played[played["season"].eq(season) & margins.notna()]
+    if "game_type" in played.columns:
+        played = played[played["game_type"].isna() | played["game_type"].eq("REG")]
+    played = played.drop_duplicates("game_id")
+    sides = pd.concat([
+        pd.DataFrame({"team": played["home_team"], "margin": played["actual_margin"]}),
+        pd.DataFrame({"team": played["away_team"], "margin": -played["actual_margin"]}),
+    ])
+    return {
+        str(team): (int((m > 0).sum()), int((m < 0).sum()), int((m == 0).sum()))
+        for team, m in sides.groupby("team")["margin"]
+    }
+
+
+def _load_records(season: int) -> dict[str, tuple[int, int, int]]:
+    """An unreadable tracker hides the records; the projections still render."""
+    try:
+        import dashboard_data
+        return _team_records(dashboard_data.load_predictions(), season)
+    except Exception:
+        logging.getLogger(__name__).exception("Season Totals records unavailable")
+        return {}
+
+
+def _format_record(record: tuple[int, int, int] | None) -> str:
+    if record is None:
+        return ""
+    wins, losses, ties = record
+    return f"{wins}-{losses}-{ties}" if ties else f"{wins}-{losses}"
+
+
+def _call_status(record: tuple[int, int, int] | None, posted: float, delta: float) -> str:
+    """Settle a call once the remaining games cannot change it.
+
+    A tie is half a win, matching how the projections count it.
+    """
+    if record is None or pd.isna(posted) or pd.isna(delta) or delta == 0:
+        return ""
+    wins, losses, ties = record
+    low = wins + 0.5 * ties
+    remaining = max(0, SEASON_GAMES - wins - losses - ties)
+    high = low + remaining
+    if low > posted:
+        return "Won" if delta > 0 else "Lost"
+    if high < posted:
+        return "Lost" if delta > 0 else "Won"
+    return "Open" if remaining else "Push"
+
+
+def _status_line(row: pd.Series) -> str:
+    record = row.get(RECORD_COL, "")
+    status = row.get("_status", "")
+    if not record or not status:
+        return ""
+    return f"{record} · :{_STATUS_COLORS[status]}[**{status}**]"
 
 
 def _format_delta(value: float) -> str:
@@ -147,7 +215,7 @@ def _style(view: pd.DataFrame):
             col = df.columns.get_loc(HIGH_COL)
             for row, flag in enumerate(high_flags.to_numpy()):
                 if flag == HIGH_YES:
-                    styles.iat[row, col] = "font-weight: 700; font-size: 18px"
+                    styles.iat[row, col] = "font-weight: 700; color: rgb(82,200,82)"
         return styles
 
     return _apply
@@ -162,6 +230,7 @@ def _totals_column_config() -> dict:
         "Proj Wins": st.column_config.NumberColumn(format="%.1f", help=PROJ_HELP),
         "Posted": st.column_config.NumberColumn(format="%.1f", help=POSTED_HELP),
         "vs posted": st.column_config.NumberColumn(format="%+.1f", help=VS_HELP),
+        RECORD_COL: st.column_config.TextColumn(help=RECORD_HELP),
         HIGH_COL: st.column_config.TextColumn(help=HIGH_HELP, width="medium"),
     }
 
@@ -241,9 +310,10 @@ def _render_2026_high_cards(picks: pd.DataFrame) -> None:
         direction = "Above" if delta > 0 else "Below"
         with col:
             st.markdown(
-                f"**{row['Team']}** {HIGH_YES}\n\n"
+                f"**{row['Team']}** :green-badge[{HIGH_YES}]\n\n"
                 f"{row['Proj Wins']:.1f} proj vs {row['Posted']:.1f} posted\n\n"
                 f"{direction} by {abs(delta):.1f}"
+                + (f"\n\n{_status_line(row)}" if _status_line(row) else "")
             )
 
 
@@ -252,9 +322,10 @@ def _render_2026_high_phone(picks: pd.DataFrame) -> None:
     for _, row in picks.iterrows():
         delta = float(row["vs posted"])
         st.markdown(
-            f"**{row['Team']}** {HIGH_YES} · "
+            f"**{row['Team']}** · "
             f"{row['Proj Wins']:.1f} vs {row['Posted']:.1f} · "
             f"{_format_delta(delta)}"
+            + (f" · {_status_line(row)}" if _status_line(row) else "")
         )
 
 
@@ -335,7 +406,8 @@ def render():
     st.title("Season Totals")
     st.caption(
         "Pre-season win projections for all 32 teams. High-confidence calls are "
-        "the only picks this page highlights."
+        "the only picks this page highlights. Projections are frozen from preseason; "
+        "records and call results update as games are graded."
     )
 
     csv_stamp = _file_stamp(_CSV)
@@ -366,6 +438,14 @@ def render():
         "vs posted": pd.to_numeric(df["vs_posted"], errors="coerce"),
         HIGH_COL: certified.map(_high_flag),
     })
+    records = _load_records(int(df["season"].iloc[0]))
+    if records:
+        team_records = [records.get(team) for team in df["team"]]
+        view.insert(4, RECORD_COL, [_format_record(record) for record in team_records])
+        view["_status"] = [
+            _call_status(record, posted, delta)
+            for record, posted, delta in zip(team_records, view["Posted"], view["vs posted"])
+        ]
     view["_high_sort"] = view[HIGH_COL].eq(HIGH_YES).astype(int)
     view = view.sort_values(
         ["_high_sort", "Proj Wins"], ascending=[False, False]
@@ -383,6 +463,7 @@ def render():
             _render_2026_high_phone(picks)
         _render_caveat(ev)
 
+    view = view.drop(columns="_status", errors="ignore")
     st.markdown("#### All 32 team projections")
     totals_cfg = _totals_column_config()
     totals_height = min(720, 60 + 35 * len(view))

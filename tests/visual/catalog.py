@@ -212,6 +212,7 @@ SCENES: tuple[Scene, ...] = (
         "credibility",
         "season-totals",
         must_contain=("Season Totals", "High-confidence", "All 32 team projections"),
+        live_data=True,
     ),
     _s(
         "cbb_daily_empty",

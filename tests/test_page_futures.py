@@ -221,7 +221,8 @@ def test_runtime_separation_no_training_dependency():
     banned = {"sklearn", "lightgbm", "xgboost", "scipy", "joblib", "numpy", "nflreadpy",
               "m4_engine", "papermill", "torch", "nfl_season_totals_v2_prod"}
     assert not (imported & banned)
-    assert imported <= {"json", "pathlib", "pandas", "streamlit", "team_display"}
+    assert imported <= {"json", "logging", "pathlib", "pandas", "streamlit",
+                        "team_display", "dashboard_data"}
 
 
 def test_no_dash_pause_glyphs_in_page_copy():
@@ -255,7 +256,7 @@ def test_phone_table_uses_short_headers_and_pinned_widths():
     tables = _tables(at)
     assert len(tables) >= 2, "desktop and phone copies must both render"
     desktop, phone = tables[0], tables[1]
-    assert list(desktop.columns) == list(phone.columns)
+    assert [c for c in desktop.columns if c != pf.RECORD_COL] == list(phone.columns)
     assert list(phone.columns) == ["#", "Team", "Proj Wins", "Posted", "vs posted", pf.HIGH_COL]
     assert phone.shape[0] == desktop.shape[0] == 32
 
@@ -306,3 +307,47 @@ def test_below_the_posted_number_has_no_minus_sign():
     assert not at.exception, at.exception
     text = " ".join(str(m.value) for m in at.markdown)
     assert "Below by 1.3" in text and "Below by -" not in text
+
+
+@pytest.mark.parametrize("record, posted, delta, status", [
+    ((4, 9, 1), 11.5, -1.3, "Won"),
+    ((8, 5, 1), 7.5, 1.0, "Won"),
+    ((10, 4, 0), 8.5, -1.5, "Lost"),
+    ((1, 13, 0), 3.5, 1.9, "Open"),
+    ((0, 14, 0), 3.5, 1.9, "Lost"),
+    ((7, 9, 1), 7.5, 1.0, "Push"),
+    (None, 7.5, 1.0, ""),
+])
+def test_call_status_settles_only_when_the_schedule_does(record, posted, delta, status):
+    assert pf._call_status(record, posted, delta) == status
+
+
+def test_team_records_count_ties_and_ignore_other_rows():
+    games = pd.DataFrame([
+        ("a", 2026, "BAL", "NYG", 0, "REG"),
+        ("b", 2026, "NYG", "BAL", 7, "REG"),
+        ("b", 2026, "NYG", "BAL", 7, "REG"),
+        ("c", 2026, "BAL", "NYG", None, "REG"),
+        ("d", 2025, "BAL", "NYG", 3, "REG"),
+        ("e", 2026, "BAL", "NYG", 3, "WC"),
+    ], columns=["game_id", "season", "home_team", "away_team", "actual_margin", "game_type"])
+    assert pf._team_records(games, 2026) == {"BAL": (0, 1, 1), "NYG": (1, 0, 1)}
+
+
+def test_records_cover_every_team_and_never_use_a_check_mark():
+    at = _run()
+    df = _table(at)
+    assert df[pf.RECORD_COL].str.fullmatch(r"\d+-\d+(-\d+)?").all()
+    assert "\u2705" not in _text(at)
+
+
+def test_unreadable_results_hide_records_but_keep_projections(monkeypatch):
+    import dashboard_data
+
+    def fail():
+        raise OSError("tracker unavailable")
+
+    monkeypatch.setattr(dashboard_data, "load_predictions", fail)
+    at = _run()
+    assert pf.RECORD_COL not in _table(at).columns
+    assert "**Won**" not in _text(at) and "**Lost**" not in _text(at)
