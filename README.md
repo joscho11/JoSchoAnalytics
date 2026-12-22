@@ -6,7 +6,7 @@ JoScho Analytics is a source-available Streamlit site for football and basketbal
 
 ## Current site
 
-The app retains 14 routes. Active products are grouped in the navigation as Betting, Fantasy, and More. Touchdown Props and College Basketball are paused and hidden from navigation; their old URLs show a pause notice. Film Room is also hidden from navigation.
+The app retains 13 routes. Active products are grouped in the navigation as Betting, Fantasy, and More. Touchdown Props and College Basketball are paused and hidden from navigation; their old URLs show a pause notice. Film Room is also hidden from navigation.
 
 | Route | Purpose |
 |---|---|
@@ -17,12 +17,11 @@ The app retains 14 routes. Active products are grouped in the navigation as Bett
 | Track Record | Graded spread results and historical comparisons. |
 | Season Totals (Beta) | NFL team win projections compared with posted totals. |
 | Weekly Fantasy (Beta) | Weekly player projections and postgame grading. |
-| DFS Optimizer (Beta) | DraftKings Classic lineup builder using checked projection files. |
 | Draft Board | 2026 season projections, market ranks, and descriptive talent context. |
 | Rookie Board | Rookie hit probabilities, projections, college production, and athletic context. |
 | College Basketball predictions (paused) | Retained URL with a pause notice; historical code and records preserved. |
 | Film Room (hidden) | Short video breakdowns with written analysis, reachable by URL. |
-| League History | Sleeper, ESPN, and Yahoo league records and manager trends. |
+| League History | Sleeper, ESPN, Yahoo, and CBS league records and manager trends. |
 | Help & Guide | Plain-language product methods, definitions, and limitations. |
 
 Weekly status changes more often than this README. For the active builds and the latest graded week, check `data/releases/manifest.json` or run `python -m publishing.cli status`.

@@ -334,6 +334,21 @@ def _review_hidden(frame: pd.DataFrame) -> pd.Series:
     return status.isin(REVIEW_HIDDEN_STATUSES).fillna(False).astype(bool)
 
 
+_REVIEW_REASON_LABELS = {
+    "role_collapse_zero_use_active_last_game": "No snaps or touches last game",
+    "availability_evidence_missing": "Availability data missing",
+}
+_REVIEW_STATUS_LABELS = {"flagged": "Held out", "needs_review": "Needs review"}
+
+
+def _review_label(value, labels: dict) -> str:
+    """Visitor wording for a producer review code; unknown codes stay readable."""
+    if pd.isna(value):
+        return ""
+    code = str(value).strip()
+    return labels.get(code.lower()) or code.replace("_", " ").capitalize()
+
+
 def _manual_qb_default(frame: pd.DataFrame) -> pd.Series:
     """Only an audited producer default can exempt a QB from the Out filter."""
     flag = frame.get("qb_manual_assumption", pd.Series(False, index=frame.index))
@@ -1043,8 +1058,7 @@ def render():
         ) or DEFAULT_SCORING
         st.caption(
             f"Scoring view: **{scoring}**. Projection points recalculate from receptions; "
-            "live slim artifacts use position-level reception estimates when individual "
-            "reception projections are not included."
+            "some receptions are estimated by position."
         )
 
     st.subheader(f"Week {week} · {season} season")
@@ -1176,6 +1190,10 @@ def render():
                 })
                 if "Team" in _held.columns:
                     _held["Team"] = _held["Team"].map(public_team_abbr)
+                for column, labels in (("Status", _REVIEW_STATUS_LABELS),
+                                       ("Reason", _REVIEW_REASON_LABELS)):
+                    if column in _held.columns:
+                        _held[column] = _held[column].map(lambda v, m=labels: _review_label(v, m))
                 _held_cols = [c for c in ("Player", "Pos", "Team", "Status", "Reason", "Original proj")
                               if c in _held.columns]
                 st.dataframe(_held[_held_cols].sort_values("Original proj", ascending=False)

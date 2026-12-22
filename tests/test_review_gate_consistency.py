@@ -120,3 +120,13 @@ def test_weekly_page_hides_flagged_by_default_with_expander(tmp_path):
     assert not held_frame["Reason"].str.contains("injur", case=False).any()
     ranked = pd.concat([df.value for df in at.dataframe if "Reason" not in df.value.columns])
     assert not set(ranked["Player"]) & set(names)
+
+
+def test_review_codes_are_shown_as_plain_words():
+    reasons, statuses = weekly._REVIEW_REASON_LABELS, weekly._REVIEW_STATUS_LABELS
+    assert weekly._review_label("role_collapse_zero_use_active_last_game", reasons) == "No snaps or touches last game"
+    assert weekly._review_label("availability_evidence_missing", reasons) == "Availability data missing"
+    assert weekly._review_label("flagged", statuses) == "Held out"
+    assert weekly._review_label("needs_review", statuses) == "Needs review"
+    assert weekly._review_label("some_new_code", reasons) == "Some new code"
+    assert weekly._review_label("exclude", statuses) == "Exclude"

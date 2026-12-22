@@ -6,8 +6,9 @@ Guidance for coding agents in this repository.
 
 JoSchoAnalytics is the public Streamlit website plus immutable release artifacts.
 Training, notebooks, serialized models, and DFS projection generation live in
-private producer repos. The public DFS Optimizer page uses a reviewed vendored
-runtime and checked or user-supplied CSV artifacts; it does not generate projections.
+private producer repos. The DFS Optimizer page is retired from navigation; its
+reviewed vendored runtime is kept. It reads checked or user-supplied CSV artifacts
+and does not generate projections.
 
 **Live site:** https://joschoanalytics.streamlit.app
 

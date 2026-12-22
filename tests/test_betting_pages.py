@@ -333,7 +333,7 @@ def test_weekly_predictions_hides_paused_agent_chrome(tmp_path):
     assert "Matchup Analysis" not in md
     assert "Tuesday HIGH" in md
     assert "Model Consensus:" not in md
-    assert "No totals on this season" in (
+    assert "No totals this season" in (
         " ".join(str(s.value) for s in at.success) + " " + md
     )
     assert "jsa-tot-badge" not in md
@@ -378,7 +378,7 @@ def test_weekly_predictions_live_2026_banner(tmp_path):
     assert "57.14%" not in notice_copy
     assert "192/336" not in notice_copy
     assert "No medium tier" in notice_copy
-    assert "No totals on this season" in notice_copy
+    assert "No totals this season" in notice_copy
     assert "model-version correction" in notice_copy
     assert any(
         exp.label == "Tuesday model rules and historical benchmark" for exp in at.expander

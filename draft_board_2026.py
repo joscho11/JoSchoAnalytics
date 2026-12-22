@@ -1018,7 +1018,7 @@ COLUMN_META = [
      {"format": "%d", "width": "small"}),
     ("nfl_talent", _NUM, "NFL Talent Score",
      "My model-based per-opportunity talent estimate for players with NFL history, net of "
-     "situation where identifiable. It ranks NFL players against NFL players — a different "
+     "situation where identifiable. It ranks NFL players against NFL players, a different "
      "scale from College Talent Score. Every position uses a dedicated per-position build "
      "scored against qualified starters at that position. "
      "Descriptive context only; feeds no other column. Blank = no NFL history, or below "
@@ -1026,7 +1026,7 @@ COLUMN_META = [
      {"format": "%d", "width": "small"}),
     ("college_talent", _NUM, "College Talent Score",
      "A college-production read for 2026 rookies, scaled against past prospects who reached the "
-     "NFL — a different scale from NFL Talent Score. Every position now has its own dedicated "
+     "NFL, a different scale from NFL Talent Score. Every position now has its own dedicated "
      "college build (QB from college passing; RB, WR and TE from their own college charting "
      "builds), each with its own volume floor; a rookie the build does not cover falls back to "
      "the older college box-score value where one exists. It carries no strength-of-schedule "
@@ -1114,7 +1114,7 @@ _PHONE_WIDTHS = {
 # filtered, so a long scroll stays easy to follow. Deliberately NOT part of COLUMN_META /
 # _DISPLAY_COLS: it is not board data, carries no meaning, and stays out of the CSV export.
 _ROW_NO = "row_no"
-_ROW_NO_HELP = ("Row number in the board as currently sorted and filtered — a counter to keep "
+_ROW_NO_HELP = ("Row number in the board as currently sorted and filtered, a counter to keep "
                 "your place, not a ranking.")
 # 50px is the grid's hard minimum column width — three digits plus padding, nothing more.
 # It must ALSO be pinned: in a stretch-width table every unpinned column carries grow=1 and
@@ -1278,8 +1278,8 @@ _OUTSIDE_COLUMN_META = [
      "live-validated. There is no Sleeper projection or draft price to compare it against "
      "for these players, so none is shown.", {"format": "%.1f", "width": "small"}),
     ("model_proj_pos_rank_full", _NUM, "Model Proj Position Rank",
-     "His rank at his position across the COMPLETE model-projection pool — every projected "
-     "player, including the ones on the draft-price board above — not a rank within this "
+     "His rank at his position across the COMPLETE model-projection pool: every projected "
+     "player, including the ones on the draft-price board above. It is not a rank within this "
      "list. 1 = highest projected at the position.", {"format": "%d", "width": "small"}),
     ("nfl_talent", _NUM, "NFL Talent",
      "The same descriptive per-position NFL Talent instrument the board above uses, scored "
@@ -1289,7 +1289,7 @@ _OUTSIDE_COLUMN_META = [
     ("college_talent", _NUM, "College Talent",
      "The same descriptive per-position college charting instrument the board above uses, "
      "scored against past prospects who reached the NFL and carrying no strength-of-schedule "
-     "adjustment. A different reference pool and a different scale from NFL Talent — the two "
+     "adjustment. A different reference pool and a different scale from NFL Talent, so the two "
      "cannot be compared directly or combined. Descriptive context only; feeds no other "
      "column. Blank = the college build does not cover him (players outside FBS never are).",
      {"format": "%.1f", "width": "small"}),
@@ -1297,7 +1297,7 @@ _OUTSIDE_COLUMN_META = [
 _OUTSIDE_DISPLAY_COLS = [m[0] for m in _OUTSIDE_COLUMN_META]
 _OUTSIDE_PHONE_COLS = ["player", "position", "model_proj", "model_proj_pos_rank_full"]
 _OUTSIDE_EXPORT_NAMES = {m[0]: m[2] for m in _OUTSIDE_COLUMN_META}
-_OUTSIDE_ROW_NO_HELP = ("Row number in this list as currently filtered and sorted — a counter "
+_OUTSIDE_ROW_NO_HELP = ("Row number in this list as currently filtered and sorted, a counter "
                         "to keep your place, not a ranking.")
 
 # Sortable display column -> underlying field. Insertion order sets the selector order, so
@@ -1350,7 +1350,7 @@ def _render_outside_market(board_size: int):
     ):
         st.caption(
             "These players carry no current Sleeper half-PPR ADP, so there is no draft price "
-            "to set a projection beside — which is why they are not on the price-comparison "
+            "to set a projection beside, which is why they are not on the price-comparison "
             "board above rather than being ranked below it. No draft price, Sleeper "
             "projection or rank difference is shown here, because none exists for them.")
         st.caption(
@@ -1362,13 +1362,13 @@ def _render_outside_market(board_size: int):
         st.caption(
             "NFL Talent ranks NFL players against NFL players; College Talent ranks college "
             "players against past prospects who reached the NFL. Different reference pools on "
-            "different scales — read each on its own, and never compare or blend them. Unlike "
+            "different scales: read each on its own, and never compare or blend them. Unlike "
             "the board above, a player here can carry both: a veteran outside the draft market "
             "can have an NFL score and a college score from his prospect years, and those two "
             "numbers still say nothing about each other.")
         st.caption(
             f"**Model Proj Position Rank** is his rank at his position across all {pool:,} "
-            "projected players — the board's rows included — not a rank within these "
+            "projected players, the board's rows included. It is not a rank within these "
             f"{len(outside):,}. All of it is descriptive information for your own judgment.")
 
         with st.container(key="jsa-filter-bar-outside"):
@@ -1412,7 +1412,7 @@ def _render_outside_market(board_size: int):
                  f"{'-'.join(sorted(pos))}_{name.strip().lower()}_{len(view)}"),
             column_config=_outside_column_config(),
         )
-        st.caption(f"Showing {len(view):,} of {len(outside):,} — blank projection or talent "
+        st.caption(f"Showing {len(view):,} of {len(outside):,}. Blank projection or talent "
                    "cells sort to the bottom in either direction.")
         st.download_button(
             "Download players outside the draft market (CSV)",
@@ -1427,7 +1427,7 @@ def render():
 
     with st.expander("How to read this board", expanded=False):
         st.markdown(
-            "This board lists the independent model's exact 180-player 2026 universe: "
+            "This board lists my model's exact 180-player 2026 universe: "
             "24 QB, 60 RB, 72 WR and 24 TE. For each, it shows the preseason draft "
             "price and **Model Proj**, plus Sleeper's projection when its record "
             "matches. Use **Draft price** to switch Sleeper ADP (the default), ESPN ADP, "
@@ -1464,13 +1464,13 @@ def render():
             _detail = " *(hidden in the compact view)*" if _key in _DETAIL_ONLY else ""
             if _key == "adp_half_ppr":
                 _label = "Sleeper ADP / ESPN ADP / Yahoo ADP / Model Draft Rank"
-            st.markdown(f"- **{_label}**{_detail} — {_help}")
+            st.markdown(f"- **{_label}**{_detail}: {_help}")
         st.caption("The board opens on the full view. Turn off **Show projection and talent "
                    "detail** for a compact comparison view that drops the raw Sleeper and model "
                    "point estimates and the two talent scores; the CSV download always contains "
                    "every column either way. On a phone the board shows player, position, ADP, "
                    "rank, both gaps, and NFL Talent Score.")
-        st.caption("Sort with the controls below — they order the whole board numerically, "
+        st.caption("Sort with the controls below. They order the whole board numerically, "
                    "with no-data rows (blank projection / talent) always at the bottom.")
         st.caption("Visual cues: positive gaps are green and negative gaps red; rank 1 is green "
                    "and later ranks fade toward red. Color shows direction or magnitude only, "
@@ -1551,7 +1551,7 @@ def render():
                  "and the two descriptive talent scores. Off: a compact view keeping the "
                  "price-vs-projection comparison only.")
         st.caption("Note: clicking a column header also sorts, but a few columns won't sort "
-                   "correctly that way — a Streamlit limitation. Use the controls above.")
+                   "correctly that way. This is a Streamlit limitation. Use the controls above.")
 
     page_common.sync_query_value("db26_adp_src", market)
     page_common.sync_query_value("db26_scoring", scoring)
@@ -1612,7 +1612,7 @@ def render():
                    "6 games after the commissioner's exempt list, MarShawn Lloyd added "
                    "to the 180.")
     st.caption("NFL Talent Score ranks NFL players against NFL players; College Talent Score "
-               "ranks 2026 rookies against past drafted prospects — different instruments on "
+               "ranks 2026 rookies against past drafted prospects, using different instruments on "
                "different scales, and neither feeds any other column.")
     # Fixed-height scroll box holds all rows (TABLE_HEIGHT ≈ 20 visible). The key encodes the
     # current sort AND the filter state so the grid REMOUNTS on any change — this discards

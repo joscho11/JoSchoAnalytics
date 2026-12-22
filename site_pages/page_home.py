@@ -42,7 +42,7 @@ def _live_record_line() -> str:
 def render() -> None:
     st.title("JoScho Analytics")
     st.caption(
-        "Independent NFL betting and fantasy models, published with their assumptions, "
+        "NFL betting and fantasy models, published with their assumptions, "
         "limits, results, and source code."
     )
 

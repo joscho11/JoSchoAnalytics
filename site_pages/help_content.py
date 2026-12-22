@@ -165,8 +165,8 @@ def _render_updates_and_locks() -> None:
     st.markdown(
         """
 Spread picks are released on Tuesdays. Weekly Fantasy usually releases on Tuesday
-and is revised before the weekend games. The DFS projection sync and result grading
-run automatically on a schedule.
+and is revised before the weekend games. Result grading runs
+automatically on a schedule.
 
 Weekly Predictions uses one Tuesday market capture: from Week 4 on, a validated
 paid 09:00 ET snapshot is preferred, otherwise the first valid free capture from
@@ -516,8 +516,10 @@ the posted numbers. These are preseason numbers: the posted totals date from Aug
 - **Hero record:** the held-out record of high-confidence calls, with a one-sided 95%
   Wilson lower bound. The bound shows how low the true rate could plausibly be.
 - **Table columns:** #, Team, Proj Wins, Posted, vs posted (projection minus posted),
-  and High Confidence.
-- **High Confidence:** a check mark means the projection is at least 1 full win off
+  Record (not on phones), and High Confidence.
+- **Record:** the team's wins and losses so far. Each high-confidence call shows
+  Won, Lost, or Open; it settles once the remaining games cannot change it.
+- **High Confidence:** HIGH means the projection is at least 1 full win off
   the posted number. Every other team still shows a projection.
 
 The all-team sheet does not beat the posted number on average. Treat High Confidence

@@ -31,7 +31,7 @@ except Exception:                                             # pragma: no cover
 
 DISCLOSURE = (
     "Backtested, not live-validated (2019-2023 hold-out classes). At this sample, college production "
-    "and athletic testing added no measured edge beyond draft capital — the hit probability largely "
+    "and athletic testing added no measured edge beyond draft capital. The hit probability largely "
     "tracks draft position (full-model AUC 0.843 vs draft-capital-only 0.838, one-shot backtest). "
     "First live test: end of the 2026 season. QB and TE per-position numbers are underpowered."
 )
@@ -42,40 +42,40 @@ HIT_DEF = (
     "A best-of-three outcome, not a per-year rate."
 )
 THREE_MODEL = (
-    "Three views of the same hit definition — 'Draft-Capital' uses only where a player was picked; "
+    "Three views of the same hit definition: 'Draft-Capital' uses only where a player was picked; "
     "'College' uses only his college production + athletic testing; 'Full' combines both. They land "
     "close together because the college signal, while real, is already reflected in draft position "
-    "(see guide)."
+    "(see Help & Guide)."
 )
 PCT_HELP = (
     "Percentile rank within this player's position across every drafted QB/RB/WR/TE from the "
-    "2015–2026 draft classes — e.g. 80 means higher than 80% of same-position drafted rookies since "
-    "2015. Higher = better."
+    "2015–2026 draft classes (e.g. 80 means higher than 80% of same-position drafted rookies since "
+    "2015). Higher = better."
 )
 PROJ_HELP = (
     "Projected SEASON-TOTAL half-PPR points for the rookie year, from the RB, WR, and TE season-total "
     "models (under fantasy/projections/). They model opportunity (vacated backfield share, drafting-team "
-    "context, ADP-implied role) and college/athletic/draft profile — so a rookie drafted into a crowded "
+    "context, ADP-implied role) and college/athletic/draft profile, so a rookie drafted into a crowded "
     "room can project lower than his draft slot alone would suggest. "
     "For the 2026 class this is the deploy projection; for 2024/2025 it is the walk-forward "
     "out-of-sample projection. Backtested 2021–2025 (pooled Spearman ~0.69–0.74 vs actual season "
     "totals), NOT live-validated. RB, WR, and TE rookies for now. TE is the thinnest of those (small "
-    "rookie sample, zero-heavy scoring) — noisier, disclosed. The QB rookie arm was built but HELD (too "
-    "thin — 7–13 QBs/year, and a rookie QB's season hinges on whether he starts, which the features can't "
-    "see) — QB rookies show no projection; QB non-rookie projections exist only as a data export."
+    "rookie sample, zero-heavy scoring), noisier, disclosed. The QB rookie arm was built but HELD (too "
+    "thin: 7–13 QBs/year, and a rookie QB's season hinges on whether he starts, which the features can't "
+    "see). QB rookies show no projection; QB non-rookie projections exist only as a data export."
 )
 SLEEPER_HELP = (
-    "Sleeper's published season-total half-PPR projection (the market), shown for context. The model "
-    "does NOT claim to beat Sleeper — on 2021–2025 Sleeper ranks rookies/vets slightly better "
+    "Sleeper's preseason season-total half-PPR projection (the market), shown for context. The model "
+    "does NOT claim to beat Sleeper. On 2021–2025 Sleeper ranks rookies/vets slightly better "
     "(Spearman +0.80 vs the model's +0.69). It is shown side-by-side by design, not as a scoreboard. "
     "Blank means Sleeper has not published a projection for that player."
 )
 DIFF_HELP = (
     "Projection − Sleeper (season-total half-PPR). Positive = the model is higher than the market on "
-    "this player; negative = lower. Descriptive only — it is not a recommendation. Note: the ROOKIE "
+    "this player; negative = lower. Descriptive only, not a recommendation. Note: the ROOKIE "
     "models are conservative at the very top (they compress the highest projections), so a large "
     "negative Diff on a top-projected rookie reflects that low bias rather than a read. That is a "
-    "rookie-model property: the separate non-rookie calibration audit on the Help page finds no "
+    "rookie-model property: the separate non-rookie calibration audit (see Help & Guide) finds no "
     "comparable top-end compression. Blank means one or both projections are unavailable."
 )
 
@@ -324,8 +324,8 @@ def _render_college_watch(cls: int, position: str, loader, label: str) -> None:
         expanded=False,
     ):
         st.caption(
-            "The same College Talent instrument, on the same 0-100 scale as the column above — "
-            f"these {label.lower()} simply are not in this year's rookie class, so they appear "
+            "The same College Talent instrument, on the same 0-100 scale as the column above. "
+            f"These {label} simply are not in this year's rookie class, so they appear "
             "on no rookie board. Most are still in college. It is a descriptive read of college "
             "production, not a projection of NFL performance or fantasy value, and it says "
             "nothing about whether or when any of them will be drafted."
@@ -343,11 +343,11 @@ def _render_college_watch(cls: int, position: str, loader, label: str) -> None:
                     # 50px is the grid minimum; pinned so it keeps that exact width instead of
                 # absorbing an even share of the table's leftover space (grow=0 when pinned).
                 format="%d", width=50, pinned=True,
-                    help="Row number in this list (sorted by College Talent) — a counter to "
+                    help="Row number in this list (sorted by College Talent), a counter to "
                          "keep your place, not a ranking."),
                 "College Talent": st.column_config.NumberColumn(
                     format="%.1f", help="Same instrument and scale as the College Talent column "
-                                        f"above. Anchored on {label.lower()} who reached the NFL, "
+                                        f"above. Anchored on {label} who reached the NFL, "
                                         "with no strength-of-schedule adjustment."),
                 "Reliability": st.column_config.NumberColumn(
                     format="%.2f", help="How much college volume sits behind the score (0-1). "
@@ -358,13 +358,13 @@ def _render_college_watch(cls: int, position: str, loader, label: str) -> None:
         )
         st.caption(
             f"Showing the {latest} season only; the build covers {len(ret):,} non-rookie college "
-            f"{label.lower()} back to 2014."
+            f"{label} back to 2014."
         )
 
 
 def render():
     st.title("Rookie board")
-    st.caption("A per-position hit-probability score for drafted rookies — plus season-total "
+    st.caption("A per-position hit-probability score for drafted rookies, plus season-total "
                "projections for RB/WR/TE, a college talent score covering all four positions, "
                "and college/athletic percentiles.")
     # DISCLOSURE opens with the same "Backtested, not live-validated" phrase; show it once.
@@ -372,7 +372,7 @@ def render():
 
     avail = [c for c in _CLASSES if not _load(c).empty]
     if not avail:
-        st.info("Rookie board data not built yet — run `python fantasy/rookie/build_rookie_board.py`.")
+        st.info("Rookie board data not built yet. Run `python fantasy/rookie/build_rookie_board.py`.")
         return
 
     c1, c2 = st.columns([1, 1])
@@ -401,13 +401,13 @@ def render():
                 # 50px is the grid minimum; pinned so it keeps that exact width instead of
                 # absorbing an even share of the table's leftover space (grow=0 when pinned).
                 format="%d", width=50, pinned=True,
-                help="Row number in this table as currently sorted and filtered — a counter "
+                help="Row number in this table as currently sorted and filtered, a counter "
                      "to keep your place, not a ranking."),
             "Draft-Capital Hit-%": st.column_config.NumberColumn(
                 format="%.0f", help="Hit % from draft position ONLY (the market). " + THREE_MODEL),
             "College Hit-%": st.column_config.NumberColumn(
-                format="%.0f", help="Hit % from college production + athletic testing ONLY — no draft "
-                                    "capital. " + THREE_MODEL),
+                format="%.0f", help="Hit % from college production + athletic testing ONLY (no draft "
+                                    "capital). " + THREE_MODEL),
             "Full Hit-%": st.column_config.NumberColumn(
                 format="%.0f", help="Hit % from all features (draft + college + athletic). " + HIT_DEF
                                     + " " + DISCLOSURE),
@@ -423,7 +423,7 @@ def render():
                                     "college box-score value where one exists. No strength-of-schedule "
                                     "adjustment, so production against weaker and stronger opponents counts "
                                     "the same. The builds score college seasons back to 2014, so every draft "
-                                    "class here is on the same anchored scale, but only a subset of each — "
+                                    "class here is on the same anchored scale, but only a subset of each: "
                                     "players outside FBS, and players below a build's volume floor, can never "
                                     "be covered and stay blank by design. The older box-score fallback exists "
                                     "for the 2026 class only, so an uncovered player in an earlier class is "
@@ -442,8 +442,8 @@ def render():
     model_available = int(show["Proj (season ½-PPR)"].notna().sum())
     sleeper_available = int(show["Sleeper Proj"].notna().sum())
     st.caption(
-        f"Projection availability in this view — Model: {model_available}/{len(show)}; Sleeper: "
-        f"{sleeper_available}/{len(show)}. A blank Sleeper Proj means Sleeper has not published one for "
+        f"Projection availability in this view. Model: {model_available}/{len(show)}; Sleeper: "
+        f"{sleeper_available}/{len(show)}. Sleeper Proj is Sleeper's preseason projection; blank means Sleeper has not published one for "
         "that player; Diff stays blank unless both projections are available. Rookie QB model projections "
         "are intentionally withheld."
     )
@@ -454,7 +454,7 @@ def render():
 
     st.caption(
         f"Class of {cls} · {len(show)} rookies · {HIT_DEF} **Proj (season ½-PPR)** is the projected "
-        "season-total half-PPR from the RB, WR, and TE season-total models — RB/WR/TE rookies (the QB "
+        "season-total half-PPR from the RB, WR, and TE season-total models, for RB/WR/TE rookies (the QB "
         "rookie arm was held as too thin), shown beside Sleeper's projection with the difference; no claim "
         "to beat Sleeper. College "
         "Talent uses each position's dedicated college charting build, including past "

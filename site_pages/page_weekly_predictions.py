@@ -78,7 +78,7 @@ def _live_notice():
     )
     with st.expander("Tuesday model rules and historical benchmark", expanded=False):
         st.markdown(
-            "No medium tier. No totals on this season. "
+            "No medium tier. No totals this season. "
             f"The current model's 2021-2025 walk-forward benchmark is {LIVE_HIGH_WINS}/{LIVE_HIGH_N} = "
             f"{LIVE_HIGH_WINS / LIVE_HIGH_N * 100:.2f}% ATS, with a one-sided 95% "
             f"Wilson lower bound of {LIVE_HIGH_WILSON_LOWER * 100:.2f}% "

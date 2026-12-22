@@ -243,7 +243,7 @@ def render():
     if live:
         st.success(
             "**Live 2026.** Track Record fills in after games grade. "
-            "HIGH is the only confidence tier. No medium. No totals on this season."
+            "HIGH is the only confidence tier. No medium. No totals this season."
         )
     else:
         st.info(
