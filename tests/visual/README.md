@@ -21,7 +21,7 @@ by the layout probe on the visible grid.
 
 ## Live-data scenes
 
-`this_week_home`, `track_record_2026_live`, and `dfs_empty` redraw from each
+`this_week_home`, `track_record_2026_live`, `season_totals`, and `dfs_empty` redraw from each
 week's releases and grades. They are marked `live_data=True` in `catalog.py`:
 copy and overflow checks run, and there is no committed PNG to compare.
 
