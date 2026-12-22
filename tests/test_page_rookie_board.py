@@ -94,3 +94,11 @@ if __name__ == "__main__":
     test_app_boots()
     print("OK  RB (Love ~153) / WR (Makai Lemon ~133) / TE (Eli Stowers ~84) project; QB rookies HELD "
           "(no projection); PPG surface retired; app boots clean")
+
+
+def test_phone_table_keeps_player_names_in_view():
+    import page_rookie_board as rookie
+
+    cfg = rookie._phone_config({})
+    assert cfg["Player"]["pinned"] is True
+    assert not any(spec.get("pinned") for col, spec in cfg.items() if col not in rookie._PHONE_PINNED)

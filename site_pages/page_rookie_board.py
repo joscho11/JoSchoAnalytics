@@ -90,14 +90,16 @@ _PHONE_SHOW = [
     "#", "Player", "Pos", "Pick", "Full Hit-%",
     "Proj (season ½-PPR)", "Sleeper Proj", "Diff vs Sleeper",
 ]
-_PHONE_LABELS = {"Pos": "Pos", "Pick": "Pick", "Full Hit-%": "Hit%", "Proj (season ½-PPR)": "Proj",
+_PHONE_LABELS = {"Player": "Player", "Pos": "Pos", "Pick": "Pick", "Full Hit-%": "Hit%", "Proj (season ½-PPR)": "Proj",
                  "Sleeper Proj": "Sleeper", "Diff vs Sleeper": "Diff"}
-_PHONE_WIDTHS = {"Pos": 50, "Pick": 50, "Full Hit-%": 52, "Proj (season ½-PPR)": 52,
+# Pinned columns render first and never scroll, so pin only the row identity.
+_PHONE_PINNED = ("#", "Player")
+_PHONE_WIDTHS = {"Player": 132, "Pos": 50, "Pick": 50, "Full Hit-%": 52, "Proj (season ½-PPR)": 52,
                  "Sleeper Proj": 60, "Diff vs Sleeper": 52}
 
 
 def _phone_config(desktop_cfg: dict) -> dict:
-    """Phone grid config: same help/format as desktop, short labels, pinned compact widths."""
+    """Phone grid config: same help/format as desktop, short labels, compact widths."""
     cfg = {}
     for col in _PHONE_SHOW:
         spec = desktop_cfg.get(col)
@@ -108,12 +110,13 @@ def _phone_config(desktop_cfg: dict) -> dict:
         fmt = {"Pick": "%d"}.get(col, "%.0f")
         if col == "Diff vs Sleeper":
             fmt = "%+.0f"
-        if col in ("Pos",):
-            cfg[col] = st.column_config.TextColumn(_PHONE_LABELS[col], width=_PHONE_WIDTHS[col], pinned=True)
+        if col in ("Player", "Pos"):
+            cfg[col] = st.column_config.TextColumn(
+                _PHONE_LABELS[col], width=_PHONE_WIDTHS[col], pinned=col in _PHONE_PINNED)
             continue
         help_ = getattr(spec, "get", lambda *_: None)("help") if spec is not None else None
         cfg[col] = st.column_config.NumberColumn(
-            _PHONE_LABELS[col], format=fmt, width=_PHONE_WIDTHS[col], pinned=True,
+            _PHONE_LABELS[col], format=fmt, width=_PHONE_WIDTHS[col],
             help=help_)
     return cfg
 
