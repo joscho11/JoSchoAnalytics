@@ -4,6 +4,8 @@ from __future__ import annotations
 import json
 import math
 from datetime import datetime
+from functools import reduce
+from operator import add
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -215,9 +217,9 @@ def _validate_qb_blends(report: ValidationReport, frame: pd.DataFrame) -> None:
             report.errors.append(prefix + "candidate probabilities must sum to 1 (tolerance 1e-6)")
             continue
         try:
-            # Use the producer's ordered sum so the strict 3.0 threshold agrees
-            # even when a three-QB blend lands one floating-point step below it.
-            blended = sum(p * candidate_edge for p, candidate_edge in candidates)
+            # Python 3.12's sum() compensates float error, which can lift a blend the
+            # producer left one step below the strict 3.0 threshold onto it.
+            blended = reduce(add, (p * candidate_edge for p, candidate_edge in candidates), 0.0)
         except OverflowError:
             blended = math.inf
         if not math.isfinite(blended):

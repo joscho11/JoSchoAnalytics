@@ -4,6 +4,8 @@ from __future__ import annotations
 import hashlib
 import json
 from datetime import datetime, timezone
+from functools import reduce
+from operator import add
 from pathlib import Path
 
 import pandas as pd
@@ -1123,7 +1125,7 @@ def test_blend_three_qb_roundoff_preserves_producer_threshold(tmp_path):
         edges=(2.529902370527555, 3.924407374213576, 2.7214058098427123),
         probabilities=(0.3556137293273062, 0.28819201292765423, 0.3561942577450395),
     )
-    edge = sum(item["probability"] * item["edge"] for item in scenarios)
+    edge = reduce(add, (item["probability"] * item["edge"] for item in scenarios))
     assert edge == 2.9999999999999996
     report = _blend_prediction_report(tmp_path, scenarios, edge=edge, verdict="blend_no_high", tier="")
     assert report.ok, report.errors
