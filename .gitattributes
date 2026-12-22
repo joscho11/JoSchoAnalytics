@@ -16,5 +16,6 @@ betting/anytime_td/releases/**/*.json text eol=lf
 # rebase and break those hashes.
 data/releases/cbb_daily/** text eol=lf
 
-# The published Week 16 spread release hashes the approved file bytes.
+# The published Week 16 spread releases hash the approved file bytes.
 data/releases/builds/predictions/2026/week16/predictions-2026w16-9cfcafbfa6ae/* -text whitespace=cr-at-eol
+data/releases/builds/predictions/2026/week16/predictions-2026w16-03d3a6c73c0a/* -text whitespace=cr-at-eol
