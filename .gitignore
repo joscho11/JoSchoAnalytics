@@ -52,3 +52,7 @@ memory/
 tests/test_college_qb_score.py
 tests/test_nfl_qb_score.py
 tests/visual/artifacts/
+
+# Pytest scratch. Holds local paths, never publish.
+.pytest-tmp/
+artifacts/*/pytest/
