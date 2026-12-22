@@ -15,13 +15,13 @@ by the layout probe on the visible grid.
 - Matchup cards: SCORE / SPREAD / PREDICTED wrapping, MATCHUP-only 2026 rows
 - Credibility: Home, Track Record empty/live, Help expanders, Season Totals,
   Anytime TDs, Film Room
-- Fantasy: Draft Board ADP sources, Rookie Board, DFS empty and optimized
+- Fantasy: Draft Board ADP sources, Rookie Board
 - League History: Sleeper/ESPN/Yahoo empty and private cookie forms, offline
   fail-closed, loaded intelligence tabs from a checked-in fixture
 
 ## Live-data scenes
 
-`this_week_home`, `track_record_2026_live`, `season_totals`, and `dfs_empty` redraw from each
+`this_week_home`, `track_record_2026_live`, and `season_totals` redraw from each
 week's releases and grades. They are marked `live_data=True` in `catalog.py`:
 copy and overflow checks run, and there is no committed PNG to compare.
 
@@ -50,10 +50,13 @@ from the same Linux Chromium CI uses (`ubuntu-latest`, Playwright 1.62):
 python -m pytest tests/test_visual_regression.py --update-visual
 ```
 
-From this Windows checkout, WSL with the Linux venv:
+From this Windows checkout, use WSL. `check` runs both suites CI runs, on the
+current working tree, in about four minutes. It leaves the actual screenshots of
+failing cases in `artifacts/`. Look at each one, then accept only the intended ones:
 
 ```bash
-wsl -e bash tests/visual/_gen_linux_baselines.sh
+wsl -e bash tests/visual/_gen_linux_baselines.sh check
+wsl -e bash tests/visual/_gen_linux_baselines.sh accept home__phone home__desktop
 ```
 
 Windows font rasterization will not match those PNGs. Local Windows runs still
