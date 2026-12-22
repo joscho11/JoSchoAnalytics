@@ -1,15 +1,15 @@
 {
   "artifact": "data/releases/results/fantasy/2026/week15/fantasy-2026w15-0eac3d3c32fe-graded.csv",
-  "artifact_sha256": "c7423d4837ebd5767a4a9eb5b961e17008a5c5bf5571590c10b34999e0364bff",
-  "complete": false,
-  "final_games": 15,
-  "graded_at": "2026-12-21T05:44:53Z",
-  "graded_rows": 317,
-  "missing_actuals": 110,
+  "artifact_sha256": "8a8de2a93154677ace0d63467933d3f1538e21bd01cebd3b0dfca5479b862c9a",
+  "complete": true,
+  "final_games": 16,
+  "graded_at": "2026-12-22T14:07:30Z",
+  "graded_rows": 427,
+  "missing_actuals": 0,
   "product": "fantasy",
   "schema_version": 1,
   "season": 2026,
   "source_build": "fantasy-2026w15-0eac3d3c32fe",
   "week": 15,
-  "zero_filled_after_complete_feed": false
+  "zero_filled_after_complete_feed": true
 }
