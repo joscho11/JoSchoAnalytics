@@ -25,7 +25,7 @@
   },
   "products": {
     "fantasy": {
-      "active_build": "fantasy-2026w15-0eac3d3c32fe",
+      "active_build": "fantasy-2026w16-951e91ba385e",
       "builds": {
         "fantasy-2025w10-33a7de4ef33f": {
           "artifact": "data/releases/builds/fantasy/2025/week10/fantasy-2025w10-33a7de4ef33f/artifact.csv",
@@ -1893,6 +1893,36 @@
             ]
           },
           "week": 15
+        },
+        "fantasy-2026w16-951e91ba385e": {
+          "artifact": "data/releases/builds/fantasy/2026/week16/fantasy-2026w16-951e91ba385e/artifact.csv",
+          "build_id": "fantasy-2026w16-951e91ba385e",
+          "metadata": "data/releases/builds/fantasy/2026/week16/fantasy-2026w16-951e91ba385e/metadata.json",
+          "model_version": "weekly-fantasy-v2-workload_v2-d5cc44f7611a",
+          "produced_at": "2026-12-22T15:30:06Z",
+          "product": "fantasy",
+          "published_at": "2026-12-22T15:30:54Z",
+          "row_count": 439,
+          "season": 2026,
+          "sha256": "951e91ba385e59c1fa7f9dcd406eaf0330bb10da50df6bd5772246cc44c8ae21",
+          "status": "Published",
+          "validation": {
+            "checks": {
+              "artifact_sha256": "951e91ba385e59c1fa7f9dcd406eaf0330bb10da50df6bd5772246cc44c8ae21",
+              "produced_at_utc": "2026-12-22T15:30:06Z",
+              "scheduled_teams": 32,
+              "team_position_cells": 128,
+              "team_position_gap_exceptions": 0
+            },
+            "errors": [],
+            "ok": true,
+            "product": "fantasy",
+            "row_count": 439,
+            "warnings": [
+              "19 projections are below zero; retained as a model diagnostic"
+            ]
+          },
+          "week": 16
         }
       },
       "next_release": {
@@ -1901,7 +1931,7 @@
         "status": "Awaiting projections",
         "week": 8
       },
-      "previous_build": "fantasy-2026w15-ea566a03a10b"
+      "previous_build": "fantasy-2026w15-0eac3d3c32fe"
     },
     "predictions": {
       "active_build": "predictions-2026w16-9cfcafbfa6ae",
@@ -20022,5 +20052,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-22T15:21:38Z"
+  "updated_at": "2026-12-22T15:30:54Z"
 }
