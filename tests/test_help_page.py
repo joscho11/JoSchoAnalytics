@@ -191,7 +191,7 @@ def test_help_covers_live_model_rundowns(tmp_path):
     assert "sidecar" not in md
     assert "09:00-21:00 ET" in md and "15:30" not in md
     assert "beat ADP ordering in all 5 of those seasons" in md
-    assert "Counting 2020 as well, it is 5 of 6" in md
+    assert "Counting 2020" not in md
     assert "Recreational money" not in md
     assert "among the six largest of 16 inputs" in md
     assert "Expected expected" not in md

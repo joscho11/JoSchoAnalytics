@@ -251,8 +251,7 @@ market ranks and both gap columns, not Model Proj.
 
 **How it scored historically.** On {ev['metric_window']} Model Proj pairwise **{ev['model_pairwise']:.4f}**
 versus ADP **{ev['adp_pairwise']:.4f}**, MAE **{ev['model_mae']:.2f}** versus **{ev['adp_mae']:.2f}**,
-and beat ADP ordering in {ev['metric_window_beat_adp']} of those seasons. Counting 2020 as well, it is
-{ev['seasons_beat_adp']}: it lost {ev['lost_season']}. The ADP here is Sleeper ADP.
+and beat ADP ordering in {ev['metric_window_beat_adp']} of those seasons. The ADP here is Sleeper ADP.
 It is **not live-validated**. The first live test is the 2026 season.
         """)
         _bar(

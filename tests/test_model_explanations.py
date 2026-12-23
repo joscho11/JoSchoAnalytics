@@ -86,11 +86,11 @@ def test_live_eval_numbers_match_published_books():
     assert shares[0][1] == max(s[1] for s in shares)
 
 
-def test_draft_board_windows_stay_separate():
+def test_draft_board_eval_excludes_2020():
     ev = me.DRAFT_BOARD_EVAL
     assert ev["metric_window"] == "2021-2025"
     assert ev["metric_window_beat_adp"] == "all 5"
-    assert (ev["seasons_beat_adp"], ev["lost_season"]) == ("5 of 6", 2020)
+    assert "seasons_beat_adp" not in ev and "lost_season" not in ev
 
 
 def test_card_labels_have_no_doubled_word():

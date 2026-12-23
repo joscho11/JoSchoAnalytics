@@ -45,8 +45,8 @@ SEASON_TOTALS_COEF = {
     "Forward strength of schedule": -0.14151717343486517,
 }
 
-# The MAE and pairwise values cover metric_window only. seasons_beat_adp and
-# lost_season cover the longer 2020-2025 span, so do not print them as 2021-2025.
+# Starts at 2021 because the 2020 Sleeper price list has no row for several stars
+# (D136 in workspace/DATA_DEFECTS.md), so 2020 is not a fair ADP comparison.
 DRAFT_BOARD_EVAL = {
     "metric_window": "2021-2025",
     "model_mae": 49.31,
@@ -54,8 +54,6 @@ DRAFT_BOARD_EVAL = {
     "model_pairwise": 0.7101,
     "adp_pairwise": 0.6965,
     "metric_window_beat_adp": "all 5",
-    "seasons_beat_adp": "5 of 6",
-    "lost_season": 2020,
 }
 
 ROOKIE_HIT_AUC = {
