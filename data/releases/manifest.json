@@ -4,9 +4,9 @@
       "fantasy": {
         "latest": {
           "build_id": "fantasy-2026w16-db2b58e0a760",
-          "final_games": 1,
-          "graded_at": "2026-12-25T05:44:28Z",
-          "graded_rows": 20,
+          "final_games": 4,
+          "graded_at": "2026-12-26T13:11:29Z",
+          "graded_rows": 82,
           "season": 2026,
           "week": 16
         }
@@ -1929,13 +1929,13 @@
           "build_id": "fantasy-2026w16-db2b58e0a760",
           "grading": {
             "artifact": "data/releases/results/fantasy/2026/week16/fantasy-2026w16-db2b58e0a760-graded.csv",
-            "artifact_sha256": "b973359600c0955f4e38d1f63901ccc2fc8742f8fbcff3f22ec3cb457d69e3c8",
+            "artifact_sha256": "c1bbefe94c6d55aa20026dc6b7b687304cc048b1c706f8b7f9ced390b6714669",
             "complete": false,
-            "final_games": 1,
-            "graded_at": "2026-12-25T05:44:28Z",
-            "graded_rows": 20,
+            "final_games": 4,
+            "graded_at": "2026-12-26T13:11:29Z",
+            "graded_rows": 82,
             "metadata": "data/releases/results/fantasy/2026/week16/fantasy-2026w16-db2b58e0a760-graded.json",
-            "missing_actuals": 412,
+            "missing_actuals": 350,
             "product": "fantasy",
             "schema_version": 1,
             "season": 2026,
@@ -21003,5 +21003,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-26T05:57:31Z"
+  "updated_at": "2026-12-26T13:11:29Z"
 }
