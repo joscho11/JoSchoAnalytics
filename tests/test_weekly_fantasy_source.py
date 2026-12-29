@@ -249,6 +249,7 @@ def _next_captions(tmp_path, monkeypatch, pointer, selected, built_weeks, active
         page_common, "_manifest_release_status",
         lambda product, season, week, **kwargs: {
             "status": "Published" if (season, week) in built_weeks else "Awaiting projections",
+            "build_id": f"b{season}w{week}",
             "icon": ":material/check_circle:", "color": "green", "detail": "detail",
         },
     )
@@ -280,12 +281,13 @@ def test_2025_demo_page_shows_no_stale_next_caption(tmp_path):
     at = next(w for w in at.selectbox if w.key == "wf_season").set_value(2025).run()
     at = next(w for w in at.selectbox if w.key == "wf_week").set_value(17).run()
     assert not at.exception, at.exception
-    import page_common
-
-    manifest = page_common.load_release_manifest()
-    upcoming = page_common._upcoming_release_week(manifest, "fantasy")
     shown = [str(c.value) for c in at.caption if str(c.value).startswith("Next:")]
-    assert bool(shown) == (upcoming is not None)
+    assert not shown
+
+
+def test_next_caption_skips_older_weeks_with_an_upcoming_release(tmp_path, monkeypatch):
+    built = [(2026, 15), (2026, 16)]
+    assert _next_captions(tmp_path, monkeypatch, (2026, 17), (2026, 15), built, (2026, 16)) == []
 
 
 def test_manual_qb_default_renders_source_out_warning_and_player(tmp_path):
@@ -990,8 +992,8 @@ def _render_weekly_graded(tmp_path, projection_path, *, extra="", season=2026, w
         "try:\n"
         f"    p.available_projection_files = lambda: {{({season}, {week}): Path(r'{projection_path}')}}\n"
         f"    p.page_common.release_default_selection = lambda *a, **k: ({season}, {week})\n"
-        "    p.page_common.render_release_status = lambda *a, **k: {'build_id': 'stub'}\n"
-        "    p._selected_build_details = lambda *a, **k: ({}, {'complete': True})\n"
+        "    p.page_common.render_release_status = lambda *a, **k: {'build_id': 'stub', 'published_at': '2026-10-15T19:00:00Z'}\n"
+        "    p._selected_build_details = lambda *a, **k: ({}, {'complete': True, 'graded_at': '2026-10-20T07:13:22Z'})\n"
         f"{extra}"
         "    p.render()\n"
         "finally:\n"
@@ -1007,6 +1009,11 @@ def _render_weekly_graded(tmp_path, projection_path, *, extra="", season=2026, w
 
 
 _ACCURACY_UNAVAILABLE = "Ranking accuracy is not available for this release."
+
+
+def test_postgame_caption_uses_the_grading_time(tmp_path):
+    at = _render_weekly_graded(tmp_path, weekly.available_projection_files()[(2026, 6)])
+    assert any("Postgame · Last updated Oct 20, 2026 at 3:13 AM ET" in c.value for c in at.caption)
 
 
 def _board_still_shows_actual_points(at):

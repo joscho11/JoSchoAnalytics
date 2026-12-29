@@ -1976,7 +1976,7 @@
         "scheduled_for": null,
         "season": 2026,
         "status": "Awaiting projections",
-        "week": 8
+        "week": 17
       },
       "previous_build": "fantasy-2026w16-951e91ba385e"
     },
@@ -20997,11 +20997,11 @@
         "scheduled_for": null,
         "season": 2026,
         "status": "Awaiting projections",
-        "week": 7
+        "week": 17
       },
       "previous_build": "predictions-2026w16-9cfcafbfa6ae"
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-29T07:13:22Z"
+  "updated_at": "2026-12-29T14:56:08Z"
 }

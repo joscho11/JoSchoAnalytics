@@ -70,6 +70,7 @@ def render_release_status(product: str, season: int, week: int) -> dict:
     upcoming_week = _upcoming_release_week(manifest, product)
     if (
         state["status"] == "Published"
+        and state.get("build_id") == manifest["products"][product].get("active_build")
         and upcoming_week is not None
         and upcoming_week > (int(season), int(week))
     ):

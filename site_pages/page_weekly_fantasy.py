@@ -127,7 +127,7 @@ def available_projection_files() -> dict[tuple[int, int], Path]:
 
 
 def _format_last_updated(published_at: str | None) -> str | None:
-    """Format the selected projection release time for the US Eastern audience."""
+    """Format the release or grading time for the US Eastern audience."""
     if not published_at:
         return None
     try:
@@ -1037,10 +1037,15 @@ def render():
     if public_note:
         st.warning(str(public_note))
     published_at = release_state.get("published_at") if release_state else None
-    last_updated = _format_last_updated(published_at)
+    last_updated = _format_last_updated(selected_grading.get("graded_at") or published_at)
     status_bits = []
     if int(season) >= LIVE_FROM_SEASON and has_board:
-        status_bits.append("Postgame" if selected_grading.get("complete") else "Pregame")
+        if selected_grading.get("complete"):
+            status_bits.append("Postgame")
+        elif selected_grading.get("final_games"):
+            status_bits.append("Partial results")
+        else:
+            status_bits.append("Pregame")
     if last_updated:
         status_bits.append(last_updated)
     if status_bits:
