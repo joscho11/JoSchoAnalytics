@@ -305,6 +305,7 @@ def test_manual_qb_default_renders_source_out_warning_and_player(tmp_path):
         "injury_status_source": ["sleeper_player_directory"] * 2,
         "slp_proj": [20.75, 17.91],
         "tuesday_sleeper_projection_signal": [True, True],
+        "review_status": ["clear", "flagged"],
         "injury_status_score": [0.0, 0.0],
         "is_home": [0.0, 0.0], "off_epa_rank": [8.0, 7.0],
         "implied_team_total": [22.75, 26.25],
@@ -317,7 +318,7 @@ def test_manual_qb_default_renders_source_out_warning_and_player(tmp_path):
 
     at = _render_weekly_release(tmp_path, path, season=2026, week=7)
     warnings = " ".join(str(item.value) for item in at.warning)
-    assert "Tuesday Sleeper signal" in warnings
+    assert "Tuesday Sleeper signal: 1 provisional" in warnings
     assert "does not confirm they will play" in warnings
     assert "Lamar Jackson (BAL)" in warnings
     assert "Caleb Williams (CHI)" in warnings
@@ -592,7 +593,11 @@ def test_future_release_uses_enabled_player_prop_toggle(tmp_path):
     assert next(widget for widget in at.toggle if widget.key == "wf_more_info").value is True
 
 
-def test_week17_renders_simple_and_detailed_2026_preview(tmp_path):
+def test_scheduled_week_shows_preview_before_first_release(tmp_path, monkeypatch):
+    available = weekly.available_projection_files()
+    unpublished = {key: path for key, path in available.items() if key != (2026, 17)}
+    monkeypatch.setattr(weekly, "available_projection_files", lambda: unpublished)
+    monkeypatch.setattr(weekly.page_common, "release_default_selection", lambda *args, **kwargs: (2026, 16))
     at = _render_weekly(tmp_path)
     week = next(widget for widget in at.selectbox if widget.key == "wf_week")
     at = week.set_value(17).run()

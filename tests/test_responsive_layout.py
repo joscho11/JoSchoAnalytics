@@ -269,7 +269,8 @@ def test_probe_finds_every_control(browser, app_url):
         page = ctx.new_page()
         page.goto(app_url + "/", wait_until="domcontentloaded", timeout=60_000)
         page.wait_for_selector('[data-testid="stMainBlockContainer"]', timeout=30_000)
-        page.wait_for_timeout(2500)
+        page.wait_for_selector('#jsa-topbar a[href]', timeout=30_000)
+        page.wait_for_selector('[data-testid="stExpandSidebarButton"]', timeout=30_000)
         ctrl = page.evaluate(_PROBE)["ctrl"]
         missing = [n for n in ("navBtn", "mainMenu", "tip", "brand") if ctrl.get(n) is None]
         assert not missing, f"probe could not find: {missing} — the checks below would be vacuous"

@@ -1100,19 +1100,6 @@ def render():
         preview_layout = _uses_preview_layout(season, week)
 
         _projection_source = _load_proj_csv(str(available[(season, week)]))
-        tuesday_signal_rows = _projection_source.loc[
-            _tuesday_sleeper_projection_signal(_projection_source)
-            & _ruled_out_by_injury(_projection_source)
-            & _pregame_game_mask(_projection_source)
-        ]
-        if not tuesday_signal_rows.empty:
-            st.warning(
-                f"Tuesday Sleeper signal: {len(tuesday_signal_rows)} player(s) have a current-week "
-                "projection despite an Out or Doubtful source label. We keep them on the board "
-                "provisionally because the status may be stale. A projection suggests Sleeper is "
-                "considering them for this week; it does not confirm they will play. Health markers "
-                "still reflect the source label."
-            )
         manual_qb_rows = _projection_source.loc[_manual_qb_default(_projection_source)]
         manual_out_rows = manual_qb_rows.loc[
             _ruled_out_by_injury(manual_qb_rows)
@@ -1171,6 +1158,19 @@ def render():
             played_ids=played_ids,
             unavailable_ids=unavailable_ids,
         )
+
+        tuesday_signal_rows = proj_df.loc[
+            _tuesday_sleeper_projection_signal(proj_df)
+            & _ruled_out_by_injury(proj_df)
+            & _pregame_game_mask(proj_df)
+        ]
+        if not tuesday_signal_rows.empty:
+            st.warning(
+                f"Tuesday Sleeper signal: {len(tuesday_signal_rows)} provisional "
+                f"{'projection' if len(tuesday_signal_rows) == 1 else 'projections'} in the rankings. "
+                "Sleeper lists these players as Out or Doubtful but also projects points for them this week. "
+                "That projection does not confirm they will play. Check the injury report before kickoff."
+            )
 
         _review_hidden_rows = eligible_board_rows(
             _projection_source, season, week, played_ids=played_ids,

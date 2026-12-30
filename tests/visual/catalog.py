@@ -117,11 +117,11 @@ SCENES: tuple[Scene, ...] = (
         must_contain=("Weekly fantasy", "Published", "2025"),
     ),
     _s(
-        "wf_awaiting_2026w17",
+        "wf_awaiting_2026w18",
         "publishing",
         "weekly-fantasy",
-        query="wf_season=2026&wf_week=17",
-        must_contain=("Awaiting projections", "Week 17", "2026"),
+        query="wf_season=2026&wf_week=18",
+        must_contain=("Awaiting projections", "Week 18", "2026"),
     ),
     _s(
         "this_week_home",

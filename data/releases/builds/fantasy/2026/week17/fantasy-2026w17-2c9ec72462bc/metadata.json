@@ -1,0 +1,959 @@
+{
+  "artifact_name": "projections_2026_week17.csv",
+  "artifact_sha256": "2c9ec72462bc421aa90d18347e59800a10895c1c80c9863323a23a85f139e5aa",
+  "expected_gsis_id_sha256": "3447a1051de5f4e890693d82a9634c17128ed27f446526664683b70e7bbe52a2",
+  "expected_player_ids_sha256": "d48dc2f599dc310f895252680f755cc96666d627ffd2a1ff631bfc66232df379",
+  "expected_rows": 437,
+  "expected_sleeper_id_sha256": "6048eed415d4568c274911a5ee567a5aec4f785d922a6aaf1f120a123900cc92",
+  "expected_teams": [
+    "ARI",
+    "ATL",
+    "BAL",
+    "BUF",
+    "CAR",
+    "CHI",
+    "CIN",
+    "CLE",
+    "DAL",
+    "DEN",
+    "DET",
+    "GB",
+    "HOU",
+    "IND",
+    "JAX",
+    "KC",
+    "LA",
+    "LAC",
+    "LV",
+    "MIA",
+    "MIN",
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PHI",
+    "PIT",
+    "SEA",
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
+  ],
+  "identity_aliases": [
+    "gsis_id",
+    "sleeper_id"
+  ],
+  "legacy_bootstrap": false,
+  "manual_qb_assumptions": [
+    {
+      "as_of_utc": "2026-12-30T03:30:51.781232Z",
+      "game_id": "2026_17_MIN_NYJ",
+      "player_id": "00-0041056",
+      "player_name": "Cade Klubnik",
+      "reason": "Joseph selected Cade Klubnik for the initial fantasy board while Geno Smith recovers from a knee injury.",
+      "reported_injury_status": "none",
+      "source": "user_manual_override",
+      "team": "NYJ"
+    }
+  ],
+  "model_version": "weekly-fantasy-v2-workload_v2-d5cc44f7611a",
+  "position_counts": {
+    "QB": 32,
+    "RB": 115,
+    "TE": 117,
+    "WR": 173
+  },
+  "produced_at": "2026-12-30T03:37:05Z",
+  "product": "fantasy",
+  "review_gate": {
+    "counts": {
+      "clear": 414,
+      "flagged": 17,
+      "include": 1,
+      "needs_review": 5
+    },
+    "excluded_by_default": [
+      {
+        "original_projected_pts": 1.8547914233244978,
+        "player_id": "sleeper:13603",
+        "player_name": "Gregory Desrosiers",
+        "review_reason": "availability_evidence_missing",
+        "review_status": "needs_review",
+        "team": "LAC"
+      },
+      {
+        "original_projected_pts": 1.6796770694383047,
+        "player_id": "00-0037157",
+        "player_name": "Zonovan Knight",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "ARI"
+      },
+      {
+        "original_projected_pts": 0.5781582183407477,
+        "player_id": "00-0039021",
+        "player_name": "Roschon Johnson",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "CHI"
+      },
+      {
+        "original_projected_pts": 0.38917887091030423,
+        "player_id": "sleeper:13433",
+        "player_name": "Riley Nowakowski",
+        "review_reason": "availability_evidence_missing",
+        "review_status": "needs_review",
+        "team": "PIT"
+      },
+      {
+        "original_projected_pts": 0.24157747308435454,
+        "player_id": "00-0040179",
+        "player_name": "DJ Giddens",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "IND"
+      },
+      {
+        "original_projected_pts": 0.2111728601173335,
+        "player_id": "00-0036842",
+        "player_name": "Kene Nwangwu",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "NYJ"
+      },
+      {
+        "original_projected_pts": 0.1972372118760361,
+        "player_id": "00-0040177",
+        "player_name": "Jordan James",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "SF"
+      },
+      {
+        "original_projected_pts": 0.1732177692030661,
+        "player_id": "00-0035567",
+        "player_name": "Craig Reynolds",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "TB"
+      },
+      {
+        "original_projected_pts": 0.16999637542482182,
+        "player_id": "00-0039798",
+        "player_name": "Isaiah Davis",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "NYJ"
+      },
+      {
+        "original_projected_pts": 0.16336404866225043,
+        "player_id": "00-0039796",
+        "player_name": "Rasheen Ali",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "BAL"
+      },
+      {
+        "original_projected_pts": 0.1166255781080516,
+        "player_id": "00-0040959",
+        "player_name": "Jaydn Ott",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "KC"
+      },
+      {
+        "original_projected_pts": 0.0883011024790968,
+        "player_id": "00-0040394",
+        "player_name": "Anthony Tyus III",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "CAR"
+      },
+      {
+        "original_projected_pts": 0.47459502455694785,
+        "player_id": "sleeper:13292",
+        "player_name": "Lake McRee",
+        "review_reason": "availability_evidence_missing",
+        "review_status": "needs_review",
+        "team": "ARI"
+      },
+      {
+        "original_projected_pts": 0.2552018250817975,
+        "player_id": "00-0041170",
+        "player_name": "Hayden Large",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "CHI"
+      },
+      {
+        "original_projected_pts": 0.12578936281622155,
+        "player_id": "00-0038643",
+        "player_name": "Brayden Willis",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "SF"
+      },
+      {
+        "original_projected_pts": 0.12271824761733158,
+        "player_id": "00-0037340",
+        "player_name": "Zaire Mitchell-Paden",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "CLE"
+      },
+      {
+        "original_projected_pts": 0.07446321655837002,
+        "player_id": "00-0036876",
+        "player_name": "Kylen Granson",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "TEN"
+      },
+      {
+        "original_projected_pts": 0.0586962342107306,
+        "player_id": "00-0036640",
+        "player_name": "Zach Davidson",
+        "review_reason": "availability_evidence_missing",
+        "review_status": "needs_review",
+        "team": "BUF"
+      },
+      {
+        "original_projected_pts": 0.0317064694609675,
+        "player_id": "00-0041077",
+        "player_name": "Justin Joly",
+        "review_reason": "availability_evidence_missing",
+        "review_status": "needs_review",
+        "team": "TEN"
+      },
+      {
+        "original_projected_pts": 0.004198403791542476,
+        "player_id": "00-0036741",
+        "player_name": "Jack Stoll",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "LA"
+      },
+      {
+        "original_projected_pts": 0.5373685386795314,
+        "player_id": "00-0036331",
+        "player_name": "Devin Duvernay",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "BAL"
+      },
+      {
+        "original_projected_pts": 0.015911905689683998,
+        "player_id": "00-0038740",
+        "player_name": "Jalen Cropper",
+        "review_reason": "role_collapse_zero_use_active_last_game",
+        "review_status": "flagged",
+        "team": "NO"
+      }
+    ],
+    "policy": "Players with projection > 0 who were active (ACT, not injured out) in their team's latest completed game with 0 offensive snaps and 0 opportunities, or whose availability evidence is missing, are hidden from the default ranking and the DFS pool until a reviewer decides. Original projections stay in review_original_projected_pts. This is a role flag, not an injury."
+  },
+  "schema_version": 1,
+  "season": 2026,
+  "team_position_counts": {
+    "ARI": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 4,
+      "WR": 3
+    },
+    "ATL": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 4,
+      "WR": 5
+    },
+    "BAL": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 4,
+      "WR": 5
+    },
+    "BUF": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 5,
+      "WR": 6
+    },
+    "CAR": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 4,
+      "WR": 4
+    },
+    "CHI": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 5
+    },
+    "CIN": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 6
+    },
+    "CLE": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 7
+    },
+    "DAL": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 2,
+      "WR": 5
+    },
+    "DEN": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 4,
+      "WR": 5
+    },
+    "DET": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 3,
+      "WR": 5
+    },
+    "GB": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 3,
+      "WR": 6
+    },
+    "HOU": {
+      "QB": 1,
+      "RB": 2,
+      "TE": 5,
+      "WR": 6
+    },
+    "IND": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 5
+    },
+    "JAX": {
+      "QB": 1,
+      "RB": 5,
+      "TE": 4,
+      "WR": 6
+    },
+    "KC": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 3,
+      "WR": 5
+    },
+    "LA": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 5
+    },
+    "LAC": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 3,
+      "WR": 5
+    },
+    "LV": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 3,
+      "WR": 6
+    },
+    "MIA": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 2,
+      "WR": 5
+    },
+    "MIN": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 3,
+      "WR": 6
+    },
+    "NE": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 5
+    },
+    "NO": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 3,
+      "WR": 7
+    },
+    "NYG": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 4,
+      "WR": 4
+    },
+    "NYJ": {
+      "QB": 1,
+      "RB": 5,
+      "TE": 4,
+      "WR": 7
+    },
+    "PHI": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 5,
+      "WR": 5
+    },
+    "PIT": {
+      "QB": 1,
+      "RB": 5,
+      "TE": 3,
+      "WR": 6
+    },
+    "SEA": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 3,
+      "WR": 6
+    },
+    "SF": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 3,
+      "WR": 7
+    },
+    "TB": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 5
+    },
+    "TEN": {
+      "QB": 1,
+      "RB": 3,
+      "TE": 4,
+      "WR": 5
+    },
+    "WAS": {
+      "QB": 1,
+      "RB": 4,
+      "TE": 4,
+      "WR": 5
+    }
+  },
+  "tuesday_sleeper_projection_signal": {
+    "players": [
+      {
+        "player_id": "00-0038542",
+        "player_name": "Bijan Robinson",
+        "position": "RB",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 16.4,
+        "sleeper_roster_status": "Active",
+        "team": "ATL"
+      },
+      {
+        "player_id": "00-0038597",
+        "player_name": "Chase Brown",
+        "position": "RB",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 11.03,
+        "sleeper_roster_status": "Active",
+        "team": "CIN"
+      },
+      {
+        "player_id": "00-0039165",
+        "player_name": "Zach Charbonnet",
+        "position": "RB",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 13.12,
+        "sleeper_roster_status": "Active",
+        "team": "SEA"
+      },
+      {
+        "player_id": "00-0040878",
+        "player_name": "Mike Washington Jr.",
+        "position": "RB",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 4.91,
+        "sleeper_roster_status": "Active",
+        "team": "LV"
+      },
+      {
+        "player_id": "00-0036020",
+        "player_name": "Salvon Ahmed",
+        "position": "RB",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 4.15,
+        "sleeper_roster_status": "Active",
+        "team": "CHI"
+      },
+      {
+        "player_id": "00-0037197",
+        "player_name": "Isiah Pacheco",
+        "position": "RB",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 1.38,
+        "sleeper_roster_status": "Active",
+        "team": "DET"
+      },
+      {
+        "player_id": "00-0040142",
+        "player_name": "Kaleb Johnson",
+        "position": "RB",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.86,
+        "sleeper_roster_status": "Active",
+        "team": "GB"
+      },
+      {
+        "player_id": "00-0039746",
+        "player_name": "Will Shipley",
+        "position": "RB",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.7,
+        "sleeper_roster_status": "Active",
+        "team": "PHI"
+      },
+      {
+        "player_id": "sleeper:13603",
+        "player_name": "Gregory Desrosiers",
+        "position": "RB",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.36,
+        "sleeper_roster_status": "Active",
+        "team": "LAC"
+      },
+      {
+        "player_id": "00-0038397",
+        "player_name": "Evan Hull",
+        "position": "RB",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.15,
+        "sleeper_roster_status": "Active",
+        "team": "ARI"
+      },
+      {
+        "player_id": "00-0040888",
+        "player_name": "Adam Randall",
+        "position": "RB",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.2,
+        "sleeper_roster_status": "Active",
+        "team": "BAL"
+      },
+      {
+        "player_id": "00-0041178",
+        "player_name": "Robert Henry Jr.",
+        "position": "RB",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.1,
+        "sleeper_roster_status": "Active",
+        "team": "WAS"
+      },
+      {
+        "player_id": "00-0041490",
+        "player_name": "Eli Heidenreich",
+        "position": "RB",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.13,
+        "sleeper_roster_status": "Active",
+        "team": "PIT"
+      },
+      {
+        "player_id": "00-0040238",
+        "player_name": "LeQuint Allen Jr.",
+        "position": "RB",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 1.17,
+        "sleeper_roster_status": "Active",
+        "team": "JAX"
+      },
+      {
+        "player_id": "00-0036894",
+        "player_name": "Pat Freiermuth",
+        "position": "TE",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 7.42,
+        "sleeper_roster_status": "Active",
+        "team": "PIT"
+      },
+      {
+        "player_id": "00-0034365",
+        "player_name": "Ian Thomas",
+        "position": "TE",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.65,
+        "sleeper_roster_status": "Active",
+        "team": "LV"
+      },
+      {
+        "player_id": "00-0031610",
+        "player_name": "Darren Waller",
+        "position": "TE",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 5.01,
+        "sleeper_roster_status": "Active",
+        "team": "CAR"
+      },
+      {
+        "player_id": "00-0040225",
+        "player_name": "Thomas Fidone II",
+        "position": "TE",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.27,
+        "sleeper_roster_status": "Active",
+        "team": "NYG"
+      },
+      {
+        "player_id": "sleeper:13292",
+        "player_name": "Lake McRee",
+        "position": "TE",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.13,
+        "sleeper_roster_status": "Active",
+        "team": "ARI"
+      },
+      {
+        "player_id": "00-0037755",
+        "player_name": "Jelani Woods",
+        "position": "TE",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.39,
+        "sleeper_roster_status": "Active",
+        "team": "NYJ"
+      },
+      {
+        "player_id": "00-0037086",
+        "player_name": "Grant Calcaterra",
+        "position": "TE",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.35,
+        "sleeper_roster_status": "Active",
+        "team": "PHI"
+      },
+      {
+        "player_id": "00-0032392",
+        "player_name": "Austin Hooper",
+        "position": "TE",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 2.33,
+        "sleeper_roster_status": "Active",
+        "team": "ATL"
+      },
+      {
+        "player_id": "00-0041472",
+        "player_name": "Marlin Klein",
+        "position": "TE",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.7,
+        "sleeper_roster_status": "Active",
+        "team": "HOU"
+      },
+      {
+        "player_id": "00-0040363",
+        "player_name": "Keleki Latu",
+        "position": "TE",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.58,
+        "sleeper_roster_status": "Active",
+        "team": "BUF"
+      },
+      {
+        "player_id": "00-0041133",
+        "player_name": "Dallen Bentley",
+        "position": "TE",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.17,
+        "sleeper_roster_status": "Active",
+        "team": "DEN"
+      },
+      {
+        "player_id": "00-0037238",
+        "player_name": "Drake London",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 12.89,
+        "sleeper_roster_status": "Active",
+        "team": "ATL"
+      },
+      {
+        "player_id": "00-0041438",
+        "player_name": "Carnell Tate",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 12.31,
+        "sleeper_roster_status": "Active",
+        "team": "TEN"
+      },
+      {
+        "player_id": "00-0031408",
+        "player_name": "Mike Evans",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 12.38,
+        "sleeper_roster_status": "Active",
+        "team": "SF"
+      },
+      {
+        "player_id": "00-0035719",
+        "player_name": "Deebo Samuel Sr.",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 7.85,
+        "sleeper_roster_status": "Active",
+        "team": "SF"
+      },
+      {
+        "player_id": "00-0038977",
+        "player_name": "Tank Dell",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 4.58,
+        "sleeper_roster_status": "Active",
+        "team": "HOU"
+      },
+      {
+        "player_id": "00-0037742",
+        "player_name": "Treylon Burks",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 3.99,
+        "sleeper_roster_status": "Active",
+        "team": "WAS"
+      },
+      {
+        "player_id": "00-0040727",
+        "player_name": "Tre' Harris",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 4.67,
+        "sleeper_roster_status": "Active",
+        "team": "LAC"
+      },
+      {
+        "player_id": "00-0036309",
+        "player_name": "Darnell Mooney",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 1.28,
+        "sleeper_roster_status": "Active",
+        "team": "NYG"
+      },
+      {
+        "player_id": "00-0040669",
+        "player_name": "Isaac TeSlaa",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 3.29,
+        "sleeper_roster_status": "Active",
+        "team": "DET"
+      },
+      {
+        "player_id": "00-0040024",
+        "player_name": "Darius Cooper",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 3.69,
+        "sleeper_roster_status": "Active",
+        "team": "PHI"
+      },
+      {
+        "player_id": "00-0041069",
+        "player_name": "Colbie Young",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.12,
+        "sleeper_roster_status": "Active",
+        "team": "CIN"
+      },
+      {
+        "player_id": "00-0040581",
+        "player_name": "Dont'e Thornton Jr.",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.74,
+        "sleeper_roster_status": "Active",
+        "team": "LV"
+      },
+      {
+        "player_id": "00-0036387",
+        "player_name": "Jalen Reagor",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.14,
+        "sleeper_roster_status": "Active",
+        "team": "MIA"
+      },
+      {
+        "player_id": "00-0040718",
+        "player_name": "Travis Hunter",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 2.63,
+        "sleeper_roster_status": "Active",
+        "team": "JAX"
+      },
+      {
+        "player_id": "00-0040782",
+        "player_name": "Isaiah Bond",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.99,
+        "sleeper_roster_status": "Active",
+        "team": "CLE"
+      },
+      {
+        "player_id": "00-0033375",
+        "player_name": "Tim Patrick",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.08,
+        "sleeper_roster_status": "Active",
+        "team": "NYJ"
+      },
+      {
+        "player_id": "00-0041099",
+        "player_name": "Barion Brown",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.59,
+        "sleeper_roster_status": "Active",
+        "team": "NO"
+      },
+      {
+        "player_id": "00-0039710",
+        "player_name": "Jeshaun Jones",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.66,
+        "sleeper_roster_status": "Active",
+        "team": "MIN"
+      },
+      {
+        "player_id": "00-0041397",
+        "player_name": "Kaden Wetjen",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.13,
+        "sleeper_roster_status": "Active",
+        "team": "PIT"
+      },
+      {
+        "player_id": "00-0041443",
+        "player_name": "Skyler Bell",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.04,
+        "sleeper_roster_status": "Active",
+        "team": "BUF"
+      },
+      {
+        "player_id": "00-0037156",
+        "player_name": "Irvin Charles",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.08,
+        "sleeper_roster_status": "Active",
+        "team": "SEA"
+      },
+      {
+        "player_id": "00-0041067",
+        "player_name": "Bryce Lance",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.13,
+        "sleeper_roster_status": "Active",
+        "team": "NO"
+      },
+      {
+        "player_id": "00-0040597",
+        "player_name": "Brennan Presley",
+        "position": "WR",
+        "reported_injury_status": "Out",
+        "sleeper_is_active": true,
+        "sleeper_projection": 0.09,
+        "sleeper_roster_status": "Active",
+        "team": "LA"
+      }
+    ],
+    "policy": "A numeric current-week Sleeper projection plus an exact Out/Doubtful Sleeper directory label is a provisional Tuesday signal, not confirmation of play.",
+    "row_count": 48,
+    "source": {
+      "path": "C:\\Users\\josep\\Desktop\\random_stuff\\cowork_OS\\workspace\\nfl\\raw\\sleeper\\week17_tuesday_20261230T031255Z\\tuesday\\2026_w17_projections.json",
+      "requested_utc": "2026-12-30T03:12:56.976458Z",
+      "sha256": "1e83e3ee008f3b95c588d23a5e567fdffdde61580aa1e7ac168f4fe59020ed0f"
+    }
+  },
+  "validation": {
+    "checks": {
+      "artifact_sha256": "2c9ec72462bc421aa90d18347e59800a10895c1c80c9863323a23a85f139e5aa",
+      "produced_at_utc": "2026-12-30T03:37:05Z",
+      "scheduled_teams": 32,
+      "team_position_cells": 128,
+      "team_position_gap_exceptions": 0
+    },
+    "errors": [],
+    "ok": true,
+    "product": "fantasy",
+    "row_count": 437,
+    "warnings": [
+      "22 projections are below zero; retained as a model diagnostic"
+    ]
+  },
+  "week": 17
+}
