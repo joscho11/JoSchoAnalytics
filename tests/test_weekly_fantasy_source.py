@@ -424,6 +424,25 @@ def test_board_drops_dnp_and_doubtful_for_demo_and_live_weeks():
     assert montgomery in live_ids
 
 
+def test_provisional_label_only_applies_to_upcoming_questionable_players(tmp_path):
+    frame = pd.DataFrame({
+        "player_id": ["q1", "q2", "healthy"],
+        "player_display_name": ["Test Receiver", "Past Receiver", "Starter"],
+        "position": ["WR"] * 3,
+        "team": ["BUF", "CIN", "MIA"], "opponent_team": ["MIA", "BAL", "BUF"],
+        "season": [2026] * 3, "week": [17] * 3,
+        "kickoff": [_upcoming_kickoff(), "2025-01-01T00:00:00Z", _upcoming_kickoff()],
+        "injury_status": ["Questionable", "Questionable", "none"],
+        "injury_status_score": [0.5, 0.5, 1.0],
+        "projected_pts": [14.0, 12.0, 10.0],
+    })
+    path = tmp_path / "projections_2026_week17.csv"
+    frame.to_csv(path, index=False)
+    at = _render_weekly_release(tmp_path, path, week=17)
+    assert any("[Q] Provisional" in item.value for item in at.caption)
+    assert weekly._provisional_players(frame).tolist() == [True, False, False]
+
+
 def test_pregame_board_drops_roster_ir_and_keeps_questionable():
     frame = pd.DataFrame({
         "player_id": ["ir1", "q1", "healthy"],

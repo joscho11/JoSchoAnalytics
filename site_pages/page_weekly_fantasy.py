@@ -399,6 +399,12 @@ def _pregame_game_mask(frame: pd.DataFrame) -> pd.Series:
     return kickoff.gt(pd.Timestamp.now(tz="UTC")).fillna(False)
 
 
+def _provisional_players(frame: pd.DataFrame) -> pd.Series:
+    status = frame.get("injury_status", pd.Series("", index=frame.index))
+    uncertain = status.astype("string").str.strip().str.lower().eq("questionable")
+    return _pregame_game_mask(frame) & uncertain.fillna(False)
+
+
 def eligible_board_rows(
     frame: pd.DataFrame,
     season: int,
@@ -1172,6 +1178,12 @@ def render():
                 "That projection does not confirm they will play. Check the injury report before kickoff."
             )
 
+        if _provisional_players(proj_df).any():
+            st.caption(
+                "**[Q] Provisional** means the player is questionable. "
+                "Points assume he plays. Check the inactive list before kickoff."
+            )
+
         _review_hidden_rows = eligible_board_rows(
             _projection_source, season, week, played_ids=played_ids,
             unavailable_ids=unavailable_ids, include_review_hidden=True,
@@ -1477,6 +1489,8 @@ def render():
                 display["team"] = display["team"].map(public_team_abbr)
                 display["opponent_team"] = display["opponent_team"].map(public_team_abbr)
                 display["Player"] = display["player_display_name"] + " - " + display["team"]
+                provisional = _provisional_players(pos_df)
+                display.loc[provisional, "Player"] = "[Q] " + display.loc[provisional, "Player"]
                 if "is_home" in display.columns:
                     sep = display["is_home"].map(lambda h: "vs" if h in (1, True, 1.0) else "@")
                     display["Opponent"] = sep + " " + display["opponent_team"].astype(str)
@@ -1678,9 +1692,14 @@ def render():
                     )
                 else:
                     phone_keep = [col for col in LEGACY_PHONE_COLUMNS if col in tbl.columns]
-                if "Actual Pts" in phone_keep:
-                    # No room for the row counter beside a full name and the actuals.
+                if "Actual Pts" in phone_keep or provisional.any():
+                    # A provisional marker needs the counter's space beside a long name.
                     phone_keep = [col for col in phone_keep if col != "#"]
+                phone_config = _phone_column_config(
+                    phone_keep, col_config, postgame=accuracy_ready and preview_layout,
+                )
+                if provisional.any() and "Actual Pts" not in phone_keep:
+                    phone_config["Player"]["width"] += _WF_PHONE_WIDTHS["#"]
                 dataframe_phone_desktop(
                     tbl.style.apply(style_fn, axis=None),
                     tbl[phone_keep].style.apply(style_fn, axis=None),
@@ -1689,9 +1708,7 @@ def render():
                     width="stretch",
                     height=TABLE_HEIGHT,
                     column_config=col_config,
-                    phone_column_config=_phone_column_config(
-                        phone_keep, col_config, postgame=accuracy_ready and preview_layout,
-                    ),
+                    phone_column_config=phone_config,
                     key=(
                         f"wf_grid_{pos}_{season}_{week}_{player_search}_{len(tbl)}_"
                         f"{scoring}_{'detail' if show_more_info else 'simple'}"
