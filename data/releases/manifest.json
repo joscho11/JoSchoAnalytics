@@ -25,7 +25,7 @@
   },
   "products": {
     "fantasy": {
-      "active_build": "fantasy-2026w17-2c9ec72462bc",
+      "active_build": "fantasy-2026w17-6f8be3b3d644",
       "builds": {
         "fantasy-2025w10-33a7de4ef33f": {
           "artifact": "data/releases/builds/fantasy/2025/week10/fantasy-2025w10-33a7de4ef33f/artifact.csv",
@@ -2000,6 +2000,37 @@
             ]
           },
           "week": 17
+        },
+        "fantasy-2026w17-6f8be3b3d644": {
+          "artifact": "data/releases/builds/fantasy/2026/week17/fantasy-2026w17-6f8be3b3d644/artifact.csv",
+          "build_id": "fantasy-2026w17-6f8be3b3d644",
+          "metadata": "data/releases/builds/fantasy/2026/week17/fantasy-2026w17-6f8be3b3d644/metadata.json",
+          "model_version": "weekly-fantasy-v2-workload_v2-d5cc44f7611a",
+          "produced_at": "2026-12-31T20:02:31Z",
+          "product": "fantasy",
+          "published_at": "2026-12-31T20:03:36Z",
+          "row_count": 428,
+          "season": 2026,
+          "sha256": "6f8be3b3d6444aa1108af2adcd6c51cd6561c913d4773397869318eec950ce88",
+          "status": "Published",
+          "validation": {
+            "checks": {
+              "artifact_sha256": "6f8be3b3d6444aa1108af2adcd6c51cd6561c913d4773397869318eec950ce88",
+              "locked_fantasy_rows": 0,
+              "produced_at_utc": "2026-12-31T20:02:31Z",
+              "scheduled_teams": 32,
+              "team_position_cells": 128,
+              "team_position_gap_exceptions": 0
+            },
+            "errors": [],
+            "ok": true,
+            "product": "fantasy",
+            "row_count": 428,
+            "warnings": [
+              "30 projections are below zero; retained as a model diagnostic"
+            ]
+          },
+          "week": 17
         }
       },
       "next_release": {
@@ -2008,7 +2039,7 @@
         "status": "Awaiting projections",
         "week": 17
       },
-      "previous_build": "fantasy-2026w16-db2b58e0a760"
+      "previous_build": "fantasy-2026w17-2c9ec72462bc"
     },
     "predictions": {
       "active_build": "predictions-2026w17-7c3f15914427",
@@ -21059,5 +21090,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-30T03:38:51Z"
+  "updated_at": "2026-12-31T20:03:36Z"
 }
