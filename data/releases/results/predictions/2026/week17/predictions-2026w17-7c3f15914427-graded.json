@@ -1,0 +1,14 @@
+{
+  "artifact": "data/releases/results/predictions/2026/week17/predictions-2026w17-7c3f15914427-graded.csv",
+  "artifact_sha256": "a2cdef239dccd76568cfb92f5f7e25f91b9128e96c2ba36597108de986c7f8c3",
+  "complete": false,
+  "final_games": 1,
+  "graded_at": "2027-01-01T06:59:13Z",
+  "graded_rows": 1,
+  "product": "predictions",
+  "pushes": 0,
+  "schema_version": 1,
+  "season": 2026,
+  "source_build": "predictions-2026w17-7c3f15914427",
+  "week": 17
+}
